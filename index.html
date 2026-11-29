@@ -189,7 +189,7 @@ body{background:radial-gradient(ellipse at 50% -10%,#51213f 0,#1b0c1b 42%,#0c080
 <div class="eyebrow">GRATUIT · À DÉCOUVRIR</div><h2 style="font: bold 25px Georgia,serif;margin:8px 0">⏳ Notre compteur de rencontre</h2>
 <p class="small">Choisis une date importante pour vous : première rencontre, début de relation ou tout autre souvenir. Nous calculons le temps écoulé jusqu’à aujourd’hui.</p>
 <label for="meetingStartDate" class="small">Date de départ</label>
-<input id="meetingStartDate" class="input" type="date" max="${new Date().toISOString().slice(0,10)}">
+<input id="meetingStartDate" class="input" type="date" max="">
 <button class="btn" type="button" onclick="calculateMeetingDuration()">Calculer ❤️</button>
 <div id="meetingCounterResult" class="hidden" aria-live="polite" style="margin-top:14px;padding:14px;border:1px solid var(--line);border-radius:16px;text-align:center">
 <div class="eyebrow">VOTRE HISTOIRE DEPUIS CE JOUR</div><div id="meetingDuration" style="font: bold 25px Georgia,serif;margin:10px 0"></div>
@@ -634,6 +634,7 @@ function deleteMomentPhoto(index){const m=S.memories[index];if(!m?.photo)return;
 function backToGame(){if(cur){go("game",false);setupGameUI();if(diceMode&&!cur.qs.length){question.textContent="Lance le dé pour choisir un thème."}else renderQuestion() }else go("play",false)}
 function calculateMeetingDuration(){
  const field=document.getElementById("meetingStartDate"),out=document.getElementById("meetingCounterResult");
+ field.max=new Date().toISOString().slice(0,10);
  const duration=document.getElementById("meetingDuration"),total=document.getElementById("meetingTotalDays");
  if(!field||!field.value){toast("Choisis d’abord une date ❤️");return;}
  const parts=field.value.split("-").map(Number),start=new Date(Date.UTC(parts[0],parts[1]-1,parts[2]));
