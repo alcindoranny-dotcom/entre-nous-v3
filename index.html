@@ -185,7 +185,17 @@ body{background:radial-gradient(ellipse at 50% -10%,#51213f 0,#1b0c1b 42%,#0c080
 
 <section id="conceptInfo" class="screen"><button class="back btn ghost" onclick="goBackTo('home')">← Retour</button><div class="hero"><h1>Des questions qui rapprochent.<br>Des moments qui restent.</h1><p class="p">ENTRE NOUS, c’est une expérience pensée pour jouer, échanger, se découvrir et créer de vrais souvenirs — à deux, entre amis ou à distance.</p></div><div class="panel"><b>✨ Offre Free</b><p class="small"><b>Se découvrir · 12 questions · 3 jeux.</b> Les univers spécialisés <b>Couple, Libertin, Sexfriend et 10 ans ou plus</b> proposent chacun <b>4 questions gratuites</b> pour les découvrir.</p></div><div class="panel"><div class="badge">✨ Premium · 4,99 €</div><p class="small">Débloque <b>Amour, Amitié, Piment et Complicité</b>, ainsi que <b>4 jeux supplémentaires</b>.</p><button class="btn ghost" onclick="unlockPremium()">Débloquer Premium · 4,99 €</button></div><div class="panel"><div class="badge">🎁 Packs spécialisés · 1 € chacun</div><p class="small">Chaque pack spécialisé contient <b>20 questions</b> : Couple, Libertin, Sexfriend ou 10 ans ou plus.</p><div class="actions" style="flex-wrap:wrap;margin-top:10px"><button class="btn ghost" onclick="unlockPack('Couple')">Couple · 1 €</button><button class="btn ghost" onclick="unlockPack('Libertin')">Libertin · 1 €</button><button class="btn ghost" onclick="unlockPack('Sexfriend')">Sexfriend · 1 €</button><button class="btn ghost" onclick="unlockPack('10 ans ou plus')">10 ans ou plus · 1 €</button><button class="btn" onclick="unlockSpecializedBundle()">🎁 Les 4 packs · 4 €</button></div><p class="small" style="margin-top:8px">Le pack complet débloque les <b>4 questionnaires spécialisés</b> en un seul paiement : <b>80 questions</b> au total.</p></div><div class="panel"><b>🔎 À venir</b><p class="small">De nouveaux questionnaires et jeux enrichiront ENTRE NOUS, notamment des concepts LGBTQIA+ et d'autres univers.</p></div></section>
 
-<section id="experience" class="screen"><button class="back btn ghost" onclick="goBackTo('home')">← Retour</button><div class="hero"><div class="eyebrow">Questionnaires</div><h1>Mon expérience.</h1><p class="p">Choisis un thème et retrouve les questionnaires ENTRE NOUS.</p></div><div class="panel en-mode-panel" id="experienceModePanel">
+<section id="experience" class="screen"><button class="back btn ghost" onclick="goBackTo('home')">← Retour</button><div class="hero"><div class="eyebrow">Questionnaires</div><h1>Mon expérience.</h1><p class="p">Choisis un thème et retrouve les questionnaires ENTRE NOUS.</p></div><div class="panel" id="meetingCounterCard" style="margin:16px 0;border:1px solid rgba(226,157,190,.65);border-radius:22px">
+<div class="eyebrow">GRATUIT · À DÉCOUVRIR</div><h2 style="font: bold 25px Georgia,serif;margin:8px 0">⏳ Notre compteur de rencontre</h2>
+<p class="small">Choisis une date importante pour vous : première rencontre, début de relation ou tout autre souvenir. Nous calculons le temps écoulé jusqu’à aujourd’hui.</p>
+<label for="meetingStartDate" class="small">Date de départ</label>
+<input id="meetingStartDate" class="input" type="date" max="${new Date().toISOString().slice(0,10)}">
+<button class="btn" type="button" onclick="calculateMeetingDuration()">Calculer ❤️</button>
+<div id="meetingCounterResult" class="hidden" aria-live="polite" style="margin-top:14px;padding:14px;border:1px solid var(--line);border-radius:16px;text-align:center">
+<div class="eyebrow">VOTRE HISTOIRE DEPUIS CE JOUR</div><div id="meetingDuration" style="font: bold 25px Georgia,serif;margin:10px 0"></div>
+<div id="meetingTotalDays" class="small"></div>
+</div></div>
+<div class="panel en-mode-panel" id="experienceModePanel">
 <b>🎮 Comment joue-t-on ?</b>
 <p class="small">Choisis le format de ta partie.</p>
 <div class="mode-row">
@@ -622,6 +632,23 @@ function cancelMomentPhoto(){window.__enMomentPhoto=null;const i=document.getEle
 function saveMomentPhoto(){const data=window.__enMomentPhoto;if(!data)return;try{S.memories.unshift({date:new Date().toLocaleDateString("fr-FR"),title:"Photo à garder",note:"Photo conservée dans Mes moments ❤️",experience:cur?.name||"ENTRE NOUS",participants:Array.isArray(cur?.players)&&cur.players.length?cur.players.slice():[S.profile?.name||"Moi",...(cur?.partnerName?[cur.partnerName]:[])],photo:data,watermarked:true,watermarkVersion:2});if(S.memories.length>12)S.memories=S.memories.slice(0,12);save();window.__enMomentPhoto=null;document.getElementById("momentPhotoInput").value="";document.getElementById("momentPhotoPreview").innerHTML="";renderProfile();toast("Photo gardée dans Mes moments ❤️")}catch(e){console.error(e);toast("Impossible de conserver cette photo ici. Essaie une photo plus légère.")}}
 function deleteMomentPhoto(index){const m=S.memories[index];if(!m?.photo)return;if(!confirm("Supprimer cette photo de Mes moments ?"))return;S.memories.splice(index,1);save();renderProfile();toast("Photo supprimée ❤️")}
 function backToGame(){if(cur){go("game",false);setupGameUI();if(diceMode&&!cur.qs.length){question.textContent="Lance le dé pour choisir un thème."}else renderQuestion() }else go("play",false)}
+function calculateMeetingDuration(){
+ const field=document.getElementById("meetingStartDate"),out=document.getElementById("meetingCounterResult");
+ const duration=document.getElementById("meetingDuration"),total=document.getElementById("meetingTotalDays");
+ if(!field||!field.value){toast("Choisis d’abord une date ❤️");return;}
+ const parts=field.value.split("-").map(Number),start=new Date(Date.UTC(parts[0],parts[1]-1,parts[2]));
+ const now=new Date(),today=new Date(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate()));
+ if(start>today){toast("La date choisie ne peut pas être dans le futur.");return;}
+ let years=today.getUTCFullYear()-start.getUTCFullYear();
+ let months=today.getUTCMonth()-start.getUTCMonth();
+ let days=today.getUTCDate()-start.getUTCDate();
+ if(days<0){months--;const prevMonth=new Date(Date.UTC(today.getUTCFullYear(),today.getUTCMonth(),0));days+=prevMonth.getUTCDate();}
+ if(months<0){years--;months+=12;}
+ const elapsed=Math.floor((today-start)/86400000);
+ duration.textContent=(years?years+" an"+(years>1?"s":"")+" ":"")+(months?months+" mois ":"")+(days+" jour"+(days>1?"s":""));
+ total.textContent=elapsed.toLocaleString("fr-FR")+" jours partagés depuis le "+start.toLocaleDateString("fr-FR",{timeZone:"UTC"});
+ out.classList.remove("hidden");
+}
 function go(id,p=true){const a=document.querySelector(".screen.active");if(a&&a.id!==id&&p)hist.push(a.id);document.querySelectorAll(".screen").forEach(x=>x.classList.remove("active"));document.getElementById(id).classList.add("active");document.querySelectorAll(".nav button").forEach(x=>x.classList.toggle("active",x.dataset.n===id));const br=document.getElementById("enBottomReturn");if(br)br.classList.toggle("show",id!=="home");if(id==="sessions")renderSessions();if(id==="profile")renderProfile();if(id==="partners")renderPartnersPage();trackEvent("screen_view",{screen:id});window.scrollTo(0,0)}
 function enBottomBack(){const active=document.querySelector(".screen.active")?.id;if(active==="game"){quit();}else{goBackTo("home");}}
 function goBackTo(fallback="home"){const target=hist.length?hist.pop():fallback;go(target,false)}
