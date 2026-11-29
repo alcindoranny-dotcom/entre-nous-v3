@@ -214,9 +214,9 @@ body{background:radial-gradient(ellipse at 50% -10%,#51213f 0,#1b0c1b 42%,#0c080
 </div>
 <button class="btn" style="margin-top:12px" type="button" onclick="startSelectedExperience()">Commencer la partie ❤️</button>
 </div>
-<div class="experience-free-wrap" style="margin:16px 0"><div class="eyebrow">POUR COMMENCER</div><div id="experienceFreeCard"></div></div>
+<div class="experience-free-wrap" style="margin:16px 0"><div class="eyebrow">ESPACE FREE · 4 QUESTIONS PAR QUESTIONNAIRE</div><h2 style="font: bold 25px Georgia,serif;margin:7px 0">Découvrir gratuitement</h2><p class="small">Amour, Amitié, Bande et Complicité : 4 questions offertes dans chacun.</p><div id="experienceFreeCard"></div></div>
 <div class="panel" style="margin:18px 0;padding:16px;border:1px solid rgba(226,157,190,.65);border-radius:24px;background:linear-gradient(145deg,rgba(93,43,79,.56),rgba(30,16,30,.92));box-shadow:0 10px 28px rgba(0,0,0,.18)">
- <div style="text-align:center;padding:6px 4px 14px"><div class="eyebrow" style="color:#efb7cf;letter-spacing:2px">✨ L’EXPÉRIENCE PREMIUM</div><h2 style="font: bold 27px Georgia,serif;margin:8px 0">Tout ce qui vous rapproche.</h2><div style="display:flex;justify-content:center;align-items:baseline;gap:6px"><strong style="font: bold 30px Georgia,serif;color:#edb0ca">4,99 €</strong><span class="small">/ mois</span></div><p class="small" style="margin:6px 0 12px">Débloque tous ces univers et les jeux Premium.</p><button class="btn" style="width:100%;background:linear-gradient(90deg,#e7a5c0,#c16d9e);color:#321629;border:0;font-weight:800" onclick="unlockPremium()">Choisir l’abonnement Premium</button></div>
+ <div style="text-align:center;padding:6px 4px 14px"><div class="eyebrow" style="color:#efb7cf;letter-spacing:2px">✨ L’EXPÉRIENCE PREMIUM</div><h2 style="font: bold 27px Georgia,serif;margin:8px 0">Tout ce qui vous rapproche.</h2><div style="display:flex;justify-content:center;align-items:baseline;gap:6px"><strong style="font: bold 30px Georgia,serif;color:#edb0ca">4,99 €</strong><span class="small">/ mois</span></div><p class="small" style="margin:6px 0 12px">Débloque les questionnaires complets, les univers et les jeux Premium.</p><button class="btn" style="width:100%;background:linear-gradient(90deg,#e7a5c0,#c16d9e);color:#321629;border:0;font-weight:800" onclick="unlockPremium()">Choisir l’abonnement Premium</button></div>
  <div class="grid" id="experiencePremiumCards" style="margin-top:14px"></div>
 </div>
 <div style="margin:24px 0 10px"><div class="eyebrow">À LA CARTE</div><h2 style="font: bold 25px Georgia,serif;margin:7px 0">Choisis ton questionnaire</h2><p class="small">4 questions offertes, puis 1 € pour débloquer les 20 questions complètes.</p><div class="grid" id="experiencePackCards"></div></div></section>
@@ -587,10 +587,11 @@ finish=function(){
 };
 
 const GAMES=[["🎲","Le dé ENTRE NOUS","Gratuit · 1 des 3 jeux inclus dans l’offre Free."],["🎯","Qui me connaît ?","Gratuit · Devinez les réponses de l’autre."],["🥂","Apéro","Gratuit · Questions légères, spontanées et amusantes."],["🤪","Dinguerie","Premium · Les défis et cartes qui font rire et sortir du cadre."],["📸","Souvenirs","Premium · Créer et conserver vos moments."],["✨","Notre prochain projet","Premium · Une idée chacun, un projet ensemble."],["🔺⭕🟦♥️","Quel est ton profil ?","Premium · 16 questions tactiles · profil dominant + secondaire."],["🎭","Défis absurdes","Premium · Choisis ton niveau : 🟢 Soft ou 🔴 Hard."],["🗺️","Lieux insolites","Premium · 10 lieux à révéler · 4 modes de jeu · 18+."],["🎲","Dé des envies","Premium · 5 manches · 6 faces · 18+."]];
-const EXP=[["🌿","Se découvrir","12 questions gratuites · comparaison des réponses."],["💞","Complicité","Premium · inclus dans l’offre à 4,99 €."],["👥","Amitié","Premium · inclus dans l’offre à 4,99 €."],["❤️","Amour","Premium · inclus dans l’offre à 4,99 €."],["👥","Bande","Premium · 3 à 10 personnes, à jouer ensemble."],["👀","Je te connais… tu aurais répondu ça !","Premium · 16 questions de prédiction."],["👨‍👩‍👧‍👦","Nos liens de fraternité","Premium · 32 questions pour les liens de fraternité."],["👨‍👩‍👧‍👦","Parent & Enfant","Premium · souvenirs, tendresse, défis et complicité."],["✨ +18","Frissons","Premium · univers adulte : désir, curiosité et liberté de parole."],["💑","Couple","4 questions gratuites · pack complet 20 questions à 1 €."],["💋","Sexfriend","4 questions gratuites · pack complet 20 questions à 1 €."],["⌛","10 ans ou plus","4 questions gratuites · pack complet 20 questions à 1 €."]];
+const EXP=[["🌿","Se découvrir","12 questions gratuites · comparaison des réponses."],["💞","Complicité","4 questions gratuites · accès complet avec Premium."],["👥","Amitié","4 questions gratuites · accès complet avec Premium."],["❤️","Amour","4 questions gratuites · accès complet avec Premium."],["👥","Bande","4 questions gratuites · 3 à 10 personnes. Accès complet avec Premium."],["👀","Je te connais… tu aurais répondu ça !","Premium · 16 questions de prédiction."],["👨‍👩‍👧‍👦","Nos liens de fraternité","Premium · 32 questions pour les liens de fraternité."],["👨‍👩‍👧‍👦","Parent & Enfant","Premium · souvenirs, tendresse, défis et complicité."],["✨ +18","Frissons","Premium · univers adulte : désir, curiosité et liberté de parole."],["💑","Couple","4 questions gratuites · pack complet 20 questions à 1 €."],["💋","Sexfriend","4 questions gratuites · pack complet 20 questions à 1 €."],["⌛","10 ans ou plus","4 questions gratuites · pack complet 20 questions à 1 €."]];
 const FREE_GAMES=new Set(["Le dé ENTRE NOUS","Qui me connaît ?","Apéro"]);
 const PREMIUM_GAMES=new Set(["Dinguerie","Souvenirs","Notre prochain projet","Quel est ton profil ?","Défis absurdes"]);
 const PREMIUM_EXP=new Set(["Complicité","Amitié","Amour","Bande","Je te connais… tu aurais répondu ça !","Nos liens de fraternité","Parent & Enfant","Frissons"]);
+const FREE_PREVIEW_EXP=new Set(["Amitié","Amour","Bande","Complicité"]);
 const PACK_EXP=new Set(["Couple","Sexfriend","10 ans ou plus"]);
 const PACK_PRICE="1 €"; const PREMIUM_PRICE="4,99 €";
 
@@ -658,18 +659,19 @@ function esc(s){return String(s).replace(/'/g,"\\\\'")}
 function hasPremium(){return isDemoMode() || !!S.premium || !!S.profile?.premium}
 function hasPack(name){return hasPremium() || !!S.packs?.includes(name)}
 function canOpenGame(name){return FREE_GAMES.has(name)||hasPremium()}
-function canOpenExperience(name){return name==="Se découvrir" || (PREMIUM_EXP.has(name)?hasPremium():PACK_EXP.has(name)?true:true)}
+function canOpenExperience(name){return name==="Se découvrir" || FREE_PREVIEW_EXP.has(name) || (PREMIUM_EXP.has(name)?hasPremium():PACK_EXP.has(name)?true:true)}
 function renderCards(){
  gameCards.innerHTML=GAMES.map(g=>{const locked=!canOpenGame(g[1]);return '<div class="card" onclick="openGame(\''+esc(g[1])+'\')"><div style="font-size:28px">'+g[0]+'</div><h3>'+g[1]+' '+(locked?'🔒':'')+'</h3><p>'+g[2]+'</p></div>'}).join('');
  const makeCard=e=>{const locked=!canOpenExperience(e[1]);const action=locked?(PREMIUM_EXP.has(e[1])?'unlockPremium()':'unlockPack(\''+esc(e[1])+'\')'):'openExperience(\''+esc(e[1])+'\')';return '<div class="card" onclick="'+action+'"><div style="font-size:28px">'+e[0]+'</div><h3>'+e[1]+' '+(locked?'🔒':'')+'</h3><p>'+e[2]+'</p></div>'};
- const free=EXP.filter(e=>e[1]==='Se découvrir');
+ const free=EXP.filter(e=>FREE_PREVIEW_EXP.has(e[1]));
  const premium=EXP.filter(e=>PREMIUM_EXP.has(e[1]));
  const packs=EXP.filter(e=>PACK_EXP.has(e[1]));
  const freeEl=document.getElementById('experienceFreeCard');
  const premiumEl=document.getElementById('experiencePremiumCards');
  const packEl=document.getElementById('experiencePackCards');
+ const premiumCard=e=>{const unlocked=hasPremium();const action=unlocked?'openExperience(\\''+esc(e[1])+'\\')':'unlockPremium()';return '<div class="card" onclick="'+action+'"><div style="font-size:28px">'+e[0]+'</div><h3>'+e[1]+' '+(unlocked?'':'🔒')+'</h3><p>Accès intégral · '+(unlocked?'inclus dans ton abonnement':'débloquer avec Premium')+'</p></div>'};
  if(freeEl)freeEl.innerHTML=free.map(makeCard).join('');
- if(premiumEl)premiumEl.innerHTML=premium.map(makeCard).join('');
+ if(premiumEl)premiumEl.innerHTML=premium.map(premiumCard).join('');
  if(packEl)packEl.innerHTML=packs.map(makeCard).join('');
 }
 let EN_EXP_MODE="a2",EN_EXP_PRESENCE="presentiel";
@@ -766,7 +768,7 @@ if(name==="Défis absurdes"){
  go("game");setupGameUI();renderQuestion();return;
 }
 diceMode=name==="Le dé ENTRE NOUS"||opts.dice===true;remoteMode=isRemoteInvite;currentTheme=null;diceHistory={};
-let questions=(Q[name]||Q["Se découvrir"]);if(PACK_EXP.has(name)&&!hasPack(name))questions=questions.slice(0,4);cur={name,qs:diceMode?[]:questions,i:0,a:[],theme:null,inviteCode:opts.inviteCode||new URLSearchParams(location.search).get("invite")||"",mode:opts.mode||"a2",presence:opts.presence||"presentiel",players:opts.players||[],turnIndex:0,dinguerieContext:opts.dinguerieContext||""};
+let questions=(Q[name]||Q["Se découvrir"]);if((PACK_EXP.has(name)&&!hasPack(name))||(FREE_PREVIEW_EXP.has(name)&&!hasPremium()&&!isRemoteInvite))questions=questions.slice(0,4);cur={name,qs:diceMode?[]:questions,i:0,a:[],theme:null,inviteCode:opts.inviteCode||new URLSearchParams(location.search).get("invite")||"",mode:opts.mode||"a2",presence:opts.presence||"presentiel",players:opts.players||[],turnIndex:0,dinguerieContext:opts.dinguerieContext||""};
 S.sessions.unshift({name,status:"En cours",i:0,a:[],created:new Date().toISOString(),diceMode,remoteMode,partnerName:remotePartnerName,mode:opts.mode||"a2",presence:opts.presence||"presentiel",players:opts.players||[],turnIndex:0,dinguerieContext:opts.dinguerieContext||"",inviteCode:opts.inviteCode||new URLSearchParams(location.search).get("invite")||""});S.sessions=S.sessions.slice(0,30);save();trackEvent("game_started",{game:name,dice:!!diceMode,remote:!!remoteMode});go("game");setupGameUI();
 if(diceMode){question.textContent="Lance le dé pour choisir un thème.";round.textContent="🎲 Le dé ENTRE NOUS";meta.textContent="6 thèmes";bar.style.width="0%";answer.value="";return}
 renderQuestion();
