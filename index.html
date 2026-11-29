@@ -669,9 +669,8 @@ function renderCards(){
  const freeEl=document.getElementById('experienceFreeCard');
  const premiumEl=document.getElementById('experiencePremiumCards');
  const packEl=document.getElementById('experiencePackCards');
- const premiumCard=e=>{const unlocked=hasPremium();const action=unlocked?'openExperience(\\''+esc(e[1])+'\\')':'unlockPremium()';return '<div class="card" onclick="'+action+'"><div style="font-size:28px">'+e[0]+'</div><h3>'+e[1]+' '+(unlocked?'':'🔒')+'</h3><p>Accès intégral · '+(unlocked?'inclus dans ton abonnement':'débloquer avec Premium')+'</p></div>'};
  if(freeEl)freeEl.innerHTML=free.map(makeCard).join('');
- if(premiumEl)premiumEl.innerHTML=premium.map(premiumCard).join('');
+ if(premiumEl)premiumEl.innerHTML=premium.map(makeCard).join('');
  if(packEl)packEl.innerHTML=packs.map(makeCard).join('');
 }
 let EN_EXP_MODE="a2",EN_EXP_PRESENCE="presentiel";
