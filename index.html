@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>ENTRE NOUS</title>
 <style>
-:root{--bg:#100b0f;--panel:#1b1117;--line:#49343d;--pink:#d98da3;--text:#fff;--muted:#b9a8ae;--nav:#100b0fee}
+:root{--bg:#1b1019;--panel:#281923;--line:#553446;--pink:#d88fa7;--prune:#54283b;--red:#a94f69;--gold:#d8b45b;--text:#fff;--muted:#c5b2bb;--nav:#1b1019ee}
 body.light{--bg:#fbf8fa;--panel:#fff;--line:#d8cbd1;--text:#24171d;--muted:#5f5359;--nav:rgba(255,255,255,.96)}
 body.light{background:linear-gradient(180deg,#fff 0,#fbf8fa 55%,#f4edf1 100%);color:var(--text)}
 body.light .card,body.light .panel{background:#fff;border-color:#d8cbd1;box-shadow:0 8px 24px rgba(55,25,38,.06)}body.light .card h3,body.light .card p,body.light .panel h1,body.light .panel h2,body.light .panel h3,body.light .panel b,body.light .panel strong{color:#24171d}body.light .profile-touch,body.light .challenge-level{background:#fff;color:#24171d;border-color:#d8cbd1}body.light .profile-touch * ,body.light .challenge-level *{color:#24171d}
@@ -22,7 +22,7 @@ body.light .concept{background:#fff}
 body.light .concept p,body.light .small,body.light .fine{color:#5f5359}
 body.light .toast{background:#fff;color:#24171d;border-color:#cdbec6}
 body.light .progress{background:#eee5e9}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#281521 0,#100b0f 48%,#0b080a 100%);color:var(--text);font-family:system-ui,-apple-system,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#54283b 0,#1b1019 48%,#120b12 100%);color:var(--text);font-family:system-ui,-apple-system,sans-serif}
 .app{width:min(620px,100%);min-height:100vh;margin:auto;padding:18px 16px 92px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.logo{letter-spacing:3px;font-size:15px}
 .homeLogo{display:block;width:min(300px,82%);height:auto;margin:4px auto 24px;border-radius:22px;object-fit:contain;box-shadow:0 18px 50px rgba(0,0,0,.28)}.screen{display:none}.screen.active{display:block}
 .hero{padding:24px 4px}.eyebrow{color:var(--pink);text-transform:uppercase;letter-spacing:2px;font-size:11px}.hero h1{font:52px Georgia,serif;line-height:.95;margin:12px 0 18px}.hero h2{font-size:18px;line-height:1.35}.p{color:#d1c2c7;line-height:1.55}
@@ -120,7 +120,7 @@ body.light .progress{background:#eee5e9}
 </div>
 <div class="panel"><b>📂 Mes parties</b><p class="small">Retrouve une partie en cours sans repartir de zéro.</p><button class="btn ghost" onclick="go('sessions')">Reprendre une partie</button></div><div class="grid" id="gameCards"></div></section>
 
-<section id="conceptInfo" class="screen"><button class="back btn ghost" onclick="goBackTo('home')">← Retour</button><div class="hero"><h1>Des questions qui rapprochent.<br>Des moments qui restent.</h1><p class="p">ENTRE NOUS, c’est une expérience pensée pour jouer, échanger, se découvrir et créer de vrais souvenirs — à deux, entre amis ou à distance.</p></div><div class="panel en-pricing"><div class="eyebrow">Offres & accès</div><h2>Trois façons de vivre l’expérience</h2><div class="en-price-row"><b>🌿 FREE</b><span>Gratuit</span></div><p class="small">Notre premier lien · Se découvrir · 3 jeux gratuits. Couple et 10 ans ou plus proposent aussi 4 questions découverte.</p><div class="en-price-row"><b>✨ PREMIUM</b><span>4,99 € / mois</span></div><p class="small">Complicité, Amitié, Amour, Piment et les jeux Premium. Piment reste réservé aux majeurs et nécessite aussi la validation Yoti.</p><div class="en-price-row"><b>🎁 PACKS</b><span>1 € chacun</span></div><p class="small">Couple et 10 ans ou plus : 20 questions par pack. Sexfriend et Libertin sont présentés uniquement dans l’espace Adulte +18 ; leur achat reste distinct de Premium.</p><button class="btn ghost" onclick="unlockPremium()">Découvrir Premium · 4,99 € / mois</button><div class="fine">Premium ne comprend pas automatiquement les packs à 1 €. La vérification Yoti est indépendante de tout paiement.</div></div><div class="panel"><b>🔎 À venir</b><p class="small">De nouveaux questionnaires et jeux enrichiront ENTRE NOUS, notamment des concepts LGBTQIA+ et d'autres univers.</p></div></section>
+<section id="conceptInfo" class="screen"><button class="back btn ghost" onclick="goBackTo('home')">← Retour</button><div class="hero"><h1>Des questions qui rapprochent.<br>Des moments qui restent.</h1><p class="p">ENTRE NOUS, c’est une expérience pensée pour jouer, échanger, se découvrir et créer de vrais souvenirs — à deux, entre amis ou à distance.</p></div><div class="panel en-pricing"><div class="eyebrow">Offres & accès</div><h2>Trois façons de vivre l’expérience</h2><div class="en-price-row"><b>🌿 FREE</b><span>0 €</span></div><p class="small">Notre premier lien · Se découvrir · 3 jeux gratuits. Couple et 10 ans ou plus : 4 questions découverte.</p><div class="en-price-row"><b>🌸 ON SE LANCE</b><span>3,99 € · paiement unique</span></div><p class="small">Jeux classiques et questionnaires classiques : Complicité, Amitié, Amour, Bande, Je te connais, Nos liens de fraternité et Parent & Enfant.</p><div class="en-price-row"><b>✦ PREMIUM</b><span>6,99 € · paiement unique</span></div><p class="small">Tout ON SE LANCE, plus tous les questionnaires complets supplémentaires, FRISSONS et CALIENTE +18, ainsi que les jeux adultes après vérification Yoti.</p><button class="btn ghost" onclick="unlockOnSeLance()">Choisir ON SE LANCE · 3,99 €</button><button class="btn" style="margin-top:9px;background:var(--gold);color:#24170d" onclick="unlockPremium()">Accéder à PREMIUM · 6,99 €</button><div class="fine">Paiement unique, sans abonnement ni renouvellement automatique. Yoti reste obligatoire pour tout contenu adulte.</div></div><div class="panel"><b>🔎 À venir</b><p class="small">De nouveaux questionnaires et jeux enrichiront ENTRE NOUS, notamment des concepts LGBTQIA+ et d'autres univers.</p></div></section>
 
 <section id="experience" class="screen"><button class="back btn ghost" onclick="goBackTo('home')">← Retour</button><div class="hero"><div class="eyebrow">Questionnaires</div><h1>Mon expérience.</h1><p class="p">Choisis un thème et retrouve les questionnaires ENTRE NOUS.</p></div><div class="panel en-mode-panel" id="experienceModePanel">
 <b>🎮 Comment joue-t-on ?</b>
@@ -365,8 +365,9 @@ async function refreshEntitlements(){
    const {data,error}=await sb.from("entitlements").select("product_key,active").eq("user_id",u.id).eq("active",true);
    if(error)throw error;
    const keys=(data||[]).map(x=>x.product_key);
-   S.premium=keys.includes("premium");
-   S.packs=keys.filter(x=>x.startsWith("pack:")).map(x=>x.slice(5));
+   S.onSeLance=keys.includes("on_se_lance") || keys.includes("premium");
+   S.premiumFull=keys.includes("premium_full");
+   S.premium=!!S.onSeLance || !!S.premiumFull; S.packs=[];
    save();
    renderCards();
    if(document.getElementById("profile")?.classList.contains("active"))renderProfile();
@@ -375,7 +376,7 @@ async function refreshEntitlements(){
 async function startStripeCheckout(productKey){
  try{
    await ensureConnection();
-   const checkoutAmount=productKey==="premium"?4.99:(productKey==="pack:all_specialized"?4:(productKey.startsWith("pack:")?1:null));
+   const checkoutAmount=productKey==="on_se_lance"?3.99:(productKey==="premium_full"?6.99:null);
    trackEvent("checkout_started",{},productKey,checkoutAmount);
    const session=(await sb.auth.getSession()).data.session;
    if(!session?.access_token)throw new Error("Session utilisateur indisponible. Recharge la page puis réessaie.");
@@ -519,9 +520,11 @@ const GAMES=[["🎲","Le dé ENTRE NOUS","Gratuit · 1 des 3 jeux inclus dans l�
 const EXP=[["💗","Notre premier lien","20 questions gratuites · découvrir vos goûts et préférences."],["🌿","Se découvrir","20 questions gratuites · identité, émotions, valeurs, besoins et aspirations."],["💞","Complicité","Premium · inclus dans l’offre à 4,99 €."],["🤝","Amitié","Premium · inclus dans l’offre à 4,99 €."],["❤️","Amour","Premium · inclus dans l’offre à 4,99 €."],["🎉","Bande","Premium · 3 à 10 personnes, à jouer ensemble."],["👀","Je te connais… tu aurais répondu ça !","Premium · 16 questions de prédiction."],["👨‍👩‍👧‍👦","Nos liens de fraternité","Premium · 32 questions pour les liens de fraternité."],["🧡","Parent & Enfant","Premium · souvenirs, tendresse, défis et complicité."],["💑","Couple","4 questions gratuites · pack complet 20 questions à 1 €."],["⌛","10 ans ou plus","4 questions gratuites · pack complet 20 questions à 1 €."]];
 const FREE_GAMES=new Set(["Le dé ENTRE NOUS","Qui me connaît ?","Apéro"]);
 const PREMIUM_GAMES=new Set(["Dinguerie","Souvenirs","Notre prochain projet","Quel est ton profil ?","Défis absurdes"]);
-const PREMIUM_EXP=new Set(["Complicité","Amitié","Amour","Bande","Je te connais… tu aurais répondu ça !","Nos liens de fraternité","Parent & Enfant","Piment"]);
-const PACK_EXP=new Set(["Couple","Sexfriend","Libertin","10 ans ou plus"]);
-const PACK_PRICE="1 €"; const PREMIUM_PRICE="4,99 €";
+const PREMIUM_EXP=new Set(["Complicité","Amitié","Amour","Bande","Je te connais… tu aurais répondu ça !","Nos liens de fraternité","Parent & Enfant"]);
+const ON_SE_LANCE_EXP=new Set(["Complicité","Amitié","Amour","Bande","Je te connais… tu aurais répondu ça !","Nos liens de fraternité","Parent & Enfant"]);
+const FREE_PREVIEW_EXP=new Set(["Couple","10 ans ou plus"]);
+const PACK_EXP=new Set(["Couple","10 ans ou plus","Piment","Sexfriend","Libertin"]);
+const ON_SE_LANCE_PRICE="3,99 €"; const PREMIUM_PRICE="6,99 €";
 
 let S=JSON.parse(localStorage.getItem("EN_MASTER")||'{"profile":{},"sessions":[],"memories":[],"partners":[],"premium":false}');
 let cur=null,hist=[],diceMode=false,remoteMode=false,remotePartnerName="",diceHistory={},currentTheme=null;
@@ -566,10 +569,11 @@ function enBottomBack(){const active=document.querySelector(".screen.active")?.i
 function goBackTo(fallback="home"){const target=hist.length?hist.pop():fallback;go(target,false)}
 function esc(s){return String(s).replace(/'/g,"\\\\'")}
 
-function hasPremium(){return isDemoMode() || !!S.premium || !!S.profile?.premium}
-function hasPack(name){return hasPremium() || !!S.packs?.includes(name)}
-function canOpenGame(name){return FREE_GAMES.has(name)||hasPremium()}
-function canOpenExperience(name){return name==="Notre premier lien" || name==="Se découvrir" || (PREMIUM_EXP.has(name)?hasPremium():PACK_EXP.has(name)?hasPack(name):true)}
+function hasOnSeLance(){return isDemoMode() || !!S.onSeLance || !!S.premium || !!S.profile?.premium || !!S.premiumFull}
+function hasPremium(){return isDemoMode() || !!S.premiumFull}
+function hasPack(name){return hasPremium()}
+function canOpenGame(name){return FREE_GAMES.has(name)||hasOnSeLance()}
+function canOpenExperience(name){return name==="Notre premier lien" || name==="Se découvrir" || FREE_PREVIEW_EXP.has(name) || (ON_SE_LANCE_EXP.has(name)?hasOnSeLance():PACK_EXP.has(name)?hasPremium():true)}
 function renderCards(){gameCards.innerHTML=GAMES.map(g=>{const locked=!canOpenGame(g[1]);return `<div class="card" onclick="openGame('${esc(g[1])}')"><div style="font-size:28px">${g[0]}</div><h3>${g[1]} ${locked?"🔒":""}</h3><p>${g[2]}</p></div>`}).join("");experienceCards.innerHTML=EXP.map(e=>{const locked=!canOpenExperience(e[1]);const action=locked?(PREMIUM_EXP.has(e[1])?`unlockPremium()`:`unlockPack('${esc(e[1])}')`):`openExperience('${esc(e[1])}')`;return `<div class="card" onclick="${action}"><div style="font-size:28px">${e[0]}</div><h3>${e[1]} ${locked?"🔒":""}</h3><p>${e[2]}</p></div>`}).join("")}
 let EN_EXP_MODE="a2",EN_EXP_PRESENCE="presentiel";
 let EN_GAME_MODE="a2",EN_GAME_PRESENCE="presentiel",EN_SELECTED_GAME="";let EN_PENDING_CHALLENGE_OPTS=null;
@@ -660,10 +664,9 @@ async function handleYotiReturn(){
  catch(error){if(status)status.textContent=error.message||"Impossible de confirmer le résultat Yoti.";showAdultGate()}
  const clean=new URL(location.href);clean.searchParams.delete("sessionId");clean.searchParams.delete("yoti_return");history.replaceState({},"",clean.pathname+clean.search+clean.hash);
 }
-async function openExperience(name){if(["Piment","Sexfriend","Libertin"].includes(name)&&!(await isAdultVerified())){return openAdultSpace()}if(!canOpenExperience(name)){return PREMIUM_EXP.has(name)?unlockPremium():unlockPack(name)}window.EN_SELECTED_EXPERIENCE=name;document.getElementById("experienceModePanel")?.scrollIntoView({behavior:"smooth",block:"start"});toast(`Format choisi : ${name}`)}
-function unlockPremium(){startStripeCheckout("premium")}
-function unlockPack(name){startStripeCheckout("pack:"+name)}
-function unlockSpecializedBundle(){startStripeCheckout("pack:all_specialized")}
+async function openExperience(name){if(["Piment","Sexfriend","Libertin"].includes(name)&&!(await isAdultVerified())){return openAdultSpace()}if(!canOpenExperience(name)){return ON_SE_LANCE_EXP.has(name)?unlockOnSeLance():unlockPremium()}window.EN_SELECTED_EXPERIENCE=name;document.getElementById("experienceModePanel")?.scrollIntoView({behavior:"smooth",block:"start"});toast(`Format choisi : ${name}`)}
+function unlockOnSeLance(){startStripeCheckout("on_se_lance")}
+function unlockPremium(){startStripeCheckout("premium_full")}
 
 async function startGame(name,opts={}){
 if(["Piment","Sexfriend","Libertin"].includes(name)&&!(await isAdultVerified())){return openAdultSpace()}
@@ -671,8 +674,8 @@ if(["Piment","Sexfriend","Libertin"].includes(name)&&!(await isAdultVerified()))
 const inviteParam=new URLSearchParams(location.search).get("invite");
 const isRemoteInvite=!!opts.remote || !!inviteParam;
 const isExperience=EXP.some(e=>e[1]===name);
-if(!isRemoteInvite && isExperience && !canOpenExperience(name)){return PACK_EXP.has(name)?unlockPack(name):unlockPremium()}
-if(!isRemoteInvite && !isExperience && !canOpenGame(name)){return unlockPremium()}
+if(!isRemoteInvite && isExperience && !canOpenExperience(name)){return PACK_EXP.has(name)?unlockPremium():unlockOnSeLance()}
+if(!isRemoteInvite && !isExperience && !canOpenGame(name)){return unlockOnSeLance()}
 if(name==="Défis absurdes"){
  const soft=["Mange une petite bouchée de citron avec une pincée de sel.","Cours 10 mètres en faisant une démarche complètement ridicule.","Marche 10 pas les yeux fermés, guidé(e) par quelqu’un.","Fais une imitation pendant 30 secondes.","Danse sans musique pendant 20 secondes.","Fais deviner un objet sans parler.","Fais le tour de la pièce en marchant comme un pingouin.","Chante le refrain d’une chanson avec une voix ridicule."];
  const hard=Q[name]||[];
@@ -684,7 +687,7 @@ if(name==="Défis absurdes"){
  go("game");setupGameUI();renderQuestion();return;
 }
 diceMode=name==="Le dé ENTRE NOUS"||opts.dice===true;remoteMode=isRemoteInvite;currentTheme=null;diceHistory={};
-let questions=(Q[name]||Q["Se découvrir"]);if(PACK_EXP.has(name)&&!hasPack(name))questions=questions.slice(0,4);cur={name,qs:diceMode?[]:questions,i:0,a:[],theme:null,inviteCode:opts.inviteCode||new URLSearchParams(location.search).get("invite")||"",mode:opts.mode||"a2",presence:opts.presence||"presentiel",players:opts.players||[],turnIndex:0,dinguerieContext:opts.dinguerieContext||""};
+let questions=(Q[name]||Q["Se découvrir"]);if(FREE_PREVIEW_EXP.has(name)&&!hasPremium())questions=questions.slice(0,4);cur={name,qs:diceMode?[]:questions,i:0,a:[],theme:null,inviteCode:opts.inviteCode||new URLSearchParams(location.search).get("invite")||"",mode:opts.mode||"a2",presence:opts.presence||"presentiel",players:opts.players||[],turnIndex:0,dinguerieContext:opts.dinguerieContext||""};
 S.sessions.unshift({name,status:"En cours",i:0,a:[],created:new Date().toISOString(),diceMode,remoteMode,partnerName:remotePartnerName,mode:opts.mode||"a2",presence:opts.presence||"presentiel",players:opts.players||[],turnIndex:0,dinguerieContext:opts.dinguerieContext||"",inviteCode:opts.inviteCode||new URLSearchParams(location.search).get("invite")||""});S.sessions=S.sessions.slice(0,30);save();trackEvent("game_started",{game:name,dice:!!diceMode,remote:!!remoteMode});go("game");setupGameUI();
 if(diceMode){question.textContent="Lance le dé pour choisir un thème.";round.textContent="🎲 Le dé ENTRE NOUS";meta.textContent="6 thèmes";bar.style.width="0%";answer.value="";return}
 renderQuestion();
