@@ -641,10 +641,10 @@ function startSelectedExperience(){
  }
  startGame(name,{remote:false,partnerName:cfg.partner,mode:cfg.mode,presence:cfg.presence,players:cfg.players});
 }
-function isAdultVerified(){return localStorage.getItem("EN_ADULT_AGE_OK")==="1"}
+async function isAdultVerified(){try{const r=await fetch("/api/yoti/access",{credentials:"same-origin"});const d=await r.json();return !!(r.ok&&d.verified===true)}catch(_){return false}}
 function showAdultGate(){document.getElementById("adultAgeGate")?.classList.remove("hidden");document.getElementById("adultSpaces")?.classList.add("hidden")}
 function showAdultSpaces(){document.getElementById("adultAgeGate")?.classList.add("hidden");document.getElementById("adultSpaces")?.classList.remove("hidden")}
-function openAdultSpace(){go("adultAccess");if(isAdultVerified())showAdultSpaces();else showAdultGate();handleYotiReturn()}
+async function openAdultSpace(){go("adultAccess");if(await isAdultVerified())showAdultSpaces();else showAdultGate();handleYotiReturn()}
 async function startYotiVerification(){
  const btn=document.getElementById("yotiVerifyBtn"),status=document.getElementById("yotiStatus");
  if(btn){btn.disabled=true;btn.textContent="Connexion à Yoti…"}if(status)status.textContent="Création d'une session sécurisée…";
@@ -660,13 +660,13 @@ async function handleYotiReturn(){
  catch(error){if(status)status.textContent=error.message||"Impossible de confirmer le résultat Yoti.";showAdultGate()}
  const clean=new URL(location.href);clean.searchParams.delete("sessionId");clean.searchParams.delete("yoti_return");history.replaceState({},"",clean.pathname+clean.search+clean.hash);
 }
-function openExperience(name){if(["Piment","Libertin"].includes(name)&&!isAdultVerified()){return openAdultSpace()}if(!canOpenExperience(name)){return PREMIUM_EXP.has(name)?unlockPremium():unlockPack(name)}window.EN_SELECTED_EXPERIENCE=name;document.getElementById("experienceModePanel")?.scrollIntoView({behavior:"smooth",block:"start"});toast(`Format choisi : ${name}`)}
+async function openExperience(name){if(["Piment","Libertin"].includes(name)&&!(await isAdultVerified())){return openAdultSpace()}if(!canOpenExperience(name)){return PREMIUM_EXP.has(name)?unlockPremium():unlockPack(name)}window.EN_SELECTED_EXPERIENCE=name;document.getElementById("experienceModePanel")?.scrollIntoView({behavior:"smooth",block:"start"});toast(`Format choisi : ${name}`)}
 function unlockPremium(){startStripeCheckout("premium")}
 function unlockPack(name){startStripeCheckout("pack:"+name)}
 function unlockSpecializedBundle(){startStripeCheckout("pack:all_specialized")}
 
 async function startGame(name,opts={}){
-if(["Piment","Libertin"].includes(name)&&!isAdultVerified()){return openAdultSpace()}
+if(["Piment","Libertin"].includes(name)&&!(await isAdultVerified())){return openAdultSpace()}
 /* Une personne invitée rejoint gratuitement : une invitation ou opts.remote suffit à bypasser le paywall. */
 const inviteParam=new URLSearchParams(location.search).get("invite");
 const isRemoteInvite=!!opts.remote || !!inviteParam;
@@ -1113,6 +1113,7 @@ setTimeout(()=>trackEvent("app_opened",{source:location.protocol}),300);
 refreshEntitlements();
 const params=new URLSearchParams(location.search);
 if(params.get("reset")==="1")window.__EN_PASSWORD_RECOVERY=true;
+if(params.has("sessionId")){go("adultAccess");showAdultGate();setTimeout(handleYotiReturn,0)}
 if(params.get("payment")==="success"){trackEvent("payment_success",{source:"stripe_redirect"});toast("Paiement reçu ❤️ Activation de ton accès...");setTimeout(refreshEntitlements,1800);}
 const invite=params.get("invite");
 if(invite){setTimeout(()=>handlePrivateInvite(),250);}
