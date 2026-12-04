@@ -116,7 +116,7 @@ body.light .progress{background:#eee5e9}
 </div>
 <button class="btn" style="margin-top:12px" type="button" onclick="startSelectedGame()">Commencer le jeu ❤️</button>
 </div>
-<div class="panel"><b>📂 Mes parties</b><p class="small">Retrouve une partie en cours sans repartir de zéro.</p><button class="btn ghost" onclick="go('sessions')">Reprendre une partie</button></div><div class="grid" id="gameCards"></div></section>
+<div class="panel" style="border-color:#9b536b"><b>🌶️ CALIENTE +18</b><p class="small">L’univers des jeux adultes ENTRE NOUS, réservé aux personnes majeures.</p><button class="btn ghost" onclick="openAdultSpace()">Accéder à CALIENTE +18</button></div><div class="panel"><b>📂 Mes parties</b><p class="small">Retrouve une partie en cours sans repartir de zéro.</p><button class="btn ghost" onclick="go('sessions')">Reprendre une partie</button></div><div class="grid" id="gameCards"></div></section>
 
 <section id="conceptInfo" class="screen"><button class="back btn ghost" onclick="goBackTo('home')">← Retour</button><div class="hero"><h1>Des questions qui rapprochent.<br>Des moments qui restent.</h1><p class="p">ENTRE NOUS, c’est une expérience pensée pour jouer, échanger, se découvrir et créer de vrais souvenirs — à deux, entre amis ou à distance.</p></div><div class="panel"><b>✨ Offre Free</b><p class="small"><b>Se découvrir · 20 questions · 3 jeux.</b> Les univers spécialisés <b>Couple, Libertin, Sexfriend et 10 ans ou plus</b> proposent chacun <b>4 questions gratuites</b> pour les découvrir.</p></div><div class="panel"><div class="badge">✨ Premium · 4,99 €</div><p class="small">Débloque <b>Amour, Amitié, Piment et Complicité</b>, ainsi que <b>4 jeux supplémentaires</b>.</p><button class="btn ghost" onclick="unlockPremium()">Débloquer Premium · 4,99 €</button></div><div class="panel"><div class="badge">🎁 Packs spécialisés · 1 € chacun</div><p class="small">Chaque pack spécialisé contient <b>20 questions</b> : Couple, Libertin, Sexfriend ou 10 ans ou plus.</p><div class="actions" style="flex-wrap:wrap;margin-top:10px"><button class="btn ghost" onclick="unlockPack('Couple')">Couple · 1 €</button><button class="btn ghost" onclick="unlockPack('Libertin')">Libertin · 1 €</button><button class="btn ghost" onclick="unlockPack('Sexfriend')">Sexfriend · 1 €</button><button class="btn ghost" onclick="unlockPack('10 ans ou plus')">10 ans ou plus · 1 €</button><button class="btn" onclick="unlockSpecializedBundle()">🎁 Les 4 packs · 4 €</button></div><p class="small" style="margin-top:8px">Le pack complet débloque les <b>4 questionnaires spécialisés</b> en un seul paiement : <b>80 questions</b> au total.</p></div><div class="panel"><b>🔎 À venir</b><p class="small">De nouveaux questionnaires et jeux enrichiront ENTRE NOUS, notamment des concepts LGBTQIA+ et d'autres univers.</p></div></section>
 
@@ -139,8 +139,16 @@ body.light .progress{background:#eee5e9}
 </div>
 <button class="btn" style="margin-top:12px" type="button" onclick="startSelectedExperience()">Commencer la partie ❤️</button>
 </div>
-<div class="grid" id="experienceCards"></div></section>
+<div class="panel" style="border-color:#9b536b"><b>🔥 FRISSONS</b><p class="small">Les questionnaires adultes, réservés aux personnes majeures.</p><button class="btn ghost" onclick="openAdultSpace()">Accéder à FRISSONS</button></div><div class="grid" id="experienceCards"></div></section>
 
+<section id="adultAccess" class="screen">
+<button class="back btn ghost" onclick="goBackTo('home')">← Retour</button>
+<div class="hero"><div class="eyebrow">Univers adultes · +18</div><h1>FRISSONS & CALIENTE.</h1><p class="p">Deux univers distincts, accessibles uniquement aux personnes majeures.</p></div>
+<div id="adultAgeGate" class="panel"><b>🔞 Vérification de majorité</b><p class="small">Indique ta date de naissance pour confirmer que tu as au moins 18 ans. Ta date de naissance n’est pas conservée : seule la validation de majorité est mémorisée sur cet appareil.</p><label class="small" for="adultBirthDate">Date de naissance</label><input id="adultBirthDate" class="input" type="date" max="2026-12-04"><button class="btn" style="margin-top:10px" onclick="verifyAdultAge()">Confirmer ma majorité</button><p class="fine">La déclaration de date de naissance est un contrôle d’accès déclaratif, pas une vérification d’identité officielle.</p></div>
+<div id="adultSpaces" class="hidden">
+<div class="panel" style="border-color:#9b536b"><div style="font-size:30px">🔥</div><h2>FRISSONS</h2><p class="small">Questionnaires adultes pour explorer les envies, les limites et la complicité. L’accès aux questionnaires payants reste soumis à l’offre Premium ou au pack correspondant.</p><div class="grid"><div class="card" onclick="openExperience('Piment')"><h3>🌶️ Piment</h3><p>Questionnaire adulte</p></div><div class="card" onclick="openExperience('Libertin')"><h3>🖤 Libertin</h3><p>Pack spécialisé adulte</p></div></div></div>
+<div class="panel" style="border-color:#9b536b"><div style="font-size:30px">🌶️</div><h2>CALIENTE +18</h2><p class="small">L’espace dédié aux jeux et défis adultes. Son accès est maintenant identifié séparément des jeux classiques.</p><p class="fine">Les jeux dédiés à CALIENTE restent à intégrer : aucun jeu classique n’est présenté à tort comme un contenu adulte.</p></div>
+</div></section>
 <section id="game" class="screen">
 <button class="back btn ghost" onclick="quit()">← Retour / enregistrer</button>
 <div id="dicePanel" class="panel hidden">
@@ -633,12 +641,16 @@ function startSelectedExperience(){
  }
  startGame(name,{remote:false,partnerName:cfg.partner,mode:cfg.mode,presence:cfg.presence,players:cfg.players});
 }
-function openExperience(name){if(!canOpenExperience(name)){return PREMIUM_EXP.has(name)?unlockPremium():unlockPack(name)}window.EN_SELECTED_EXPERIENCE=name;document.getElementById("experienceModePanel")?.scrollIntoView({behavior:"smooth",block:"start"});toast(`Format choisi : ${name}`)}
+function isAdultVerified(){return localStorage.getItem("EN_ADULT_AGE_OK")==="1"}
+function openAdultSpace(){if(isAdultVerified()){document.getElementById("adultAgeGate")?.classList.add("hidden");document.getElementById("adultSpaces")?.classList.remove("hidden")}else{document.getElementById("adultAgeGate")?.classList.remove("hidden");document.getElementById("adultSpaces")?.classList.add("hidden")}go("adultAccess")}
+function verifyAdultAge(){const value=document.getElementById("adultBirthDate")?.value;if(!value)return toast("Indique ta date de naissance.");const d=new Date(value+"T00:00:00");const today=new Date();let age=today.getFullYear()-d.getFullYear();const before=today.getMonth()<d.getMonth()||(today.getMonth()===d.getMonth()&&today.getDate()<d.getDate());if(before)age--;if(!Number.isFinite(d.getTime())||d>today)return toast("Date de naissance invalide.");if(age<18)return toast("Cet espace est réservé aux personnes majeures.");localStorage.setItem("EN_ADULT_AGE_OK","1");document.getElementById("adultAgeGate")?.classList.add("hidden");document.getElementById("adultSpaces")?.classList.remove("hidden");toast("Majorité confirmée 🔞")}
+function openExperience(name){if(["Piment","Libertin"].includes(name)&&!isAdultVerified()){return openAdultSpace()}if(!canOpenExperience(name)){return PREMIUM_EXP.has(name)?unlockPremium():unlockPack(name)}window.EN_SELECTED_EXPERIENCE=name;document.getElementById("experienceModePanel")?.scrollIntoView({behavior:"smooth",block:"start"});toast(`Format choisi : ${name}`)}
 function unlockPremium(){startStripeCheckout("premium")}
 function unlockPack(name){startStripeCheckout("pack:"+name)}
 function unlockSpecializedBundle(){startStripeCheckout("pack:all_specialized")}
 
 async function startGame(name,opts={}){
+if(["Piment","Libertin"].includes(name)&&!isAdultVerified()){return openAdultSpace()}
 /* Une personne invitée rejoint gratuitement : une invitation ou opts.remote suffit à bypasser le paywall. */
 const inviteParam=new URLSearchParams(location.search).get("invite");
 const isRemoteInvite=!!opts.remote || !!inviteParam;
