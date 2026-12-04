@@ -888,7 +888,7 @@ function buildNotrePremierLienRecap(){
   }
  }
 }
-function finish(){if(S.sessions[0]){S.sessions[0].status="Terminée";S.sessions[0].i=cur.qs.length;S.sessions[0].a=cur.a}buildNotrePremierLienRecap();save();launchConfetti();go("finish",false)}
+function finish(){const recapPanel=document.getElementById("discoveryRecap");if(recapPanel){recapPanel.classList.add("hidden");recapPanel.innerHTML=""}if(S.sessions[0]){S.sessions[0].status="Terminée";S.sessions[0].i=cur.qs.length;S.sessions[0].a=cur.a}buildNotrePremierLienRecap();save();launchConfetti();go("finish",false)}
 function quit(){if(cur&&S.sessions[0]){S.sessions[0].i=cur.i;S.sessions[0].a=cur.a}save();go("sessions",false)}
 function renderSessions(){sessionList.innerHTML=S.sessions.length?S.sessions.map((s,i)=>`<div class="panel"><span class="badge">${s.status}</span><h3>${s.name}</h3><p class="small">Progression : ${Math.min(s.i||0,(s.diceMode?6:(Q[s.name]||[]).length))} cartes</p><div class="actions"><button class="btn" onclick="resume(${i})">Reprendre</button><button class="btn ghost" onclick="delSession(${i})">Supprimer</button></div></div>`).join(""):`<div class="empty">Aucune partie pour le moment.</div>`}
 function resume(i){const s=S.sessions[i];let questions=(Q[s.name]||Q["Se découvrir"]);if(PACK_EXP.has(s.name)&&!hasPack(s.name))questions=questions.slice(0,4);cur={name:s.name,qs:s.diceMode?[]:(s.name==="Défis absurdes"?(s.challengeLevel==="hard"?(Q[s.name]||[]):["Mange une petite bouchée de citron avec une pincée de sel.","Cours 10 mètres en faisant une démarche complètement ridicule.","Marche 10 pas les yeux fermés, guidé(e) par quelqu’un.","Fais une imitation pendant 30 secondes.","Danse sans musique pendant 20 secondes.","Fais deviner un objet sans parler.","Fais le tour de la pièce en marchant comme un pingouin.","Chante le refrain d’une chanson avec une voix ridicule."]):questions),i:s.i||0,a:s.a||[],theme:s.theme||null,challengeLevel:s.challengeLevel||null,inviteCode:s.inviteCode||"",mode:s.mode||"a2",presence:s.presence||"presentiel",players:s.players||[],turnIndex:s.turnIndex||0,challengePlayerOrder:Array.isArray(s.challengePlayerOrder)?s.challengePlayerOrder:((s.mode==="bande"&&s.name==="Défis absurdes"&&Array.isArray(s.players))?s.players.map((_,i)=>i):[]),challengeTurnIndex:s.challengeTurnIndex||0,dinguerieContext:s.dinguerieContext||"",qmkPhase:s.qmkPhase||null,qmkTargetOrder:s.qmkTargetOrder||null,qmkRound:s.qmkRound||0,qmkTargetIndex:s.qmkTargetIndex??null,qmkQuestionIndex:s.qmkQuestionIndex??null,qmkTargetAnswer:s.qmkTargetAnswer||"",qmkGuesserIndex:s.qmkGuesserIndex||0,qmkGuesserAnswers:s.qmkGuesserAnswers||{},qmkRevealed:!!s.qmkRevealed};diceMode=!!s.diceMode;remoteMode=!!s.remoteMode||s.presence==="distance";remotePartnerName=s.partnerName||"";go("game");setupGameUI();if(diceMode){question.textContent="Lance le dé pour choisir un thème.";round.textContent="🎲 Le dé ENTRE NOUS";meta.textContent="6 thèmes"}else renderQuestion()}
@@ -1057,11 +1057,12 @@ async function handleSharedQuestion(){
 async function shareRecap(){
  const total=cur?.qs?.length||0,done=Math.min(cur?.i||0,total),percent=total?Math.round(done/total*100):0;
  const savedResult=S.sessions?.[0]?.profileResult||"";
+ const discoveryDetails=cur?.name==="Notre premier lien"?"\\n\\n💗 Notre premier lien\\n"+(cur.qs||[]).map((q,i)=>{const a=String(cur.a?.[i]||"").trim();return a?q+"\\n→ "+a:""}).filter(Boolean).join("\\n\\n"):"";
  const text=`ENTRE NOUS ❤️
 
 🎮 Expérience : ${cur?.name||"ENTRE NOUS"}
 📊 Progression : ${percent}%
-📝 Cartes répondues : ${done}/${total}${savedResult?`\n🏆 ${savedResult}`:""}
+📝 Cartes répondues : ${done}/${total}${savedResult?`\n🏆 ${savedResult}`:""}${discoveryDetails}
 
 👉 Voir mon résultat :
 `;
