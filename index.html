@@ -1057,7 +1057,7 @@ async function handleSharedQuestion(){
 async function shareRecap(){
  const total=cur?.qs?.length||0,done=Math.min(cur?.i||0,total),percent=total?Math.round(done/total*100):0;
  const savedResult=S.sessions?.[0]?.profileResult||"";
- const discoveryDetails=cur?.name==="Notre premier lien"?"\\n\\n💗 Notre premier lien\\n"+(cur.qs||[]).map((q,i)=>{const a=String(cur.a?.[i]||"").trim();return a?q+"\\n→ "+a:""}).filter(Boolean).join("\\n\\n"):"";
+ const discoveryDetails=cur?.name==="Notre premier lien"?"\n\n💗 Notre premier lien\n"+(cur.qs||[]).map((q,i)=>{const a=String(cur.a?.[i]||"").trim();return a?q+"\n→ "+a:""}).filter(Boolean).join("\n\n"):"";
  const text=`ENTRE NOUS ❤️
 
 🎮 Expérience : ${cur?.name||"ENTRE NOUS"}
