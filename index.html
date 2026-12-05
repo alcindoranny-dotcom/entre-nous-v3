@@ -569,11 +569,13 @@ function enBottomBack(){const active=document.querySelector(".screen.active")?.i
 function goBackTo(fallback="home"){const target=hist.length?hist.pop():fallback;go(target,false)}
 function esc(s){return String(s).replace(/'/g,"\\\\'")}
 
-function hasOnSeLance(){return isDemoMode() || !!S.onSeLance || !!S.premium || !!S.profile?.premium || !!S.premiumFull}
-function hasPremium(){return isDemoMode() || !!S.premiumFull}
-function hasPack(name){return hasPremium()}
-function canOpenGame(name){return FREE_GAMES.has(name)||hasOnSeLance()}
-function canOpenExperience(name){return name==="Notre premier lien" || name==="Se découvrir" || FREE_PREVIEW_EXP.has(name) || (ON_SE_LANCE_EXP.has(name)?hasOnSeLance():PACK_EXP.has(name)?hasPremium():true)}
+// MODE TEST V8 : tous les contenus payants sont ouverts temporairement pour les essais.
+const EN_TEST_OPEN_ALL=true;
+function hasOnSeLance(){return EN_TEST_OPEN_ALL || isDemoMode() || !!S.onSeLance || !!S.premium || !!S.profile?.premium || !!S.premiumFull}
+function hasPremium(){return EN_TEST_OPEN_ALL || isDemoMode() || !!S.premiumFull}
+function hasPack(name){return EN_TEST_OPEN_ALL || hasPremium()}
+function canOpenGame(name){return EN_TEST_OPEN_ALL || FREE_GAMES.has(name)||hasOnSeLance()}
+function canOpenExperience(name){return EN_TEST_OPEN_ALL || name==="Notre premier lien" || name==="Se découvrir" || FREE_PREVIEW_EXP.has(name) || (ON_SE_LANCE_EXP.has(name)?hasOnSeLance():PACK_EXP.has(name)?hasPremium():true)}
 function renderCards(){gameCards.innerHTML=GAMES.map(g=>{const locked=!canOpenGame(g[1]);return `<div class="card" onclick="openGame('${esc(g[1])}')"><div style="font-size:28px">${g[0]}</div><h3>${g[1]} ${locked?"🔒":""}</h3><p>${g[2]}</p></div>`}).join("");experienceCards.innerHTML=EXP.map(e=>{const locked=!canOpenExperience(e[1]);const action=locked?(PREMIUM_EXP.has(e[1])?`unlockPremium()`:`unlockPack('${esc(e[1])}')`):`openExperience('${esc(e[1])}')`;return `<div class="card" onclick="${action}"><div style="font-size:28px">${e[0]}</div><h3>${e[1]} ${locked?"🔒":""}</h3><p>${e[2]}</p></div>`}).join("")}
 let EN_EXP_MODE="a2",EN_EXP_PRESENCE="presentiel";
 let EN_GAME_MODE="a2",EN_GAME_PRESENCE="presentiel",EN_SELECTED_GAME="";let EN_PENDING_CHALLENGE_OPTS=null;
