@@ -86,6 +86,40 @@ body.light .progress{background:#eee5e9}
 .nav button{min-height:70px;padding:10px 10px;font-size:15px;gap:5px}
 .nav button span{font-size:22px}
 @media(max-width:420px){.nav{min-height:78px}.nav button{min-height:72px;font-size:15px}}
+/* EN_V8_VISUAL_IDENTITY */
+:root{--bg:#291421;--panel:#321a29;--line:#684052;--pink:#D88FA7;--prune:#54283B;--red:#A94F69;--gold:#D8B45B;--text:#FFF8FA;--muted:#D2BBC5;--adult-gold:#FFB000;--adult-orange:#FF7900;--adult-fire:#FF3B20;--adult-red:#C90024}
+body{background:radial-gradient(ellipse at 50% -15%,#54283B 0%,#291421 48%,#1b1019 100%)}
+.card{transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}.card:active{transform:scale(.985)}
+.card.en-exp-discovery{background:linear-gradient(145deg,#D88FA7,#54283B);border-color:#D88FA7}
+.card.en-exp-complicity{background:linear-gradient(145deg,#8D4662,#321a29);border-color:#A94F69}
+.card.en-exp-friendship{background:linear-gradient(145deg,#54283B,#291421);border-color:#81516A}
+.card.en-exp-love{background:linear-gradient(145deg,#A94F69,#4b1b30);border-color:#D36D88}
+.card.en-exp-family{background:linear-gradient(145deg,#744057,#291421);border-color:#A96A82}
+.card.en-exp-group{background:linear-gradient(145deg,#54283B,#24121d);border-color:#9A536F}
+.card.en-exp-reflection{background:linear-gradient(145deg,#704157,#321a29);border-color:#B06D86}
+.card.en-exp-neutral{background:linear-gradient(145deg,#432337,#291421);border-color:#684052}
+.card.en-game-social{background:linear-gradient(145deg,#8A405B,#321a29);border-color:#B45D78}
+.card.en-game-knowledge{background:linear-gradient(145deg,#54283B,#291421);border-color:#946078}
+.card.en-game-challenge{background:linear-gradient(145deg,#73334B,#291421);border-color:#A94F69}
+.card.en-game-premium{background:linear-gradient(145deg,#4B293B,#291421);border-color:#D8B45B}
+#adultAccess .hero:after{content:"";position:absolute;inset:-22px -12px -18px;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 50% 100%,rgba(255,121,0,.17),transparent 65%)}
+#adultAccess .adult-panel{position:relative;overflow:hidden;background:linear-gradient(145deg,#321a29 0%,#291421 52%,#3b151d 100%);border:1px solid rgba(255,121,0,.65)!important;box-shadow:0 12px 36px rgba(0,0,0,.2),inset 0 0 28px rgba(255,59,32,.07)}
+#adultAccess .adult-panel:before{content:"";position:absolute;inset:0 0 auto;height:4px;background:linear-gradient(90deg,#FFB000,#FF7900,#FF3B20,#C90024)}
+#adultAccess .adult-panel h2{color:#FFB000;letter-spacing:.04em}
+#adultAccess .adult-kicker{color:#FF7900;text-transform:uppercase;letter-spacing:.18em;font-size:11px;font-weight:700}
+#adultAccess .adult-subtitle{color:#F0DCE2}
+#adultAccess .adult-card{background:linear-gradient(155deg,rgba(255,121,0,.19),rgba(84,40,59,.72) 58%,rgba(41,20,33,.98));border:1px solid rgba(255,121,0,.7);box-shadow:inset 0 0 18px rgba(255,59,32,.08)}
+#adultAccess .adult-card h3{color:#FFD078}#adultAccess .adult-card p{color:#F0DCE2}
+#adultAccess .caliente-panel{border-color:#FF3B20!important;background:linear-gradient(145deg,#351622,#291421 55%,#4a101d)!important}
+#adultAccess .caliente-panel h2{color:#FF6A35}
+#adultAccess .adult-flame{font-size:34px;filter:drop-shadow(0 0 10px rgba(255,121,0,.55))}
+#adultAccess .adult-fireline{height:5px;border-radius:99px;background:linear-gradient(90deg,#FFB000,#FF7900,#FF3B20,#C90024);margin:12px 0}
+#adultAccess .adult-note{border-left:3px solid #FF7900;padding-left:12px;color:#F0DCE2}
+body.light #adultAccess .adult-panel,body.light #adultAccess .caliente-panel{background:linear-gradient(145deg,#fff3e5,#fff 60%,#ffe8df)!important}
+body.light #adultAccess .adult-panel h2,body.light #adultAccess .adult-card h3{color:#9e3b22}
+body.light #adultAccess .adult-card p,body.light #adultAccess .adult-subtitle,body.light #adultAccess .adult-note{color:#54283B}
+@media(max-width:520px){#adultAccess .adult-panel{padding:18px}#adultAccess .adult-card{min-height:120px}}
+
 </style>
 </head>
 <body>
@@ -147,8 +181,8 @@ body.light .progress{background:#eee5e9}
 <div class="hero"><div class="eyebrow">Univers réservé aux majeurs</div><h1>Ton espace adulte.</h1><p class="p">Deux univers distincts à explorer. Accès ouvert temporairement pendant la phase de test.</p></div>
 <div id="adultAgeGate" class="panel" style="border-color:#9b536b"><div style="font-size:32px">🔞</div><h2>Un accès réservé aux 18 ans et plus</h2><p class="small">Pour entrer dans cet espace, confirme ta majorité avec Yoti. ENTRE NOUS ne te demandera pas de saisir ta date de naissance dans l'application.</p><button id="yotiVerifyBtn" class="btn" style="margin-top:10px" onclick="startYotiVerification()">Vérifier mon âge avec Yoti</button><p id="yotiStatus" class="fine" style="margin-top:10px">La vérification s'effectue auprès de Yoti. L'accès reste fermé tant que le résultat n'a pas confirmé la majorité.</p></div>
 <div id="adultSpaces" class="hidden">
-<div class="panel" style="border-color:#9b536b"><div style="font-size:30px">🔥</div><h2>FRISSONS</h2><p class="small">Les questionnaires adultes ENTRE NOUS.</p><div class="grid"><div class="card en-card en-tone-red" onclick="openExperience('Piment')"><h3>🌶️ Piment</h3><p>Un questionnaire pour explorer tes envies et tes limites.</p></div><div class="card en-card en-tone-dark" onclick="openExperience('Sexfriend')"><h3>💋 Sexfriend</h3><p>Des échanges sans tabou, dans le respect de chacun.</p></div><div class="card en-card en-tone-dark" onclick="openExperience('Libertin')"><h3>🖤 Libertin</h3><p>Pack adulte · 1 €</p></div></div></div>
-<div class="panel" style="border-color:#9b536b"><div style="font-size:30px">🌶️</div><h2>CALIENTE +18</h2><p class="small">L'univers des jeux et défis adultes. Les contenus dédiés seront ajoutés ici, séparément des jeux classiques.</p><p class="fine">La validation Yoti autorise l'accès à l'espace ; les abonnements et achats Premium restent applicables séparément.</p></div></div></section>
+<div class="panel adult-panel"><div class="adult-kicker">Questionnaires adultes</div><div class="adult-flame">🔥</div><h2 class="adult-section-title">FRISSONS</h2><p class="small adult-subtitle">L’intensité des confidences. Des questions pour explorer les envies, les limites et les complicités.</p><div class="adult-fireline"></div><div class="grid"><div class="card adult-card" onclick="openExperience('Piment')"><div class="adult-flame">🌶️</div><h3>Piment</h3><p>Oser les questions qui font monter la température.</p></div><div class="card adult-card" onclick="openExperience('Sexfriend')"><div class="adult-flame">💋</div><h3>Sexfriend</h3><p>Parler librement des envies et des attentes.</p></div><div class="card adult-card" onclick="openExperience('Libertin')"><div class="adult-flame">🖤</div><h3>Libertin</h3><p>Explorer les désirs et les limites de chacun.</p></div></div></div>
+<div class="panel adult-panel caliente-panel"><div class="adult-kicker">Jeux et défis adultes</div><div class="adult-flame">🌶️</div><h2 class="adult-section-title">CALIENTE +18</h2><p class="small adult-subtitle">Le jeu monte en température.</p><div class="adult-fireline"></div><p class="adult-note">L’espace des jeux et défis adultes. Les contenus dédiés seront ajoutés ici, séparément des jeux classiques.</p><p class="fine">Accès ouvert temporairement pour les essais. La vérification de majorité et les conditions d’achat seront réactivées avant la mise en production.</p></div></div></section>
 <section id="game" class="screen">
 <button class="back btn ghost" onclick="quit()">← Retour / enregistrer</button>
 <div id="dicePanel" class="panel hidden">
@@ -577,7 +611,8 @@ function hasPremium(){return EN_TEST_OPEN_ALL || isDemoMode() || !!S.premiumFull
 function hasPack(name){return EN_TEST_OPEN_ALL || hasPremium()}
 function canOpenGame(name){return EN_TEST_OPEN_ALL || FREE_GAMES.has(name)||hasOnSeLance()}
 function canOpenExperience(name){return EN_TEST_OPEN_ALL || name==="Notre premier lien" || name==="Se découvrir" || FREE_PREVIEW_EXP.has(name) || (ON_SE_LANCE_EXP.has(name)?hasOnSeLance():PACK_EXP.has(name)?hasPremium():true)}
-function renderCards(){gameCards.innerHTML=GAMES.map(g=>{const locked=!canOpenGame(g[1]);return `<div class="card" onclick="openGame('${esc(g[1])}')"><div style="font-size:28px">${g[0]}</div><h3>${g[1]} ${locked?"🔒":""}</h3><p>${g[2]}</p></div>`}).join("");experienceCards.innerHTML=EXP.map(e=>{const locked=!canOpenExperience(e[1]);const action=locked?(PREMIUM_EXP.has(e[1])?`unlockPremium()`:`unlockPack('${esc(e[1])}')`):`openExperience('${esc(e[1])}')`;return `<div class="card" onclick="${action}"><div style="font-size:28px">${e[0]}</div><h3>${e[1]} ${locked?"🔒":""}</h3><p>${e[2]}</p></div>`}).join("")}
+function enCardTone(name,kind){if(kind==="exp"){if(["Notre premier lien","Se découvrir"].includes(name))return "en-exp-discovery";if(name==="Complicité")return "en-exp-complicity";if(["Amitié","Nos liens de fraternité"].includes(name))return "en-exp-friendship";if(["Amour","Couple"].includes(name))return "en-exp-love";if(name==="Parent & Enfant")return "en-exp-family";if(name==="Bande")return "en-exp-group";if(["Homme & Femme","10 ans ou plus","Je te connais… tu aurais répondu ça !"].includes(name))return "en-exp-reflection";return "en-exp-neutral"}if(/défi|challenge|dinguerie|piment/i.test(name))return "en-game-challenge";if(/qui me connaît|profil|souvenir|connais/i.test(name))return "en-game-knowledge";if(/apéro|bande|dé entre nous/i.test(name))return "en-game-social";return "en-game-premium"}
+function renderCards(){gameCards.innerHTML=GAMES.map(g=>{const locked=!canOpenGame(g[1]);return '<div class="card '+enCardTone(g[1],'game')+'" onclick="openGame(\''+esc(g[1])+'\')"><div style="font-size:28px">'+g[0]+'</div><h3>'+g[1]+' '+(locked?'🔒':'')+'</h3><p>'+g[2]+'</p></div>'}).join('');experienceCards.innerHTML=EXP.map(e=>{const locked=!canOpenExperience(e[1]);const action=locked?(PREMIUM_EXP.has(e[1])?'unlockPremium()':"unlockPack('"+esc(e[1])+"')'):"openExperience('"+esc(e[1])+"')";return '<div class="card '+enCardTone(e[1],'exp')+'" onclick="'+action+'"><div style="font-size:28px">'+e[0]+'</div><h3>'+e[1]+' '+(locked?'🔒':'')+'</h3><p>'+e[2]+'</p></div>'}).join('')}
 let EN_EXP_MODE="a2",EN_EXP_PRESENCE="presentiel";
 let EN_GAME_MODE="a2",EN_GAME_PRESENCE="presentiel",EN_SELECTED_GAME="";let EN_PENDING_CHALLENGE_OPTS=null;
 
