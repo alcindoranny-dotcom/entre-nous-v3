@@ -183,6 +183,28 @@ body.light .adult-hero h1{color:#54283B}body.light .adult-hero .adult-subtitle{c
 body.light .adult-hero-tags span{color:#71374f;border-color:#d9a8b8}
 body.light .adult-world{box-shadow:0 12px 30px rgba(70,30,48,.09)}
 @media(prefers-reduced-motion:reduce){.card,.btn,.panel,.progress i,.question{animation:none!important;transition:none!important}}
+
+/* Calculateur de durée — Notre histoire en chiffres */
+.en-time-card{position:relative;overflow:hidden;margin:18px 0 20px;padding:22px;border:1px solid rgba(216,143,167,.34);border-radius:26px;background:radial-gradient(circle at 90% 8%,rgba(226,157,181,.24),transparent 34%),linear-gradient(140deg,#3b2030 0%,#281823 58%,#21151e 100%);box-shadow:0 18px 42px rgba(0,0,0,.18);color:#fff7fa}
+.en-time-card:after{content:"♡";position:absolute;right:18px;top:12px;font-size:92px;line-height:1;color:rgba(255,220,232,.07);pointer-events:none}
+.en-time-kicker{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#e8b6c8;font-weight:800}
+.en-time-card h2{font-family:Georgia,serif;font-size:clamp(25px,6vw,34px);font-weight:500;line-height:1.12;margin:9px 0;color:#fff7fa}
+.en-time-card .en-time-intro{font-size:13px;line-height:1.55;color:#e8d2dc;max-width:330px;margin:0 0 18px}
+.en-time-form{position:relative;z-index:1;display:grid;grid-template-columns:1fr auto;gap:9px;align-items:end}
+.en-time-form label{display:block;font-size:11px;color:#f0d9e2;margin:0 0 7px;font-weight:700}
+.en-time-form input{width:100%;min-height:48px;border-radius:14px;border:1px solid rgba(255,255,255,.2);padding:0 13px;background:rgba(255,255,255,.1);color:#fff;font:inherit;color-scheme:dark}
+.en-time-form .btn{min-height:48px;margin:0;white-space:nowrap;background:linear-gradient(135deg,#e9a9bf,#bd5e82);color:#321a27;border:0;font-weight:800}
+.en-time-result{position:relative;z-index:1;display:none;margin-top:18px;padding:17px;border-radius:19px;background:rgba(255,247,250,.97);color:#492638;text-align:center;animation:enTimeReveal .55s ease both}
+.en-time-result.show{display:block}
+.en-time-result .en-time-total{font:500 clamp(38px,10vw,54px)/1 Georgia,serif;letter-spacing:-1.5px;color:#a8446b}
+.en-time-result .en-time-unit{font-size:13px;font-weight:800;letter-spacing:.7px;color:#87435e;margin-top:5px}
+.en-time-result .en-time-detail{font-size:12px;color:#755665;margin-top:9px}
+.en-time-result .en-time-heart{font-size:21px;color:#c45c83;margin-top:10px;animation:enHeartBeat 1.8s ease-in-out infinite}
+.en-time-foot{position:relative;z-index:1;margin:13px 0 0;font-size:11px;color:#d8bdca}
+@keyframes enTimeReveal{from{opacity:0;transform:translateY(9px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes enHeartBeat{0%,100%{transform:scale(1)}15%{transform:scale(1.16)}30%{transform:scale(1)}}
+@media(max-width:390px){.en-time-card{padding:18px}.en-time-form{grid-template-columns:1fr}.en-time-form .btn{width:100%}}
+@media(prefers-reduced-motion:reduce){.en-time-result,.en-time-heart{animation:none}}
 </style>
 </head>
 <body>
@@ -219,7 +241,23 @@ body.light .adult-world{box-shadow:0 12px 30px rgba(70,30,48,.09)}
 
 <section id="conceptInfo" class="screen"><button class="back btn ghost" onclick="goBackTo('home')">← Retour</button><div class="hero"><h1>Des questions qui rapprochent.<br>Des moments qui restent.</h1><p class="p">ENTRE NOUS, c’est une expérience pensée pour jouer, échanger, se découvrir et créer de vrais souvenirs — à deux, entre amis ou à distance.</p></div><div class="panel en-pricing"><div class="eyebrow">Offres & accès</div><h2>Trois façons de vivre l’expérience</h2><div class="en-price-row"><b>🌿 FREE</b><span>0 €</span></div><p class="small">Notre premier lien · Se découvrir · 3 jeux gratuits. Couple et 10 ans ou plus : 4 questions découverte.</p><div class="en-price-row"><b>🌸 ON SE LANCE</b><span>3,99 € · paiement unique</span></div><p class="small">Jeux classiques et questionnaires classiques : Complicité, Amitié, Amour, Bande, Je te connais, Nos liens de fraternité et Parent & Enfant.</p><div class="en-price-row"><b>✦ PREMIUM</b><span>6,99 € · paiement unique</span></div><p class="small">Tout ON SE LANCE, plus tous les questionnaires complets supplémentaires, FRISSONS et CALIENTE +18, ainsi que les jeux adultes après vérification Yoti.</p><button class="btn ghost" onclick="unlockOnSeLance()">Choisir ON SE LANCE · 3,99 €</button><button class="btn" style="margin-top:9px;background:var(--gold);color:#24170d" onclick="unlockPremium()">Accéder à PREMIUM · 6,99 €</button><div class="fine">Paiement unique, sans abonnement ni renouvellement automatique. Yoti reste obligatoire pour tout contenu adulte.</div></div><div class="panel"><b>🔎 À venir</b><p class="small">De nouveaux questionnaires et jeux enrichiront ENTRE NOUS, notamment des concepts LGBTQIA+ et d'autres univers.</p></div></section>
 
-<section id="experience" class="screen"><button class="back btn ghost" onclick="goBackTo('home')">← Retour</button><div class="hero"><div class="eyebrow">Questionnaires</div><h1>Mon expérience.</h1><p class="p">Choisis un thème et retrouve les questionnaires ENTRE NOUS.</p></div><div class="panel en-mode-panel" id="experienceModePanel">
+<section id="experience" class="screen"><button class="back btn ghost" onclick="goBackTo('home')">← Retour</button><div class="hero"><div class="eyebrow">Questionnaires</div><h1>Mon expérience.</h1><p class="p">Choisis un thème et retrouve les questionnaires ENTRE NOUS.</p></div><div class="en-time-card" id="enTimeCard">
+ <div class="en-time-kicker">Un joli repère dans votre histoire</div>
+ <h2>Notre histoire,<br>en chiffres <span aria-hidden="true">♡</span></h2>
+ <p class="en-time-intro">Une date, des souvenirs, et tous les jours qui vous ont rapprochés. Depuis quand votre histoire s'écrit-elle ?</p>
+ <div class="en-time-form">
+  <div><label for="enRelationshipDate">Le jour de votre rencontre ou de votre début</label><input id="enRelationshipDate" type="date" autocomplete="off"></div>
+  <button class="btn" type="button" onclick="calculateRelationshipTime()">Calculer ♡</button>
+ </div>
+ <div class="en-time-result" id="enTimeResult" aria-live="polite">
+  <div class="en-time-total" id="enTimeDays">—</div>
+  <div class="en-time-unit">JOURS D'HISTOIRE</div>
+  <div class="en-time-detail" id="enTimeBreakdown"></div>
+  <div class="en-time-heart">♥</div>
+ </div>
+ <p class="en-time-foot">À deux, à votre rythme. Chaque histoire a son propre calendrier.</p>
+</div>
+<div class="panel en-mode-panel" id="experienceModePanel">
 <b>🎮 Comment joue-t-on ?</b>
 <p class="small">Choisis le format de ta partie.</p>
 <div class="mode-row">
@@ -1329,6 +1367,34 @@ async function shareRecap(){
  }
 }
 
+
+
+function calculateRelationshipTime(){
+ const input=document.getElementById("enRelationshipDate");
+ const result=document.getElementById("enTimeResult");
+ if(!input||!result)return;
+ if(!input.value){toast("Choisis d'abord votre date ❤️");input.focus();return;}
+ const parts=input.value.split("-").map(Number);
+ const start=new Date(Date.UTC(parts[0],parts[1]-1,parts[2]));
+ const nowLocal=new Date();
+ const today=new Date(Date.UTC(nowLocal.getFullYear(),nowLocal.getMonth(),nowLocal.getDate()));
+ if(Number.isNaN(start.getTime())||start>today){toast("Choisis une date passée ou aujourd'hui.");return;}
+ const total=Math.floor((today-start)/86400000);
+ let years=today.getUTCFullYear()-start.getUTCFullYear();
+ let months=today.getUTCMonth()-start.getUTCMonth();
+ let days=today.getUTCDate()-start.getUTCDate();
+ if(days<0){months--;days+=new Date(Date.UTC(today.getUTCFullYear(),today.getUTCMonth(),0)).getUTCDate();}
+ if(months<0){years--;months+=12;}
+ const fmt=new Intl.NumberFormat("fr-FR").format(total);
+ const pieces=[];
+ if(years)pieces.push(years+" an"+(years>1?"s":""));
+ if(months)pieces.push(months+" mois");
+ if(days||!pieces.length)pieces.push(days+" jour"+(days>1?"s":""));
+ document.getElementById("enTimeDays").textContent=fmt;
+ document.getElementById("enTimeBreakdown").textContent=pieces.join(" · ");
+ result.classList.remove("show");
+ requestAnimationFrame(()=>result.classList.add("show"));
+}
 
 setupAuth();renderCards();renderProfile();
 setTimeout(()=>migrateMomentWatermarks(),500);applyTheme();
