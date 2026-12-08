@@ -737,9 +737,10 @@ function startSelectedExperience(){
 
 function openAFeurDePeau(){
  const box=document.getElementById("adultSpaces");
- if(document.getElementById("aFleurIntro")){document.getElementById("aFleurIntro").scrollIntoView({behavior:"smooth",block:"center"});return;}
- const intro=document.createElement("div");intro.id="aFleurIntro";intro.className="adult-world frissons-world";
- intro.innerHTML='<div class="adult-kicker">FRISSONS · EXPÉRIENCE +18</div><h2>À fleur de peau</h2><p class="adult-subtitle">Une exploration de la personnalité intime, du désir, de la séduction, de l’inconnu et du rapport au lâcher-prise.</p><div class="adult-share-strip"><span>♡</span><div><strong>Mon intimité</strong><p>Un parcours individuel et confidentiel pour découvrir ses préférences et ses limites.</p></div></div><div class="adult-share-strip"><span>♥</span><div><strong>Notre intimité</strong><p>Un espace de partage à deux, avec comparaison volontaire des réponses et discussion guidée.</p></div></div><p class="adult-footer-note">Le concept et les deux modes sont validés. Les questions détaillées et les embranchements seront intégrés après validation éditoriale.</p>';
+ let intro=document.getElementById("aFleurIntro");
+ if(intro){intro.scrollIntoView({behavior:"smooth",block:"center"});return;}
+ intro=document.createElement("div");intro.id="aFleurIntro";intro.className="adult-world frissons-world";
+ intro.innerHTML='<div class="adult-kicker">FRISSONS · EXPÉRIENCE +18</div><h2>À fleur de peau</h2><p class="adult-subtitle">Une exploration de la personnalité intime, du désir, de la séduction, de l’inconnu et du rapport au lâcher-prise.</p><div class="adult-game-grid"><button class="adult-tile fleur-tile" type="button" onclick="toast(\'Le parcours individuel sera activé avec les questions validées.\')"><span class="adult-tile-icon">♡</span><strong>Mon intimité</strong><small>Un parcours individuel et confidentiel pour découvrir ses préférences et ses limites.</small><span class="adult-tile-action">Profil individuel ↗</span></button><button class="adult-tile fleur-tile" type="button" onclick="toast(\'Le parcours duo sera activé avec les questions et le partage validés.\')"><span class="adult-tile-icon">♥</span><strong>Notre intimité</strong><small>Un espace de partage à deux, avec comparaison volontaire des réponses.</small><span class="adult-tile-action">Partager à deux ↗</span></button></div><p class="adult-footer-note">Le concept et les deux modes sont validés. Les questions détaillées et les embranchements seront intégrés après validation éditoriale.</p>';
  box.appendChild(intro);intro.scrollIntoView({behavior:"smooth",block:"center"});
 }
 
