@@ -761,7 +761,7 @@ function renderCards(){
   else if(ON_SE_LANCE_EXP.has(name))action="unlockOnSeLance()";
   else action="unlockPremium()";
   const label=locked?(ON_SE_LANCE_EXP.has(name)?"Débloquer avec ON SE LANCE":"Réservé à PREMIUM"):"Découvrir";
-  return '<div class="card '+enCardTone(name,'exp')+'" role="button" tabindex="0" onclick="'+action+'" onkeydown="if(event.key===\\'Enter\\'||event.key===\\' \\'){event.preventDefault();'+action+'}"><div style="font-size:28px">'+e[0]+'</div><h3>'+name+(locked?' 🔒':'')+'</h3><p>'+e[2]+'</p><span class="en-exp-card-cta">'+label+' ↗</span></div>';
+  return '<div class="card '+enCardTone(name,'exp')+'" onclick="'+action+'"><div style="font-size:28px">'+e[0]+'</div><h3>'+name+(locked?' 🔒':'')+'</h3><p>'+e[2]+'</p><span class="en-exp-card-cta">'+label+' ↗</span></div>';
  };
  const free=EXP.filter(e=>!ON_SE_LANCE_EXP.has(e[1])&&!PACK_EXP.has(e[1])&&!['Piment','Sexfriend','Libertin'].includes(e[1]));
  const onse=EXP.filter(e=>ON_SE_LANCE_EXP.has(e[1])&&!PACK_EXP.has(e[1]));
