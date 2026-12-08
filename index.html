@@ -148,6 +148,12 @@ body.light #adultAccess .adult-card p,body.light #adultAccess .adult-subtitle,bo
 @media(max-width:390px){.adult-world{padding:16px}.adult-question-grid,.adult-game-grid{gap:8px}.adult-tile,.adult-game-tile{padding:12px;min-height:160px}.adult-tile strong,.adult-game-tile strong{font-size:19px}.adult-world-head h2{font-size:33px}}
 @media(prefers-reduced-motion:reduce){.frissons-world{animation:none}.adult-tile,.adult-game-tile{transition:none}}
 
+
+/* Micro-interactions chaleureuses pour les cartes et expériences */
+.adult-game-tile{transition:transform .28s ease,box-shadow .28s ease,border-color .28s ease}
+.adult-game-tile:hover{transform:translateY(-3px);box-shadow:0 12px 25px rgba(0,0,0,.2);border-color:rgba(235,170,183,.72)}
+.adult-game-tile:active{transform:scale(.975)}
+.adult-tile:focus-visible,.adult-game-tile:focus-visible{outline:2px solid #E8C985;outline-offset:3px}
 </style>
 </head>
 <body>
@@ -221,7 +227,7 @@ body.light #adultAccess .adult-card p,body.light #adultAccess .adult-subtitle,bo
     <div class="adult-game-tile"><span class="adult-tile-icon">🌡️</span><strong>Monte la température</strong><small>Deux niveaux : SOFT et HARD</small><span class="adult-game-label">JEU ADULTE</span></div>
     <div class="adult-game-tile truth-tile"><span class="adult-tile-icon">♥</span><strong>Vérité</strong><small>Framboise velours · Se confier sans détour</small><span class="adult-game-label">CARTES À PARTAGER</span></div>
     <div class="adult-game-tile temptation-tile"><span class="adult-tile-icon">🔥</span><strong>Tentation</strong><small>Rouge passion · Oser la séduction à deux</small><span class="adult-game-label">CARTES À VIVRE</span></div>
-    <div class="adult-game-tile"><span class="adult-tile-icon">🎲</span><strong>Dé des envies</strong><small>Un jeu adulte à partager</small><span class="adult-game-label">JEU ADULTE</span></div>
+    <div class="adult-game-tile"><span class="adult-tile-icon">🎲</span><strong>Dé des envies</strong><small>Un jeu adulte à partager</small><span class="adult-game-label">JEU ADULTE</span></div><div class="adult-game-tile"><span class="adult-tile-icon">🌙</span><strong>Lieux insolites</strong><small>Explorer les envies et les décors inattendus</small><span class="adult-game-label">JEU ADULTE</span></div>
    </div>
    <div class="adult-share-strip"><span>♡</span><div><strong>Et si vous le viviez à deux ?</strong><p>Invitez votre partenaire et créez un lien privé pour partager l'expérience, même à distance.</p></div></div>
   </div>
