@@ -154,6 +154,18 @@ body.light #adultAccess .adult-card p,body.light #adultAccess .adult-subtitle,bo
 .adult-game-tile:hover{transform:translateY(-3px);box-shadow:0 12px 25px rgba(0,0,0,.2);border-color:rgba(235,170,183,.72)}
 .adult-game-tile:active{transform:scale(.975)}
 .adult-tile:focus-visible,.adult-game-tile:focus-visible{outline:2px solid #E8C985;outline-offset:3px}
+
+/* Cartes interactives adultes — mise en scène */
+.adult-deck-overlay{position:fixed;inset:0;z-index:100000;background:rgba(15,7,13,.94);backdrop-filter:blur(16px);display:flex;align-items:center;justify-content:center;padding:18px;overflow:auto}
+.adult-deck-shell{width:min(560px,100%);border:1px solid rgba(230,166,184,.35);border-radius:26px;padding:20px;background:radial-gradient(ellipse at 90% 0,rgba(184,32,50,.22),transparent 42%),linear-gradient(145deg,#3b2030,#21121c);box-shadow:0 24px 70px rgba(0,0,0,.5);color:#fff4f7}
+.adult-deck-top{display:flex;justify-content:space-between;align-items:center;gap:12px}.adult-deck-kicker{font-size:10px;letter-spacing:1.6px;color:#e8a9bd;text-transform:uppercase}.adult-deck-close{border:1px solid rgba(255,255,255,.25);background:transparent;color:#fff;border-radius:50%;width:38px;height:38px;font-size:20px}
+.adult-deck-title{font:34px Georgia,serif;margin:13px 0 5px}.adult-deck-desc{font-size:12px;line-height:1.5;color:#e3c9d2}
+.adult-deck-modes{display:flex;gap:8px;margin:16px 0}.adult-deck-modes button{flex:1;border:1px solid rgba(235,179,196,.35);border-radius:99px;background:rgba(255,255,255,.05);color:#f9eaf0;padding:11px 8px;font-size:12px}.adult-deck-modes button.active{background:linear-gradient(100deg,#a83f65,#b82032);border-color:#eaa9bc}
+.adult-playing-card{min-height:250px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:26px 22px;margin:12px 0;border-radius:23px;border:1px solid rgba(239,185,203,.52);background:radial-gradient(circle at 50% 0,rgba(255,255,255,.12),transparent 60%),linear-gradient(145deg,#663047,#301a29);box-shadow:inset 0 0 35px rgba(255,255,255,.04),0 16px 35px rgba(0,0,0,.25);transform-style:preserve-3d;transition:transform .42s ease,opacity .42s ease}.adult-playing-card.reveal{animation:adultCardReveal .48s ease both}.adult-playing-card .symbol{font-size:34px;margin-bottom:15px}.adult-playing-card .card-kind{font-size:10px;letter-spacing:2px;color:#f2c0d0;text-transform:uppercase;margin-bottom:12px}.adult-playing-card .card-copy{font:clamp(21px,5vw,27px) Georgia,serif;line-height:1.3;color:#fff7fa}.adult-playing-card .card-count{font-size:10px;color:#e1c3ce;margin-top:22px}
+@keyframes adultCardReveal{0%{opacity:.35;transform:rotateY(82deg) scale(.94)}100%{opacity:1;transform:rotateY(0) scale(1)}}
+.adult-deck-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}.adult-deck-actions button{border-radius:99px;padding:13px 10px;border:1px solid rgba(239,185,203,.4);background:rgba(255,255,255,.07);color:#fff;font-weight:700}.adult-deck-actions button.primary{background:linear-gradient(100deg,#a83f65,#c1263e);border:0}.adult-deck-consent{font-size:10px;line-height:1.5;color:#d9bdc8;text-align:center;margin:15px 4px 0}
+@media(prefers-reduced-motion:reduce){.adult-playing-card,.adult-playing-card.reveal{animation:none;transition:none}}
+
 </style>
 </head>
 <body>
@@ -224,10 +236,8 @@ body.light #adultAccess .adult-card p,body.light #adultAccess .adult-subtitle,bo
    </div></div>
   <div class="adult-world caliente-world"><div class="adult-world-head"><div><div class="adult-kicker">LE PLAISIR DE PARTAGER L'EXPÉRIENCE</div><h2>CALIENTE <span>+18</span></h2><p>Des jeux adultes pour rire, séduire, oser et faire monter la température ensemble.</p></div><div class="adult-world-symbol">🔥</div></div>
    <div class="adult-game-grid">
-    <div class="adult-game-tile"><span class="adult-tile-icon">🌡️</span><strong>Monte la température</strong><small>Deux niveaux : SOFT et HARD</small><span class="adult-game-label">JEU ADULTE</span></div>
-    <div class="adult-game-tile truth-tile"><span class="adult-tile-icon">♥</span><strong>Vérité</strong><small>Framboise velours · Se confier sans détour</small><span class="adult-game-label">CARTES À PARTAGER</span></div>
-    <div class="adult-game-tile temptation-tile"><span class="adult-tile-icon">🔥</span><strong>Tentation</strong><small>Rouge passion · Oser la séduction à deux</small><span class="adult-game-label">CARTES À VIVRE</span></div>
-    <div class="adult-game-tile"><span class="adult-tile-icon">🎲</span><strong>Dé des envies</strong><small>Un jeu adulte à partager</small><span class="adult-game-label">JEU ADULTE</span></div><div class="adult-game-tile"><span class="adult-tile-icon">🌙</span><strong>Lieux insolites</strong><small>Explorer les envies et les décors inattendus</small><span class="adult-game-label">JEU ADULTE</span></div>
+    <button type="button" class="adult-game-tile" onclick="openAdultGame('Monte la température')"><span class="adult-tile-icon">🌡️</span><strong>Monte la température</strong><small>Deux niveaux : SOFT et HARD</small><span class="adult-game-label">JOUER · PIOCHER</span></button>
+    <button type="button" class="adult-game-tile truth-tile" onclick="openAdultGame('Vérité ou Tentation')"><span class="adult-tile-icon">♥</span><strong>Vérité ou Tentation</strong><small>Questions sans détour et défis de séduction</small><span class="adult-game-label">VÉRITÉ · TENTATION</span></button>
    </div>
    <div class="adult-share-strip"><span>♡</span><div><strong>Et si vous le viviez à deux ?</strong><p>Invitez votre partenaire et créez un lien privé pour partager l'expérience, même à distance.</p></div></div>
   </div>
@@ -734,6 +744,99 @@ function startSelectedExperience(){
  }
  startGame(name,{remote:false,partnerName:cfg.partner,mode:cfg.mode,presence:cfg.presence,players:cfg.players});
 }
+
+
+const EN_ADULT_DECKS={
+ "Monte la température":{
+  soft:[
+   "Approche-toi et murmure à l'oreille de l'autre ce qui te plaît le plus chez lui ou elle.",
+   "Offre un baiser lent, uniquement si vous en avez tous les deux envie.",
+   "Décris le rendez-vous idéal qui pourrait vous donner envie de vous retrouver après.",
+   "Fais un compliment précis sur une partie de son apparence que tu trouves attirante.",
+   "Regardez-vous dans les yeux pendant 20 secondes sans parler.",
+   "Choisis une chanson qui représente votre tension et explique pourquoi.",
+   "Dépose un baiser sur la main, le cou ou la joue : l'autre choisit l'endroit.",
+   "Raconte le moment où tu as ressenti le plus d'attirance pour cette personne.",
+   "Fais durer un baiser sur la joue pendant dix secondes.",
+   "Propose une caresse tendre sur la main ou l'épaule et demande si elle est bienvenue."
+  ],
+  hard:[
+   "Décris franchement une envie intime que tu aimerais explorer avec l'autre, sans obligation de la réaliser.",
+   "Embrasse l'autre avec intensité pendant dix secondes, si le désir est partagé.",
+   "Murmure une phrase très osée que tu n'as encore jamais prononcée à voix haute.",
+   "Demande à l'autre quelle zone non intime de son corps il ou elle aime voir embrassée, puis respecte sa réponse.",
+   "Décris un scénario de séduction qui te ferait perdre tes moyens.",
+   "Laisse l'autre choisir un baiser parmi trois possibilités : doux, passionné ou surprise.",
+   "Confie une envie sexuelle que tu assumes aujourd'hui et explique ce qui te plaît dans cette idée.",
+   "Fais une danse de séduction pendant 30 secondes et demande à l'autre si elle lui a fait de l'effet.",
+   "Choisissez chacun une limite à ne jamais franchir et une envie que vous aimeriez discuter.",
+   "Propose un jeu de séduction pour la suite de la soirée ; l'autre peut accepter, modifier ou passer."
+  ]
+ },
+ "Vérité ou Tentation":{
+  truth:[
+   "Quelle envie sexuelle as-tu déjà eu du mal à avouer ?",
+   "Qu'est-ce qui déclenche le plus rapidement ton désir ?",
+   "Quelle partie de ton corps aimerais-tu que l'autre prenne davantage le temps de découvrir ?",
+   "Quel fantasme aimerais-tu pouvoir raconter sans être jugé(e) ?",
+   "Quelle expérience sensuelle aimerais-tu vivre au moins une fois ?",
+   "Qu'est-ce qui te plaît le plus dans les préliminaires ?",
+   "Quelle attitude ou quelle parole peut immédiatement te séduire ?",
+   "Y a-t-il un désir que tu as découvert récemment chez toi ?",
+   "Qu'est-ce qui te permet de te sentir totalement libre dans l'intimité ?",
+   "Quelle est ta limite absolue, même dans un moment très excitant ?",
+   "Quel lieu ou quelle ambiance stimule le plus ton imagination ?",
+   "Préfères-tu prendre les initiatives ou te laisser surprendre ?",
+   "Quelle idée reçue sur ta sexualité aimerais-tu faire tomber ?",
+   "Qu'aimerais-tu que l'autre ose te demander plus souvent ?",
+   "Quel souvenir intime te revient avec le plus de plaisir ?"
+  ],
+  temptation:[
+   "Danse pendant 30 secondes et vérifie que ta danse séduit réellement l'autre.",
+   "Murmure à l'autre une phrase de séduction très directe.",
+   "Choisis un morceau et invite l'autre à un slow rapproché, avec son accord.",
+   "Fais un compliment sensuel et précis, sans détour.",
+   "Embrasse l'autre à l'endroit qu'il ou elle choisit parmi la main, la joue ou le cou.",
+   "Rejoue votre première rencontre en version séduction assumée.",
+   "Décris à voix basse le rendez-vous intime que tu aimerais organiser.",
+   "Laisse l'autre choisir ton prochain surnom pour le reste de la partie.",
+   "Fais un regard de séduction pendant 15 secondes sans rire.",
+   "Propose une envie à réaliser plus tard ; l'autre répond oui, non ou à discuter.",
+   "Échangez un baiser de 10 secondes si vous en avez tous les deux envie.",
+   "Fais une déclaration de désir en trois phrases maximum.",
+   "Choisis une musique et improvise une danse sensuelle de 30 secondes.",
+   "Demande à l'autre quelle attention lui ferait plaisir maintenant, puis écoute sa réponse.",
+   "Inventez ensemble une règle de séduction pour votre prochain rendez-vous."
+  ]
+ }
+};
+function closeAdultDeck(){document.getElementById("adultDeckOverlay")?.remove()}
+function openAdultGame(name){
+ if(!EN_ADULT_DECKS[name])return;
+ if(document.getElementById("adultDeckOverlay"))closeAdultDeck();
+ const overlay=document.createElement("div");overlay.id="adultDeckOverlay";overlay.className="adult-deck-overlay";
+ overlay.innerHTML='<div class="adult-deck-shell"><div class="adult-deck-top"><div class="adult-deck-kicker">ENTRE NOUS · CALIENTE +18</div><button class="adult-deck-close" type="button" aria-label="Fermer" onclick="closeAdultDeck()">×</button></div><h2 class="adult-deck-title">'+name+'</h2><p class="adult-deck-desc">Piochez une carte à tour de rôle. Vous pouvez passer, modifier ou arrêter à tout moment.</p><div class="adult-deck-modes" id="adultDeckModes"></div><div class="adult-playing-card" id="adultPlayingCard"><div class="symbol">♡</div><div class="card-kind">À vous de jouer</div><div class="card-copy">Choisissez un niveau puis piochez votre première carte.</div><div class="card-count" id="adultCardCount"></div></div><div class="adult-deck-actions"><button type="button" onclick="skipAdultCard()">Passer cette carte</button><button type="button" class="primary" onclick="drawAdultCard()">Piocher une carte</button></div><p class="adult-deck-consent">Tout se fait avec un accord libre et enthousiaste. « Je passe » ne demande aucune justification. Aucune carte n'oblige à un contact ou à un acte sexuel.</p></div>';
+ document.body.appendChild(overlay);
+ const modes=document.getElementById("adultDeckModes");
+ const choices=name==="Monte la température"?[["soft","🟢 SOFT"],["hard","🔴 HARD"]]:[["truth","💗 VÉRITÉ"],["temptation","🔥 TENTATION"]];
+ modes.innerHTML=choices.map((x,i)=>'<button type="button" class="'+(i===0?"active":"")+'" onclick="setAdultDeckMode(\''+x[0]+'\',this)">'+x[1]+'</button>').join("");
+ window.EN_ADULT_GAME=name;window.EN_ADULT_MODE=choices[0][0];window.EN_ADULT_USED=[];
+}
+function setAdultDeckMode(mode,button){
+ window.EN_ADULT_MODE=mode;window.EN_ADULT_USED=[];
+ document.querySelectorAll("#adultDeckModes button").forEach(x=>x.classList.remove("active"));button?.classList.add("active");
+ const c=document.getElementById("adultPlayingCard");if(c)c.innerHTML='<div class="symbol">♡</div><div class="card-kind">Nouveau paquet</div><div class="card-copy">Le paquet est prêt. À vous de jouer.</div><div class="card-count"></div>';
+}
+function drawAdultCard(){
+ const deck=EN_ADULT_DECKS[window.EN_ADULT_GAME]?.[window.EN_ADULT_MODE];if(!deck?.length)return;
+ let remaining=deck.map((_,i)=>i).filter(i=>!(window.EN_ADULT_USED||[]).includes(i));
+ if(!remaining.length){window.EN_ADULT_USED=[];remaining=deck.map((_,i)=>i)}
+ const index=remaining[Math.floor(Math.random()*remaining.length)];window.EN_ADULT_USED.push(index);
+ const card=document.getElementById("adultPlayingCard");card.classList.remove("reveal");void card.offsetWidth;card.classList.add("reveal");
+ const kind=window.EN_ADULT_MODE==="soft"?"Niveau SOFT":window.EN_ADULT_MODE==="hard"?"Niveau HARD":window.EN_ADULT_MODE==="truth"?"VÉRITÉ":"TENTATION";
+ card.innerHTML='<div class="symbol">'+(window.EN_ADULT_MODE==="truth"?"♥":window.EN_ADULT_MODE==="temptation"?"🔥":"✦")+'</div><div class="card-kind">'+kind+'</div><div class="card-copy">'+deck[index]+'</div><div class="card-count">Carte '+window.EN_ADULT_USED.length+' / '+deck.length+'</div>';
+}
+function skipAdultCard(){toast("Carte passée. Aucun justificatif nécessaire.");drawAdultCard()}
 
 function openAFeurDePeau(){
  const box=document.getElementById("adultSpaces");
