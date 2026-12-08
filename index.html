@@ -310,10 +310,6 @@ body.light .adult-world{box-shadow:0 12px 30px rgba(70,30,48,.09)}
 <div class="en-exp-tier free"><div class="en-exp-tier-head"><div><h2>FREE</h2><p>Faites le premier pas.</p></div><span class="en-exp-tier-tag">GRATUIT</span></div><div class="grid" id="experienceFreeCards"></div><p class="en-exp-tier-note">Quelques questions pour découvrir vos goûts, vos personnalités et commencer à vous rapprocher.</p></div>
 <div class="en-exp-tier onse"><div class="en-exp-tier-head"><div><h2>ON SE LANCE</h2><p>Allez plus loin dans vos échanges.</p></div><span class="en-exp-tier-tag">3,99 € · ACHAT UNIQUE</span></div><div class="grid" id="experienceOnseCards"></div><button class="btn ghost en-exp-tier-cta" type="button" onclick="unlockOnSeLance()">Découvrir ON SE LANCE · 3,99 €</button><p class="en-exp-tier-note">Plus de questions, plus de jeux, plus de complicité. Sans abonnement.</p></div>
 <div class="en-exp-tier premium"><div class="en-exp-tier-head"><div><h2>PREMIUM</h2><p>Ouvrez toutes les expériences.</p></div><span class="en-exp-tier-tag">6,99 € · ACHAT UNIQUE</span></div><div class="grid" id="experiencePremiumCards"></div><button class="btn en-exp-tier-cta" type="button" onclick="unlockPremium()">Tout débloquer · 6,99 €</button><p class="en-exp-tier-note">Tout ON SE LANCE, les questionnaires supplémentaires et les univers adultes, sous réserve de vérification de majorité.</p></div>
-</section>
-
-<section id="adultAccess" class="screen">
- <div class="adult-hero"><div class="adult-kicker">ENTRE NOUS · ESPACE RÉSERVÉ AUX MAJEURS</div>
 <div class="panel en-mode-panel" id="experienceModePanel" style="display:none">
 <b>🎮 Comment joue-t-on ?</b>
 <p class="small" id="selectedExperienceLabel">Questionnaire sélectionné : —</p>
@@ -330,6 +326,11 @@ body.light .adult-world{box-shadow:0 12px 30px rgba(70,30,48,.09)}
 <div id="expBandeFields" class="mode-fields hidden"><input id="expBandeNames" class="input" placeholder="Prénoms / pseudos, séparés par des virgules (3 à 10)"></div>
 <button class="btn" style="margin-top:12px" type="button" onclick="startSelectedExperience()">Commencer la partie ❤️</button>
 </div>
+</section>
+
+<section id="adultAccess" class="screen">
+ <div class="adult-hero"><div class="adult-kicker">ENTRE NOUS · ESPACE RÉSERVÉ AUX MAJEURS</div>
+
 <h1>Osez vous découvrir autrement.</h1><p class="adult-subtitle">Des expériences adultes pour se parler sans détour, réveiller la complicité et créer un vrai moment à deux.</p><div class="adult-hero-line"></div><div class="adult-hero-tags"><span>CONFIDENCES</span><span>DÉSIR</span><span>COMPLICITÉ</span></div></div>
  <div id="adultAgeGate" class="panel adult-gate"><div class="adult-gate-icon">18+</div><h2>Un espace réservé aux adultes</h2><p class="small">Pour entrer, confirme ta majorité avec Yoti. ENTRE NOUS ne te demandera pas de saisir ta date de naissance dans l'application.</p><button id="yotiVerifyBtn" class="btn" style="margin-top:10px" onclick="startYotiVerification()">Vérifier mon âge avec Yoti</button><p id="yotiStatus" class="fine" style="margin-top:10px">L'accès reste fermé tant que la majorité n'a pas été confirmée.</p></div>
  <div id="adultSpaces" class="hidden adult-spaces">
@@ -1011,7 +1012,7 @@ const isExperience=EXP.some(e=>e[1]===name);
 if(!isRemoteInvite && isExperience && !canOpenExperience(name)){return PACK_EXP.has(name)?unlockPremium():unlockOnSeLance()}
 if(!isRemoteInvite && !isExperience && !canOpenGame(name)){return unlockOnSeLance()}
 if(name==="Défis absurdes"){
- const soft=["Fais une imitation d’un animal et laisse les autres deviner.","Danse pendant 20 secondes comme si tu étais sur scène.","Raconte une blague ou invente-en une sur le moment.","Fais deviner un objet sans parler.","Chante le refrain d’une chanson avec une voix de dessin animé.","Fais une déclaration très sérieuse à une chaussette.","Invente un slogan pour l’objet le plus proche.","Fais une pose de star pendant 10 secondes.","Dessine un animal les yeux ouverts en 15 secondes et fais deviner lequel.","Parle comme un présentateur télé jusqu’au prochain tour."];
+ const soft=["Fais une imitation d’un animal et laisse les autres deviner.","Danse pendant 20 secondes comme si tu étais sur scène.","Raconte une blague ou invente-en une sur le moment.","Fais deviner un objet sans parler.","Chante le refrain d’une chanson avec une voix de dessin animé.","Fais une déclaration très sérieuse à une chaussette.","Invente un slogan pour l’objet le plus proche.","Fais une pose de star pendant 10 secondes.","Dessine un animal les yeux ouverts en 15 secondes et fais deviner lequel.","Parle comme un présentateur télé jusqu’au prochain tour."].concat(getCustomChallenges());
  const hard=(Q[name]||[]).concat(getCustomChallenges());
  if(!opts.challengeLevel){openChallengeChooser();return}
  diceMode=false;remoteMode=isRemoteInvite;currentTheme=null;diceHistory={};
