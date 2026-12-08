@@ -755,19 +755,22 @@ function canOpenGame(name){return EN_TEST_OPEN_ALL || FREE_GAMES.has(name)||hasO
 function canOpenExperience(name){return EN_TEST_OPEN_ALL || name==="Notre premier lien" || name==="Se découvrir" || FREE_PREVIEW_EXP.has(name) || (ON_SE_LANCE_EXP.has(name)?hasOnSeLance():PACK_EXP.has(name)?hasPremium():true)}
 function enCardTone(name,kind){if(kind==="exp"){if(["Notre premier lien","Se découvrir"].includes(name))return "en-exp-discovery";if(name==="Complicité")return "en-exp-complicity";if(["Amitié","Nos liens de fraternité"].includes(name))return "en-exp-friendship";if(["Amour","Couple"].includes(name))return "en-exp-love";if(name==="Parent & Enfant")return "en-exp-family";if(name==="Bande")return "en-exp-group";if(["Homme & Femme","10 ans ou plus","Je te connais… tu aurais répondu ça !"].includes(name))return "en-exp-reflection";return "en-exp-neutral"}if(/défi|challenge|dinguerie|piment/i.test(name))return "en-game-challenge";if(/qui me connaît|profil|souvenir|connais/i.test(name))return "en-game-knowledge";if(/apéro|bande|dé entre nous/i.test(name))return "en-game-social";return "en-game-premium"}
 function renderCards(){
- gameCards.innerHTML=GAMES.map(g=>{const locked=!canOpenGame(g[1]);return '<div class="card '+enCardTone(g[1],'game')+'" onclick="openGame(\\''+esc(g[1])+'\\')"><div style="font-size:28px">'+g[0]+'</div><h3>'+g[1]+' '+(locked?'🔒':'')+'</h3><p>'+g[2]+'</p></div>'}).join('');
- const card=e=>{const name=e[1],locked=!canOpenExperience(name);let action;
-  if(!locked)action="openExperience('"+esc(name)+"')";
-  else if(ON_SE_LANCE_EXP.has(name))action="unlockOnSeLance()";
-  else action="unlockPremium()";
+ const gamesEl=document.getElementById("gameCards");
+ if(gamesEl)gamesEl.innerHTML=GAMES.map(g=>{
+  const locked=!canOpenGame(g[1]);
+  return `<div class="card ${enCardTone(g[1],"game")}" onclick="openGame(&quot;${String(g[1]).replace(/&/g,"&amp;").replace(/"/g,"&quot;")}&quot;)"><div style="font-size:28px">${g[0]}</div><h3>${g[1]} ${locked?"🔒":""}</h3><p>${g[2]}</p></div>`;
+ }).join("");
+ const card=e=>{
+  const name=e[1],locked=!canOpenExperience(name);
+  const action=locked?(ON_SE_LANCE_EXP.has(name)?"unlockOnSeLance()":"unlockPremium()"):`openExperience(&quot;${String(name).replace(/&/g,"&amp;").replace(/"/g,"&quot;")}&quot;)`;
   const label=locked?(ON_SE_LANCE_EXP.has(name)?"Débloquer avec ON SE LANCE":"Réservé à PREMIUM"):"Découvrir";
-  return '<div class="card '+enCardTone(name,'exp')+'" onclick="'+action+'"><div style="font-size:28px">'+e[0]+'</div><h3>'+name+(locked?' 🔒':'')+'</h3><p>'+e[2]+'</p><span class="en-exp-card-cta">'+label+' ↗</span></div>';
+  return `<div class="card ${enCardTone(name,"exp")}" onclick="${action}"><div style="font-size:28px">${e[0]}</div><h3>${name}${locked?" 🔒":""}</h3><p>${e[2]}</p><span class="en-exp-card-cta">${label} ↗</span></div>`;
  };
- const free=EXP.filter(e=>!ON_SE_LANCE_EXP.has(e[1])&&!PACK_EXP.has(e[1])&&!['Piment','Sexfriend','Libertin'].includes(e[1]));
+ const free=EXP.filter(e=>!ON_SE_LANCE_EXP.has(e[1])&&!PACK_EXP.has(e[1]));
  const onse=EXP.filter(e=>ON_SE_LANCE_EXP.has(e[1])&&!PACK_EXP.has(e[1]));
  const premium=EXP.filter(e=>PACK_EXP.has(e[1]));
- const put=(id,items)=>{const el=document.getElementById(id);if(el)el.innerHTML=items.map(card).join('')};
- put('experienceFreeCards',free);put('experienceOnseCards',onse);put('experiencePremiumCards',premium);
+ const put=(id,items)=>{const el=document.getElementById(id);if(el)el.innerHTML=items.map(card).join("")};
+ put("experienceFreeCards",free);put("experienceOnseCards",onse);put("experiencePremiumCards",premium);
 }
 let EN_EXP_MODE="a2",EN_EXP_PRESENCE="presentiel";
 let EN_GAME_MODE="a2",EN_GAME_PRESENCE="presentiel",EN_SELECTED_GAME="";let EN_PENDING_CHALLENGE_OPTS=null;
