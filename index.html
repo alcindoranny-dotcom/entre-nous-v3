@@ -205,6 +205,28 @@ body.light .adult-world{box-shadow:0 12px 30px rgba(70,30,48,.09)}
 @keyframes enHeartBeat{0%,100%{transform:scale(1)}15%{transform:scale(1.16)}30%{transform:scale(1)}}
 @media(max-width:390px){.en-time-card{padding:18px}.en-time-form{grid-template-columns:1fr}.en-time-form .btn{width:100%}}
 @media(prefers-reduced-motion:reduce){.en-time-result,.en-time-heart{animation:none}}
+
+/* Espace expérience — parcours éditorial par niveau */
+.en-exp-intro{max-width:560px;margin:0 auto 18px;text-align:center}
+.en-exp-intro .eyebrow{color:var(--pink);letter-spacing:2px;font-size:10px;font-weight:800}
+.en-exp-tier{margin:22px 0 26px}
+.en-exp-tier-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:0 2px 12px}
+.en-exp-tier-head h2{font:500 25px/1.1 Georgia,serif;margin:0;color:var(--text)}
+.en-exp-tier-head p{font-size:12px;color:var(--muted);margin:5px 0 0;line-height:1.45}
+.en-exp-tier-tag{flex:none;padding:6px 10px;border-radius:99px;font-size:10px;font-weight:800;letter-spacing:.5px;background:rgba(216,143,167,.13);color:var(--pink);border:1px solid rgba(216,143,167,.25)}
+.en-exp-tier.onse .en-exp-tier-tag{background:rgba(216,180,91,.12);color:var(--gold);border-color:rgba(216,180,91,.28)}
+.en-exp-tier.premium .en-exp-tier-tag{background:rgba(178,106,147,.14);color:#dba7c7;border-color:rgba(178,106,147,.3)}
+.en-exp-tier .grid{margin-top:0}
+.en-exp-tier .card{min-height:174px;position:relative;overflow:hidden;transition:transform .24s ease,box-shadow .24s ease}
+.en-exp-tier .card:active{transform:scale(.985)}
+.en-exp-tier .card h3{font-size:17px}
+.en-exp-tier .card p{font-size:12px;line-height:1.5}
+.en-exp-tier .card .en-exp-card-cta{display:inline-flex;margin-top:8px;font-size:10px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:var(--pink)}
+.en-exp-tier.onse .card .en-exp-card-cta{color:var(--gold)}
+.en-exp-tier.premium .card .en-exp-card-cta{color:#dba7c7}
+.en-exp-tier-note{font-size:11px;line-height:1.5;color:var(--muted);margin:10px 3px 0}
+.en-exp-tier-cta{width:100%;margin-top:12px}
+@media(prefers-reduced-motion:reduce){.en-exp-tier .card{transition:none}}
 </style>
 </head>
 <body>
@@ -276,7 +298,11 @@ body.light .adult-world{box-shadow:0 12px 30px rgba(70,30,48,.09)}
 </div>
 <button class="btn" style="margin-top:12px" type="button" onclick="startSelectedExperience()">Commencer la partie ❤️</button>
 </div>
-<div class="grid" id="experienceCards"></div></section>
+<div class="en-exp-intro"><div class="eyebrow">À CHACUN SON RYTHME</div><h2 style="font:500 25px Georgia,serif;margin:7px 0">Une expérience qui vous ressemble.</h2><p class="small">Commencez librement, approfondissez vos échanges, puis ouvrez toutes les possibilités.</p></div>
+<div class="en-exp-tier free"><div class="en-exp-tier-head"><div><h2>FREE</h2><p>Faites le premier pas.</p></div><span class="en-exp-tier-tag">GRATUIT</span></div><div class="grid" id="experienceFreeCards"></div><p class="en-exp-tier-note">Quelques questions pour découvrir vos goûts, vos personnalités et commencer à vous rapprocher.</p></div>
+<div class="en-exp-tier onse"><div class="en-exp-tier-head"><div><h2>ON SE LANCE</h2><p>Allez plus loin dans vos échanges.</p></div><span class="en-exp-tier-tag">3,99 € · ACHAT UNIQUE</span></div><div class="grid" id="experienceOnseCards"></div><button class="btn ghost en-exp-tier-cta" type="button" onclick="unlockOnSeLance()">Découvrir ON SE LANCE · 3,99 €</button><p class="en-exp-tier-note">Plus de questions, plus de jeux, plus de complicité. Sans abonnement.</p></div>
+<div class="en-exp-tier premium"><div class="en-exp-tier-head"><div><h2>PREMIUM</h2><p>Ouvrez toutes les expériences.</p></div><span class="en-exp-tier-tag">6,99 € · ACHAT UNIQUE</span></div><div class="grid" id="experiencePremiumCards"></div><button class="btn en-exp-tier-cta" type="button" onclick="unlockPremium()">Tout débloquer · 6,99 €</button><p class="en-exp-tier-note">Tout ON SE LANCE, les questionnaires supplémentaires et les univers adultes, sous réserve de vérification de majorité.</p></div>
+</section>
 
 <section id="adultAccess" class="screen">
  <div class="adult-hero"><div class="adult-kicker">ENTRE NOUS · ESPACE RÉSERVÉ AUX MAJEURS</div><h1>Osez vous découvrir autrement.</h1><p class="adult-subtitle">Des expériences adultes pour se parler sans détour, réveiller la complicité et créer un vrai moment à deux.</p><div class="adult-hero-line"></div><div class="adult-hero-tags"><span>CONFIDENCES</span><span>DÉSIR</span><span>COMPLICITÉ</span></div></div>
@@ -728,7 +754,21 @@ function hasPack(name){return EN_TEST_OPEN_ALL || hasPremium()}
 function canOpenGame(name){return EN_TEST_OPEN_ALL || FREE_GAMES.has(name)||hasOnSeLance()}
 function canOpenExperience(name){return EN_TEST_OPEN_ALL || name==="Notre premier lien" || name==="Se découvrir" || FREE_PREVIEW_EXP.has(name) || (ON_SE_LANCE_EXP.has(name)?hasOnSeLance():PACK_EXP.has(name)?hasPremium():true)}
 function enCardTone(name,kind){if(kind==="exp"){if(["Notre premier lien","Se découvrir"].includes(name))return "en-exp-discovery";if(name==="Complicité")return "en-exp-complicity";if(["Amitié","Nos liens de fraternité"].includes(name))return "en-exp-friendship";if(["Amour","Couple"].includes(name))return "en-exp-love";if(name==="Parent & Enfant")return "en-exp-family";if(name==="Bande")return "en-exp-group";if(["Homme & Femme","10 ans ou plus","Je te connais… tu aurais répondu ça !"].includes(name))return "en-exp-reflection";return "en-exp-neutral"}if(/défi|challenge|dinguerie|piment/i.test(name))return "en-game-challenge";if(/qui me connaît|profil|souvenir|connais/i.test(name))return "en-game-knowledge";if(/apéro|bande|dé entre nous/i.test(name))return "en-game-social";return "en-game-premium"}
-function renderCards(){gameCards.innerHTML=GAMES.map(g=>{const locked=!canOpenGame(g[1]);return '<div class="card '+enCardTone(g[1],'game')+'" onclick="openGame(\''+esc(g[1])+'\')"><div style="font-size:28px">'+g[0]+'</div><h3>'+g[1]+' '+(locked?'🔒':'')+'</h3><p>'+g[2]+'</p></div>'}).join('');experienceCards.innerHTML=EXP.map(e=>{const locked=!canOpenExperience(e[1]);const action=locked?(PREMIUM_EXP.has(e[1])?'unlockPremium()':"unlockPack('"+esc(e[1])+"')"):"openExperience('"+esc(e[1])+"')";;return '<div class="card '+enCardTone(e[1],'exp')+'" onclick="'+action+'"><div style="font-size:28px">'+e[0]+'</div><h3>'+e[1]+' '+(locked?'🔒':'')+'</h3><p>'+e[2]+'</p></div>'}).join('')}
+function renderCards(){
+ gameCards.innerHTML=GAMES.map(g=>{const locked=!canOpenGame(g[1]);return '<div class="card '+enCardTone(g[1],'game')+'" onclick="openGame(\\''+esc(g[1])+'\\')"><div style="font-size:28px">'+g[0]+'</div><h3>'+g[1]+' '+(locked?'🔒':'')+'</h3><p>'+g[2]+'</p></div>'}).join('');
+ const card=e=>{const name=e[1],locked=!canOpenExperience(name);let action;
+  if(!locked)action="openExperience('"+esc(name)+"')";
+  else if(ON_SE_LANCE_EXP.has(name))action="unlockOnSeLance()";
+  else action="unlockPremium()";
+  const label=locked?(ON_SE_LANCE_EXP.has(name)?"Débloquer avec ON SE LANCE":"Réservé à PREMIUM"):"Découvrir";
+  return '<div class="card '+enCardTone(name,'exp')+'" role="button" tabindex="0" onclick="'+action+'" onkeydown="if(event.key===\\'Enter\\'||event.key===\\' \\'){event.preventDefault();'+action+'}"><div style="font-size:28px">'+e[0]+'</div><h3>'+name+(locked?' 🔒':'')+'</h3><p>'+e[2]+'</p><span class="en-exp-card-cta">'+label+' ↗</span></div>';
+ };
+ const free=EXP.filter(e=>!ON_SE_LANCE_EXP.has(e[1])&&!PACK_EXP.has(e[1])&&!['Piment','Sexfriend','Libertin'].includes(e[1]));
+ const onse=EXP.filter(e=>ON_SE_LANCE_EXP.has(e[1])&&!PACK_EXP.has(e[1]));
+ const premium=EXP.filter(e=>PACK_EXP.has(e[1]));
+ const put=(id,items)=>{const el=document.getElementById(id);if(el)el.innerHTML=items.map(card).join('')};
+ put('experienceFreeCards',free);put('experienceOnseCards',onse);put('experiencePremiumCards',premium);
+}
 let EN_EXP_MODE="a2",EN_EXP_PRESENCE="presentiel";
 let EN_GAME_MODE="a2",EN_GAME_PRESENCE="presentiel",EN_SELECTED_GAME="";let EN_PENDING_CHALLENGE_OPTS=null;
 
