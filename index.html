@@ -305,6 +305,16 @@ body.light .adult-world{box-shadow:0 12px 30px rgba(70,30,48,.09)}
 .profile-premium-banner>button{flex:0 0 auto;padding:10px 12px;border:1px solid #ffd1d8;border-radius:28px;background:linear-gradient(100deg,#f6b6c8,#d8799a);color:#321724;font-size:11px;font-weight:800;white-space:nowrap}
 .profile-premium-banner>button span{font-size:18px;margin-left:3px}
 @media(max-width:370px){.profile-avatar{width:82px;height:82px;flex-basis:82px}.profile-tile{min-height:102px;padding:10px 8px;gap:7px}.profile-tile-icon{width:40px;height:40px;flex-basis:40px;font-size:20px}.profile-tile-copy b{font-size:12px}.profile-tile-copy small{font-size:9px}.profile-account-action{font-size:10px;padding:9px}.profile-premium-banner{gap:7px;padding:12px 9px}.profile-gift{font-size:30px}.profile-premium-copy>b{font-size:13px}.profile-premium-copy>p{font-size:10px}.profile-premium-banner>button{font-size:10px;padding:9px}}
+
+.profile-offer-card{padding:14px;margin:12px 0;border:1px solid rgba(226,157,184,.48);border-radius:18px;background:rgba(255,255,255,.045)}
+.profile-offer-onse{background:linear-gradient(130deg,rgba(170,91,124,.2),rgba(70,34,59,.55))}
+.profile-offer-premium{background:linear-gradient(130deg,rgba(206,150,90,.16),rgba(80,39,66,.62));border-color:rgba(238,193,142,.6)}
+.profile-offer-head{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:16px}
+.profile-offer-head strong{font-size:21px;color:#ffd9e5;white-space:nowrap}
+.profile-offer-premium .profile-offer-head strong{color:#f5d49c}
+.profile-offer-kind{margin-top:5px;font-size:9px;letter-spacing:1px;color:#e5bacb;font-weight:800}
+.profile-offer-card p{font-size:12px;line-height:1.5;color:#f2dce5;margin:10px 0}
+.profile-offer-card .btn{width:100%;margin-top:2px}
 </style>
 </head>
 <body>
@@ -480,8 +490,23 @@ body.light .adult-world{box-shadow:0 12px 30px rgba(70,30,48,.09)}
 <div id="profilePartiesPanel" class="profile-detail hidden"><div class="profile-detail-heading">Mes parties et mes idées</div><button class="btn" type="button" onclick="go('sessions')">Retrouver mes parties</button><div class="profile-subsection"><b>Mes idées de défis</b><p class="small">Tes idées personnelles conservées sur cet appareil.</p><div id="customChallenges"></div></div></div>
 <div id="profileProgressPanel" class="profile-detail hidden"><div class="profile-detail-heading">Ma progression</div><div class="profile-subsection"><b>Mes récompenses</b><div id="rewards"><span class="badge">🌱 Première partie</span><span class="badge">💬 Échange</span><span class="badge">❤️ Connexion</span></div></div><div class="profile-subsection"><b>Progression à deux</b><div id="duoProgress"><p class="small">Aucune progression à deux enregistrée pour le moment.</p></div></div><div id="commercialAdminPanel" class="panel hidden"><b>📈 Test commercial ENTRE NOUS</b><p class="small">Vue créateur · 30 derniers jours</p><div id="commercialMetrics" class="grid"></div><button class="btn ghost" type="button" onclick="loadCommercialMetrics()">Actualiser les statistiques</button><p class="fine" style="margin-top:8px">Les ventes et le chiffre d'affaires définitifs restent ceux affichés dans Stripe. Le montant ici est un indicateur basé sur les paiements détectés par l'application.</p></div></div>
 <div id="profileMemoriesPanel" class="profile-detail hidden"><div class="profile-detail-heading">Nos souvenirs</div><p class="small">Garde ici les photos et petits souvenirs de tes parties.</p><input id="momentPhotoInput" type="file" accept="image/*" capture="environment" class="hidden" onchange="handleMomentPhoto(event)"><button class="btn" type="button" onclick="document.getElementById('momentPhotoInput').click()">Ajouter une photo</button><div id="momentPhotoPreview" style="margin-top:10px"></div><div id="memories" style="margin-top:10px"></div></div>
-<div id="profileSubscriptionPanel" class="profile-detail hidden"><div class="profile-detail-heading">Mon abonnement</div><div class="small" id="profilePlanDescription">Découvre les contenus et expériences Premium.</div><button class="btn" type="button" onclick="unlockPremium()">Voir mon offre Premium</button></div>
-<div class="profile-premium-banner"><div class="profile-gift">🎁</div><div class="profile-premium-copy"><b>♛ Compte Premium</b><p>Accède à tous les jeux, questionnaires et expériences exclusives.</p></div><button type="button" onclick="unlockPremium()">Voir mon offre <span>›</span></button></div>
+<div id="profileSubscriptionPanel" class="profile-detail hidden">
+ <div class="profile-detail-heading">Choisis ton forfait</div>
+ <div class="profile-offer-card profile-offer-onse">
+  <div class="profile-offer-head"><b>🌸 ON SE LANCE</b><strong>3,99 €</strong></div>
+  <div class="profile-offer-kind">ACHAT UNIQUE · SANS RENOUVELLEMENT</div>
+  <p>Allez plus loin dans vos échanges. Plus de questions, plus de jeux, plus de complicité.</p>
+  <button class="btn ghost" type="button" onclick="unlockOnSeLance()">Choisir ON SE LANCE · 3,99 €</button>
+ </div>
+ <div class="profile-offer-card profile-offer-premium">
+  <div class="profile-offer-head"><b>✦ PREMIUM</b><strong>6,99 €</strong></div>
+  <div class="profile-offer-kind">ACHAT UNIQUE · SANS RENOUVELLEMENT</div>
+  <p>Tout ON SE LANCE, plus les questionnaires complets supplémentaires, FRISSONS, CALIENTE +18 et les jeux adultes après vérification Yoti.</p>
+  <button class="btn" type="button" onclick="unlockPremium()">Choisir PREMIUM · 6,99 €</button>
+ </div>
+ <p class="fine">Les deux forfaits sont des achats uniques. Aucun renouvellement automatique. La vérification Yoti reste obligatoire pour les contenus adultes.</p>
+</div>
+<div class="profile-premium-banner"><div class="profile-gift">🎁</div><div class="profile-premium-copy"><b>♛ Nos deux forfaits</b><p>Choisis entre ON SE LANCE à 3,99 € et PREMIUM à 6,99 €.</p></div><button type="button" onclick="toggleProfileDetail('profileSubscriptionPanel')">Comparer les offres <span>›</span></button></div>
 </section>
 
 <nav class="nav"><button data-n="home" class="active" onclick="go('home')">⌂<br>Accueil</button><button data-n="play" onclick="go('play')">♡<br>Jouer</button><button data-n="experience" onclick="go('experience')">✦<br>Expérience</button><button data-n="profile" onclick="go('profile')">●<br>Profil</button><button data-n="adultAccess" class="adult-nav" onclick="openAdultSpace()">🔥<br>Adulte +18</button></nav>
