@@ -150,6 +150,14 @@ body{background:radial-gradient(ellipse at 50% -10%,#51213f 0,#1b0c1b 42%,#0c080
 @media(max-width:430px){.en-v8-title{font-size:36px}.en-v8-featuregrid{gap:7px}.en-v8-feature{min-height:132px}.en-v8-feature .ico{font-size:43px}.en-v8-mini-grid{gap:7px}}
 
 </style>
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#1b1019">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ENTRE NOUS">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" type="image/svg+xml" href="/icons/icon.svg">
+<link rel="apple-touch-icon" href="/icons/icon.svg">
 </head>
 <body>
 <main class="app">
@@ -1304,6 +1312,13 @@ const shared=params.get("share");if(shared){setTimeout(()=>handleSharedQuestion(
  }
  window.addEventListener("load",()=>{renderHomeV8();renderCards();});
 })();
+</script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("/sw.js").catch((error) => console.warn("Service worker ENTRE NOUS:", error));
+  });
+}
 </script>
 </body>
 </html>
