@@ -697,7 +697,14 @@ function setupAuth(){
  }
 }
 async function syncProfile(){
- const u=await ensureConnection(),name=(S.profile?.name||"").trim(),avatar_url=S.profile?.avatarUrl||null;
+ const u=await ensureConnection();
+ const {data:existing,error:readError}=await sb.from("profiles").select("name,avatar_url").eq("id",u.id).maybeSingle();
+ if(readError)throw readError;
+ const name=(S.profile?.name||existing?.name||"").trim();
+ const avatar_url=S.profile?.avatarUrl||existing?.avatar_url||null;
+ S.profile={...S.profile,name,avatarUrl:avatar_url};
+ save();
+ if(!name&&!avatar_url)return;
  const {error}=await sb.from("profiles").upsert({id:u.id,name:name||null,avatar_url},{onConflict:"id"});
  if(error)throw error;
 }
