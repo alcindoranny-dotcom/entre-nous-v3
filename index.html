@@ -255,6 +255,56 @@ body.light .adult-world{box-shadow:0 12px 30px rgba(70,30,48,.09)}
 #profile .profile-account-details>b{margin-bottom:2px}
 #profile #accountGuestBox,#profile #accountLoggedBox,#profile #accountPasswordBox,#profile #accountResetBox{display:grid;gap:9px}
 #profile #accountGuestBox p,#profile #accountLoggedBox p,#profile #accountPasswordBox p,#profile #accountResetBox p{margin:0 0 3px}
+
+/* ENTRE NOUS — profil premium, fidèle à la maquette validée */
+#profile.profile-screen{padding:18px 16px 34px;background:radial-gradient(ellipse at 92% 38%,rgba(128,49,82,.35),transparent 42%),linear-gradient(155deg,#24101f 0%,#180d18 55%,#28101f 100%);color:#fff0f3}
+#profile.profile-screen>.back{display:none}
+.profile-brandbar{display:flex;align-items:center;justify-content:center;gap:8px;margin:2px 0 24px;color:#ffe8ed}
+.profile-brandmark{font-size:30px;color:#e88baa;line-height:1}
+.profile-brandname{font-family:Georgia,serif;font-size:clamp(25px,6vw,34px);letter-spacing:1.5px}
+.profile-welcome{display:flex;align-items:center;gap:16px;margin:0 0 24px}
+.profile-avatar{width:104px;height:104px;flex:0 0 104px;border:3px solid #e8a4bb;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 28%,#f7c7b1,#9b536d 55%,#422037);font-size:55px;color:#fff0f4;box-shadow:0 8px 26px #0005}
+.profile-welcome-copy{min-width:0}
+.profile-script{font-family:"Brush Script MT",cursive;font-size:clamp(29px,7vw,43px);font-style:italic;line-height:1.1;color:#ffe9ed}
+.profile-script span{color:#e77da0}
+.profile-welcome-copy>p{margin:7px 0 12px;color:#f1dce4;font-size:14px;line-height:1.35}
+.profile-premium-pill{display:inline-flex;align-items:center;gap:8px;padding:8px 13px;border-radius:30px;background:linear-gradient(100deg,#ffe5a7,#dca05f);color:#4a2330;font-size:12px;font-weight:800;max-width:100%;box-shadow:0 4px 14px #0003}
+.profile-premium-pill #planStatus{color:inherit;font-size:12px;line-height:1.25}
+.profile-account-card{display:flex;align-items:center;gap:12px;padding:14px;border:1px solid rgba(224,150,180,.55);border-radius:24px;background:linear-gradient(110deg,rgba(115,53,82,.42),rgba(66,30,53,.48));box-shadow:0 8px 24px #0002;margin-bottom:22px}
+.profile-account-avatar{width:54px;height:54px;flex:0 0 54px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#c66b8e,#743c61);font-size:30px;color:#ffe7ef}
+.profile-account-copy{flex:1;min-width:0}
+.profile-account-copy>b{font-size:17px}
+.profile-account-copy .small{font-size:12px;line-height:1.35;color:#e8cbd7;margin-top:3px}
+.profile-account-action{border:1px solid rgba(235,166,193,.55);border-radius:28px;padding:10px 12px;background:rgba(255,255,255,.07);color:#fff0f4;font-size:12px;font-weight:700;white-space:nowrap}
+.profile-account-action span{font-size:20px;margin-left:4px}
+.profile-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 22px}
+.profile-tile{min-width:0;min-height:112px;display:flex;align-items:center;gap:10px;text-align:left;padding:13px 10px;border:1px solid rgba(226,157,184,.62);border-radius:22px;background:linear-gradient(145deg,rgba(128,65,91,.38),rgba(61,30,53,.68));color:#fff0f4;box-shadow:0 7px 18px #0002}
+.profile-tile:active{transform:scale(.985)}
+.profile-tile-icon{width:48px;height:48px;flex:0 0 48px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(145deg,#d47d9d,#874763);font-size:24px;color:#fff1f4}
+.profile-tile-copy{min-width:0;display:flex;flex-direction:column;gap:5px}
+.profile-tile-copy b{font-size:14px;line-height:1.2}
+.profile-tile-copy small{font-size:10px;line-height:1.35;color:#f0d7e1}
+.profile-chevron{font-size:25px;color:#f6c6d6;margin-left:auto}
+.profile-detail{padding:17px;margin:0 0 14px;border:1px solid rgba(226,157,184,.55);border-radius:20px;background:linear-gradient(145deg,rgba(91,43,69,.65),rgba(40,20,37,.9));}
+.profile-detail.hidden{display:none}
+.profile-detail-heading{font-size:18px;font-weight:800;margin-bottom:12px}
+.profile-detail .input{margin:7px 0}
+.profile-detail .btn{width:100%;margin-top:8px}
+.profile-subsection{padding-top:13px;margin-top:13px;border-top:1px solid rgba(230,166,190,.25)}
+.profile-subsection>b{display:block;margin-bottom:8px}
+.profile-login-details{border-top:1px solid rgba(230,166,190,.25);padding-top:12px;margin-top:10px}
+.profile-login-details summary{cursor:pointer;color:#f5c5d5;font-weight:700}
+.profile-login-details .input{margin-top:10px}
+#accountGuestBox,#accountLoggedBox,#accountPasswordBox,#accountResetBox{display:grid;gap:9px}
+#accountGuestBox.hidden,#accountLoggedBox.hidden,#accountPasswordBox.hidden,#accountResetBox.hidden{display:none}
+.profile-premium-banner{display:flex;align-items:center;gap:12px;padding:17px 13px;margin:6px 0 18px;border:1px solid rgba(244,190,173,.7);border-radius:24px;background:radial-gradient(circle at 5% 90%,rgba(245,154,166,.55),transparent 36%),linear-gradient(110deg,#74344e,#48213e 70%,#67334e);box-shadow:0 9px 24px #0003}
+.profile-gift{font-size:39px;flex:0 0 auto}
+.profile-premium-copy{flex:1;min-width:0}
+.profile-premium-copy>b{font-size:15px}
+.profile-premium-copy>p{margin:6px 0 0;font-size:11px;line-height:1.4;color:#f5dce5}
+.profile-premium-banner>button{flex:0 0 auto;padding:10px 12px;border:1px solid #ffd1d8;border-radius:28px;background:linear-gradient(100deg,#f6b6c8,#d8799a);color:#321724;font-size:11px;font-weight:800;white-space:nowrap}
+.profile-premium-banner>button span{font-size:18px;margin-left:3px}
+@media(max-width:370px){.profile-avatar{width:82px;height:82px;flex-basis:82px}.profile-tile{min-height:102px;padding:10px 8px;gap:7px}.profile-tile-icon{width:40px;height:40px;flex-basis:40px;font-size:20px}.profile-tile-copy b{font-size:12px}.profile-tile-copy small{font-size:9px}.profile-account-action{font-size:10px;padding:9px}.profile-premium-banner{gap:7px;padding:12px 9px}.profile-gift{font-size:30px}.profile-premium-copy>b{font-size:13px}.profile-premium-copy>p{font-size:10px}.profile-premium-banner>button{font-size:10px;padding:9px}}
 </style>
 </head>
 <body>
@@ -387,13 +437,52 @@ body.light .adult-world{box-shadow:0 12px 30px rgba(70,30,48,.09)}
 <div class="panel"><b>Créer une invitation</b><input id="inviteName" class="input" placeholder="Prénom / pseudo de la personne invitée"><label class="small" style="display:block;margin:12px 0 7px">🎮 Que veux-tu lui envoyer ?</label><select id="inviteExp" class="input"><optgroup label="✨ Expériences"><option>Notre premier lien</option><option>Se découvrir</option><option>Complicité</option><option>Amitié</option><option>Amour</option><option>Bande</option><option>Je te connais… tu aurais répondu ça !</option><option>Nos liens de fraternité</option><option>Parent &amp; Enfant</option><option>Couple</option><option>10 ans ou plus</option></optgroup><optgroup label="🎲 Jeux"><option>Le dé ENTRE NOUS</option><option>Qui me connaît ?</option><option>Apéro</option><option>Dinguerie</option><option>Souvenirs</option><option>Notre prochain projet</option><option>Quel est ton profil ?</option><option>Défis absurdes</option></optgroup></select><button class="btn" onclick="createInvite()">📤 Partager l’invitation ❤️</button><p class="small">Le téléphone te proposera WhatsApp, SMS, e-mail et les autres applications de partage disponibles.</p><div id="inviteOut"></div></div>
 </div></section>
 
-<section id="profile" class="screen"><button class="back btn ghost" onclick="goBackTo('home')">← Retour</button><div class="hero"><div class="eyebrow">Profil</div><h1>Mon espace.</h1>
-<div class="panel"><b>👤 Mon compte ENTRE NOUS</b><div class="small" id="accountStatus" style="margin-top:8px"></div>
-<div id="accountGuestBox"><p class="small">Tu peux jouer anonymement. Pour <b>sauvegarder tes parties</b> et les retrouver sur un autre appareil, utilise le lien de confirmation envoyé à ton e-mail.</p><input id="accountEmail" class="input" type="email" autocomplete="email" placeholder="Adresse e-mail"><p class="small" style="margin:0 0 6px">Pour créer ton compte : <b>confirme la réception du mail</b> en cliquant sur le lien reçu. Tu choisiras ensuite ton mot de passe.</p><button id="accountCreateBtn" class="btn" style="margin-top:4px" onclick="createAccount()">Créer mon compte ❤️</button><button id="accountResendBtn" class="btn ghost" style="margin-top:9px" onclick="resendAccountEmail()">📧 Renvoyer l’e-mail de confirmation</button><div style="height:10px"></div><input id="accountPassword" class="input" type="password" autocomplete="current-password" placeholder="Mot de passe pour se connecter"><button class="btn ghost" style="margin-top:0" onclick="loginAccount()">Se connecter</button><button class="btn ghost" style="margin-top:9px" onclick="requestPasswordReset()">🔑 Mot de passe oublié</button></div>
-<div id="accountPasswordBox" class="hidden"><p class="small">Ton e-mail est confirmé. Choisis maintenant ton mot de passe pour finaliser ton compte.</p><input id="accountNewPassword" class="input" type="password" autocomplete="new-password" placeholder="Nouveau mot de passe (8 caractères minimum)"><button class="btn" onclick="finishAccountPassword()">Définir mon mot de passe</button></div>
-<div id="accountResetBox" class="hidden"><p class="small">Lien de récupération reçu ? Choisis ton nouveau mot de passe ci-dessous.</p><input id="resetNewPassword" class="input" type="password" autocomplete="new-password" placeholder="Nouveau mot de passe"><button class="btn" onclick="completePasswordReset()">Enregistrer le nouveau mot de passe</button></div>
-<div id="accountLoggedBox" class="hidden"><p class="small" id="accountLoggedEmail"></p><p class="small">☁️ Tes parties sont rattachées à ce compte : le lien reçu par e-mail sert à confirmer ton identité et à retrouver tes données.</p><button class="btn ghost" onclick="logoutAccount()">Se déconnecter</button></div>
-<div class="profile-account-divider"></div><div class="profile-account-details"><b>✦ Mes informations</b><input id="profileName" class="input" placeholder="Nom / pseudo"><div class="small" id="planStatus"></div><button class="btn" style="margin-top:12px" onclick="saveProfile()">Enregistrer</button><button class="btn ghost" style="margin-top:9px" onclick="unlockPremium()">✨ Débloquer Premium · 6,99 € à l’achat</button></div></div><div class="panel"><b>👥 Mes partenaires</b><p class="small">Retrouve tes invitations, tes codes personnels et tes parties avec chaque personne.</p><button class="btn" type="button" onclick="go('partners')">👥 Ouvrir Mes partenaires</button></div><div class="panel"><b>💡 Mes idées de défis</b><p class="small">Tes idées personnelles sont conservées ici et pourront servir à enrichir tes défis.</p><div id="customChallenges"></div></div><div class="panel"><b>🏆 Mes récompenses</b><p class="small">Tes badges et récompenses apparaîtront ici au fil de tes parties.</p><div id="rewards"><span class="badge">🌱 Première partie</span><span class="badge">💬 Échange</span><span class="badge">❤️ Connexion</span></div></div><div class="panel"><b>📊 Progression à deux</b><div id="duoProgress"><p class="small">Aucune progression à deux enregistrée pour le moment.</p></div></div><div class="panel"><b>📸 Mes moments</b><p class="small">Garde ici les photos et petits souvenirs de tes parties.</p><input id="momentPhotoInput" type="file" accept="image/*" capture="environment" class="hidden" onchange="handleMomentPhoto(event)"><button class="btn" type="button" onclick="document.getElementById('momentPhotoInput').click()">📸 Ajouter une photo à Mes moments</button><div id="momentPhotoPreview" style="margin-top:10px"></div><div id="memories" style="margin-top:10px"></div></div><div id="commercialAdminPanel" class="panel hidden"><b>📈 Test commercial ENTRE NOUS</b><p class="small">Vue créateur · 30 derniers jours</p><div id="commercialMetrics" class="grid"></div><button class="btn ghost" onclick="loadCommercialMetrics()">Actualiser les statistiques</button><p class="fine" style="margin-top:8px">Les ventes et le chiffre d'affaires définitifs restent ceux affichés dans Stripe. Le montant ici est un indicateur basé sur les paiements détectés par l'application.</p></div></div></section>
+<section id="profile" class="screen profile-screen">
+<div class="profile-brandbar"><div class="profile-brandmark">♡</div><div class="profile-brandname">ENTRE NOUS</div></div>
+<div class="profile-welcome">
+ <div class="profile-avatar" aria-hidden="true">♡</div>
+ <div class="profile-welcome-copy">
+  <div class="profile-script">Mon espace <span>♡</span></div>
+  <p>Bienvenue dans ton univers Entre Nous.</p>
+  <div class="profile-premium-pill">♛ <span id="planStatus"></span></div>
+ </div>
+</div>
+<div class="profile-account-card">
+ <div class="profile-account-avatar">●</div>
+ <div class="profile-account-copy"><b>Mon compte</b><div class="small" id="accountStatus"></div></div>
+ <button class="profile-account-action" type="button" onclick="toggleProfileDetail('accountAccessPanel')">Gérer mon compte <span>›</span></button>
+</div>
+<div id="accountAccessPanel" class="profile-detail hidden">
+ <div id="accountGuestBox">
+  <p class="small">Tu peux jouer anonymement. Crée un compte pour retrouver tes parties sur tes autres appareils.</p>
+  <input id="accountEmail" class="input" type="email" autocomplete="email" placeholder="Adresse e-mail">
+  <button id="accountCreateBtn" class="btn" type="button" onclick="createAccount()">Créer mon compte ❤️</button>
+  <button id="accountResendBtn" class="btn ghost" type="button" onclick="resendAccountEmail()">Renvoyer l’e-mail de confirmation</button>
+  <details class="profile-login-details"><summary>J’ai déjà un compte</summary>
+   <input id="accountPassword" class="input" type="password" autocomplete="current-password" placeholder="Mot de passe">
+   <button class="btn ghost" type="button" onclick="loginAccount()">Se connecter</button>
+   <button class="btn ghost" type="button" onclick="requestPasswordReset()">Mot de passe oublié</button>
+  </details>
+ </div>
+ <div id="accountPasswordBox" class="hidden"><p class="small">Ton e-mail est confirmé. Choisis maintenant ton mot de passe pour finaliser ton compte.</p><input id="accountNewPassword" class="input" type="password" autocomplete="new-password" placeholder="Nouveau mot de passe (8 caractères minimum)"><button class="btn" type="button" onclick="finishAccountPassword()">Définir mon mot de passe</button></div>
+ <div id="accountResetBox" class="hidden"><p class="small">Lien de récupération reçu ? Choisis ton nouveau mot de passe ci-dessous.</p><input id="resetNewPassword" class="input" type="password" autocomplete="new-password" placeholder="Nouveau mot de passe"><button class="btn" type="button" onclick="completePasswordReset()">Enregistrer le nouveau mot de passe</button></div>
+ <div id="accountLoggedBox" class="hidden"><p class="small" id="accountLoggedEmail"></p><p class="small">Tes parties sont rattachées à ce compte et synchronisées.</p><button class="btn ghost" type="button" onclick="logoutAccount()">Se déconnecter</button></div>
+</div>
+<div class="profile-tiles">
+ <button class="profile-tile" type="button" onclick="toggleProfileDetail('profileInfoPanel')"><span class="profile-tile-icon">♙</span><span class="profile-tile-copy"><b>Mes informations</b><small>Profil, pseudo, préférences</small></span><span class="profile-chevron">›</span></button>
+ <button class="profile-tile" type="button" onclick="go('partners')"><span class="profile-tile-icon">♧</span><span class="profile-tile-copy"><b>Mes partenaires</b><small>Gérer mes liens et invitations</small></span><span class="profile-chevron">›</span></button>
+ <button class="profile-tile" type="button" onclick="toggleProfileDetail('profilePartiesPanel')"><span class="profile-tile-icon">🎮</span><span class="profile-tile-copy"><b>Mes parties</b><small>Reprendre, revoir, partager</small></span><span class="profile-chevron">›</span></button>
+ <button class="profile-tile" type="button" onclick="toggleProfileDetail('profileProgressPanel')"><span class="profile-tile-icon">✦</span><span class="profile-tile-copy"><b>Ma progression</b><small>Succès, badges et surprises</small></span><span class="profile-chevron">›</span></button>
+ <button class="profile-tile" type="button" onclick="toggleProfileDetail('profileMemoriesPanel')"><span class="profile-tile-icon">▧</span><span class="profile-tile-copy"><b>Nos souvenirs</b><small>Photos, moments, dates clés</small></span><span class="profile-chevron">›</span></button>
+ <button class="profile-tile" type="button" onclick="toggleProfileDetail('profileSubscriptionPanel')"><span class="profile-tile-icon">▤</span><span class="profile-tile-copy"><b>Mon abonnement</b><small>Gérer mon offre Premium</small></span><span class="profile-chevron">›</span></button>
+</div>
+<div id="profileInfoPanel" class="profile-detail hidden"><div class="profile-detail-heading">Mes informations</div><input id="profileName" class="input" placeholder="Nom / pseudo"><button class="btn" type="button" onclick="saveProfile()">Enregistrer</button></div>
+<div id="profilePartiesPanel" class="profile-detail hidden"><div class="profile-detail-heading">Mes parties et mes idées</div><button class="btn" type="button" onclick="go('sessions')">Retrouver mes parties</button><div class="profile-subsection"><b>Mes idées de défis</b><p class="small">Tes idées personnelles conservées sur cet appareil.</p><div id="customChallenges"></div></div></div>
+<div id="profileProgressPanel" class="profile-detail hidden"><div class="profile-detail-heading">Ma progression</div><div class="profile-subsection"><b>Mes récompenses</b><div id="rewards"><span class="badge">🌱 Première partie</span><span class="badge">💬 Échange</span><span class="badge">❤️ Connexion</span></div></div><div class="profile-subsection"><b>Progression à deux</b><div id="duoProgress"><p class="small">Aucune progression à deux enregistrée pour le moment.</p></div></div><div id="commercialAdminPanel" class="panel hidden"><b>📈 Test commercial ENTRE NOUS</b><p class="small">Vue créateur · 30 derniers jours</p><div id="commercialMetrics" class="grid"></div><button class="btn ghost" type="button" onclick="loadCommercialMetrics()">Actualiser les statistiques</button><p class="fine" style="margin-top:8px">Les ventes et le chiffre d'affaires définitifs restent ceux affichés dans Stripe. Le montant ici est un indicateur basé sur les paiements détectés par l'application.</p></div></div>
+<div id="profileMemoriesPanel" class="profile-detail hidden"><div class="profile-detail-heading">Nos souvenirs</div><p class="small">Garde ici les photos et petits souvenirs de tes parties.</p><input id="momentPhotoInput" type="file" accept="image/*" capture="environment" class="hidden" onchange="handleMomentPhoto(event)"><button class="btn" type="button" onclick="document.getElementById('momentPhotoInput').click()">Ajouter une photo</button><div id="momentPhotoPreview" style="margin-top:10px"></div><div id="memories" style="margin-top:10px"></div></div>
+<div id="profileSubscriptionPanel" class="profile-detail hidden"><div class="profile-detail-heading">Mon abonnement</div><div class="small" id="profilePlanDescription">Découvre les contenus et expériences Premium.</div><button class="btn" type="button" onclick="unlockPremium()">Voir mon offre Premium</button></div>
+<div class="profile-premium-banner"><div class="profile-gift">🎁</div><div class="profile-premium-copy"><b>♛ Compte Premium</b><p>Accède à tous les jeux, questionnaires et expériences exclusives.</p></div><button type="button" onclick="unlockPremium()">Voir mon offre <span>›</span></button></div>
+</section>
 
 <nav class="nav"><button data-n="home" class="active" onclick="go('home')">⌂<br>Accueil</button><button data-n="play" onclick="go('play')">♡<br>Jouer</button><button data-n="experience" onclick="go('experience')">✦<br>Expérience</button><button data-n="profile" onclick="go('profile')">●<br>Profil</button><button data-n="adultAccess" class="adult-nav" onclick="openAdultSpace()">🔥<br>Adulte +18</button></nav>
 <div id="toast" class="toast"></div>
@@ -433,6 +522,12 @@ const EN_APP_URL=()=>location.origin+location.pathname; const EN_PUBLIC_BASE_URL
 function isAnonymousUser(u=EN_USER){return !!u?.is_anonymous}
 function passwordOk(p){return typeof p==="string"&&p.length>=8}
 function setAccountMessage(text,ok=false){const el=document.getElementById("accountStatus");if(el){el.textContent=text;el.style.color=ok?"#8fd8a8":""}}
+function toggleProfileDetail(id){
+ const target=document.getElementById(id);if(!target)return;
+ const wasOpen=!target.classList.contains("hidden");
+ document.querySelectorAll("#profile .profile-detail").forEach(el=>el.classList.add("hidden"));
+ if(!wasOpen){target.classList.remove("hidden");target.scrollIntoView({behavior:"smooth",block:"nearest"});}
+}
 function renderAccount(){
  updateAccountCreateCooldown();
  const guest=document.getElementById("accountGuestBox"),logged=document.getElementById("accountLoggedBox"),pwd=document.getElementById("accountPasswordBox"),reset=document.getElementById("accountResetBox");
