@@ -4,6 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>ENTRE NOUS</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#1b1019">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ENTRE NOUS">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" sizes="192x192" href="/icons/icon-192.png">
 <style>
 :root{--bg:#1b1019;--panel:#281923;--line:#553446;--pink:#d88fa7;--prune:#54283b;--red:#a94f69;--gold:#d8b45b;--text:#fff;--muted:#c5b2bb;--nav:#1b1019ee}
 body.light{--bg:#fbf8fa;--panel:#fff;--line:#d8cbd1;--text:#24171d;--muted:#5f5359;--nav:rgba(255,255,255,.96)}
@@ -1688,5 +1695,14 @@ const shared=params.get("share");if(shared){setTimeout(()=>handleSharedQuestion(
 <button class="level-choice" type="button" onclick="confirmChallengeLevel('hard')">🔴<br>Hard</button>
 </div><button class="btn ghost" style="width:100%;margin-top:12px" type="button" onclick="createChallengeFromChooser()">✍️ Créer mon propre défi</button>
 <button class="btn ghost" style="width:100%;margin-top:12px" type="button" onclick="closeChallengeChooser()">Annuler</button>
-</div></div></body>
+</div></div><script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("/sw.js").catch(error =>
+      console.warn("Service worker ENTRE NOUS:", error)
+    );
+  });
+}
+</script>
+</body>
 </html>
