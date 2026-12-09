@@ -453,7 +453,7 @@ body.light .adult-world{box-shadow:0 12px 30px rgba(70,30,48,.09)}
 <section id="sessions" class="screen"><button class="back btn ghost" onclick="goBackTo('home')">← Retour</button><div class="hero"><div class="eyebrow">Mes parties</div><h1>Reprendre.</h1><div id="sessionList"></div></div></section><section id="partners" class="screen"><button class="back btn ghost" onclick="goBackTo('profile')">← Retour</button><div class="hero"><div class="eyebrow">Partenaires</div><h1>Mes partenaires.</h1><p class="p">Retrouve tes invitations, tes codes personnels et tes parties avec chaque personne.</p><div id="partnersPageList"></div></div></section>
 
 <section id="distance" class="screen"><button class="back btn ghost" onclick="go('experience')">← Expérience</button><div class="hero"><div class="eyebrow">À distance</div><h1>Partager une partie.</h1>
-<div class="panel"><b>Créer une invitation</b><input id="inviteName" class="input" placeholder="Prénom / pseudo de la personne invitée"><label class="small" style="display:block;margin:12px 0 7px">🎮 Que veux-tu lui envoyer ?</label><select id="inviteExp" class="input"><optgroup label="✨ Expériences"><option>Notre premier lien</option><option>Se découvrir</option><option>Complicité</option><option>Amitié</option><option>Amour</option><option>Bande</option><option>Je te connais… tu aurais répondu ça !</option><option>Nos liens de fraternité</option><option>Parent &amp; Enfant</option><option>Couple</option><option>10 ans ou plus</option></optgroup><optgroup label="🎲 Jeux"><option>Le dé ENTRE NOUS</option><option>Qui me connaît ?</option><option>Apéro</option><option>Dinguerie</option><option>Souvenirs</option><option>Notre prochain projet</option><option>Quel est ton profil ?</option><option>Défis absurdes</option></optgroup><optgroup label="🔞 FRISSONS · Questionnaires adultes"><option>Piment</option><option>Sexfriend</option><option>Libertin</option></optgroup></select><button class="btn" onclick="createInvite()">📤 Partager l’invitation ❤️</button><p class="small">Le téléphone te proposera WhatsApp, SMS, e-mail et les autres applications de partage disponibles.</p><div id="inviteOut"></div></div>
+<div class="panel"><b>Créer une invitation</b><input id="inviteName" class="input" placeholder="Prénom / pseudo de la personne invitée"><label class="small" style="display:block;margin:12px 0 7px">🎮 Que veux-tu lui envoyer ?</label><select id="inviteExp" class="input"><optgroup label="✨ Expériences"><option>Notre premier lien</option><option>Se découvrir</option><option>Complicité</option><option>Amitié</option><option>Amour</option><option>Bande</option><option>Je te connais… tu aurais répondu ça !</option><option>Nos liens de fraternité</option><option>Parent &amp; Enfant</option><option>Couple</option><option>10 ans ou plus</option></optgroup><optgroup label="🎲 Jeux"><option>Le dé ENTRE NOUS</option><option>Qui me connaît ?</option><option>Apéro</option><option>Dinguerie</option><option>Souvenirs</option><option>Notre prochain projet</option><option>Quel est ton profil ?</option><option>Défis absurdes</option></optgroup><optgroup label="🔥 CALIENTE · Jeux adultes +18"><option>Monte la température</option><option>Vérité ou Tentation</option></optgroup><optgroup label="🌶️ FRISSONS · Questionnaires adultes +18"><option>Piment</option><option>Sexfriend</option><option>Libertin</option></optgroup></select><button class="btn" onclick="createInvite()">📤 Partager l’invitation ❤️</button><p class="small">Le téléphone te proposera WhatsApp, SMS, e-mail et les autres applications de partage disponibles.</p><div id="inviteOut"></div></div>
 </div></section>
 
 <section id="profile" class="screen profile-screen">
@@ -1121,6 +1121,8 @@ function openAFeurDePeau(){
 
 async function isAdultVerified(){if(EN_TEST_OPEN_ALL)return true;try{const r=await fetch("/api/yoti/access",{credentials:"same-origin"});const d=await r.json();return !!(r.ok&&d.verified===true)}catch(_){return false}}
 function isAdultQuestionnaire(name){return ["Piment","Sexfriend","Libertin"].includes(String(name||""));}
+function isAdultGame(name){return ["Monte la température","Vérité ou Tentation"].includes(String(name||""));}
+function isAdultExperience(name){return isAdultQuestionnaire(name)||isAdultGame(name);}
 async function isAdultVerifiedStrict(){try{const r=await fetch("/api/yoti/access",{credentials:"same-origin",cache:"no-store"});const d=await r.json();return !!(r.ok&&d.verified===true)}catch(_){return false}}
 function openAdultDistanceInvite(){if(!isAdultQuestionnaire(document.getElementById("inviteExp")?.value))document.getElementById("inviteExp").value="Piment";document.getElementById("inviteName").value="";go("distance");document.getElementById("inviteExp")?.scrollIntoView({behavior:"smooth",block:"center"});toast("Choisis le questionnaire FRISSONS et le prénom de ton partenaire.");}
 function showAdultGate(){document.getElementById("adultAgeGate")?.classList.remove("hidden");document.getElementById("adultSpaces")?.classList.add("hidden")}
@@ -1142,7 +1144,7 @@ async function handleYotiReturn(){
  const clean=new URL(location.href);clean.searchParams.delete("sessionId");clean.searchParams.delete("yoti_return");history.replaceState({},"",clean.pathname+clean.search+clean.hash);
 }
 async function openExperience(name){
- if(["Piment","Sexfriend","Libertin"].includes(name)&&!(await isAdultVerified()))return openAdultSpace();
+ if(isAdultExperience(name)&&!(await isAdultVerifiedStrict()))return openAdultSpace();
  if(!canOpenExperience(name))return ON_SE_LANCE_EXP.has(name)?unlockOnSeLance():unlockPremium();
  window.EN_SELECTED_EXPERIENCE=name;
  const panel=document.getElementById("experienceModePanel");
@@ -1468,7 +1470,7 @@ async function hashInviteToken(token){
 function randomInviteToken(){const bytes=new Uint8Array(32);crypto.getRandomValues(bytes);return btoa(String.fromCharCode(...bytes)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}
 async function createInvite(){
  const rawName=inviteName.value.trim(),exp=inviteExp.value;
- if(isAdultQuestionnaire(exp)&&!(await isAdultVerifiedStrict())){go("adultAccess");showAdultGate();toast("Vérifie ta majorité avec Yoti avant de créer une invitation adulte.");return;}
+ if(isAdultExperience(exp)&&!(await isAdultVerifiedStrict())){go("adultAccess");showAdultGate();toast("Vérifie ta majorité avec Yoti avant de créer une invitation adulte.");return;}
  const names=[...new Set(rawName.split(",").map(x=>x.trim()).filter(Boolean))];
  const isExp=EXP.some(e=>e[1]===exp);
  if(isExp&&!canOpenExperience(exp))return PACK_EXP.has(exp)?unlockPack(exp):unlockPremium();
@@ -1546,7 +1548,7 @@ async function confirmPrivateInvite(){
    if(inviteError)throw inviteError;
    const pendingInvite=Array.isArray(inviteData)?inviteData[0]:inviteData;
    if(!pendingInvite)throw new Error('Invitation invalide ou expirée.');
-   if(isAdultQuestionnaire(pendingInvite.experience)&&!(await isAdultVerifiedStrict())){
+   if(isAdultExperience(pendingInvite.experience)&&!(await isAdultVerifiedStrict())){
      window.__EN_PENDING_ADULT_INVITE=token;
      document.getElementById('enInviteVerify')?.remove();
      go('adultAccess');showAdultGate();
