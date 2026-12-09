@@ -1014,6 +1014,14 @@ async function openExperience(name){
 function unlockOnSeLance(){startStripeCheckout("on_se_lance")}
 function unlockPremium(){startStripeCheckout("premium_full")}
 
+function getCustomChallenges(level){
+ const items=Array.isArray(S.customChallenges)?S.customChallenges:[];
+ return items
+  .filter(item=>item&&typeof item==="object"&&(!level||item.level==="both"||item.level===level))
+  .map(item=>String(item.text||"").trim())
+  .filter(Boolean);
+}
+
 async function startGame(name,opts={}){
 if(["Piment","Sexfriend","Libertin"].includes(name)&&!(await isAdultVerified())){return openAdultSpace()}
 /* Une personne invitée rejoint gratuitement : une invitation ou opts.remote suffit à bypasser le paywall. */
