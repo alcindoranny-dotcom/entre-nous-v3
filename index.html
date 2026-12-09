@@ -426,7 +426,7 @@ body.light .adult-world{box-shadow:0 12px 30px rgba(70,30,48,.09)}
     <button type="button" class="adult-game-tile" onclick="openAdultGame('Monte la température')"><span class="adult-tile-icon">🌡️</span><strong>Monte la température</strong><small>Deux niveaux : SOFT et HARD</small><span class="adult-game-label">JOUER · PIOCHER</span></button>
     <button type="button" class="adult-game-tile truth-tile" onclick="openAdultGame('Vérité ou Tentation')"><span class="adult-tile-icon">♥</span><strong>Vérité ou Tentation</strong><small>Questions sans détour et défis de séduction</small><span class="adult-game-label">VÉRITÉ · TENTATION</span></button>
    </div>
-   <div class="adult-share-strip"><span>♡</span><div><strong>Et si vous le viviez à deux ?</strong><p>Invitez votre partenaire et créez un lien privé pour partager l'expérience, même à distance.</p></div></div>
+   <div class="adult-share-strip"><span>♡</span><div style="flex:1"><strong>Et si vous le viviez à deux ?</strong><p>Invitez votre partenaire et créez un lien privé pour répondre au même questionnaire FRISSONS, chacun depuis son téléphone.</p><button class="btn" type="button" style="margin-top:10px" onclick="openAdultDistanceInvite()">🔗 Créer un lien privé à deux</button></div></div>
   </div>
   <p class="adult-footer-note">Un espace libre, adulte et sans jugement. Chacun choisit ce qu'il souhaite partager, essayer ou simplement découvrir. Le consentement et les limites de chacun restent essentiels.</p>
  </div>
@@ -453,7 +453,7 @@ body.light .adult-world{box-shadow:0 12px 30px rgba(70,30,48,.09)}
 <section id="sessions" class="screen"><button class="back btn ghost" onclick="goBackTo('home')">← Retour</button><div class="hero"><div class="eyebrow">Mes parties</div><h1>Reprendre.</h1><div id="sessionList"></div></div></section><section id="partners" class="screen"><button class="back btn ghost" onclick="goBackTo('profile')">← Retour</button><div class="hero"><div class="eyebrow">Partenaires</div><h1>Mes partenaires.</h1><p class="p">Retrouve tes invitations, tes codes personnels et tes parties avec chaque personne.</p><div id="partnersPageList"></div></div></section>
 
 <section id="distance" class="screen"><button class="back btn ghost" onclick="go('experience')">← Expérience</button><div class="hero"><div class="eyebrow">À distance</div><h1>Partager une partie.</h1>
-<div class="panel"><b>Créer une invitation</b><input id="inviteName" class="input" placeholder="Prénom / pseudo de la personne invitée"><label class="small" style="display:block;margin:12px 0 7px">🎮 Que veux-tu lui envoyer ?</label><select id="inviteExp" class="input"><optgroup label="✨ Expériences"><option>Notre premier lien</option><option>Se découvrir</option><option>Complicité</option><option>Amitié</option><option>Amour</option><option>Bande</option><option>Je te connais… tu aurais répondu ça !</option><option>Nos liens de fraternité</option><option>Parent &amp; Enfant</option><option>Couple</option><option>10 ans ou plus</option></optgroup><optgroup label="🎲 Jeux"><option>Le dé ENTRE NOUS</option><option>Qui me connaît ?</option><option>Apéro</option><option>Dinguerie</option><option>Souvenirs</option><option>Notre prochain projet</option><option>Quel est ton profil ?</option><option>Défis absurdes</option></optgroup></select><button class="btn" onclick="createInvite()">📤 Partager l’invitation ❤️</button><p class="small">Le téléphone te proposera WhatsApp, SMS, e-mail et les autres applications de partage disponibles.</p><div id="inviteOut"></div></div>
+<div class="panel"><b>Créer une invitation</b><input id="inviteName" class="input" placeholder="Prénom / pseudo de la personne invitée"><label class="small" style="display:block;margin:12px 0 7px">🎮 Que veux-tu lui envoyer ?</label><select id="inviteExp" class="input"><optgroup label="✨ Expériences"><option>Notre premier lien</option><option>Se découvrir</option><option>Complicité</option><option>Amitié</option><option>Amour</option><option>Bande</option><option>Je te connais… tu aurais répondu ça !</option><option>Nos liens de fraternité</option><option>Parent &amp; Enfant</option><option>Couple</option><option>10 ans ou plus</option></optgroup><optgroup label="🎲 Jeux"><option>Le dé ENTRE NOUS</option><option>Qui me connaît ?</option><option>Apéro</option><option>Dinguerie</option><option>Souvenirs</option><option>Notre prochain projet</option><option>Quel est ton profil ?</option><option>Défis absurdes</option></optgroup><optgroup label="🔞 FRISSONS · Questionnaires adultes"><option>Piment</option><option>Sexfriend</option><option>Libertin</option></optgroup></select><button class="btn" onclick="createInvite()">📤 Partager l’invitation ❤️</button><p class="small">Le téléphone te proposera WhatsApp, SMS, e-mail et les autres applications de partage disponibles.</p><div id="inviteOut"></div></div>
 </div></section>
 
 <section id="profile" class="screen profile-screen">
@@ -1120,6 +1120,9 @@ function openAFeurDePeau(){
 }
 
 async function isAdultVerified(){if(EN_TEST_OPEN_ALL)return true;try{const r=await fetch("/api/yoti/access",{credentials:"same-origin"});const d=await r.json();return !!(r.ok&&d.verified===true)}catch(_){return false}}
+function isAdultQuestionnaire(name){return ["Piment","Sexfriend","Libertin"].includes(String(name||""));}
+async function isAdultVerifiedStrict(){try{const r=await fetch("/api/yoti/access",{credentials:"same-origin",cache:"no-store"});const d=await r.json();return !!(r.ok&&d.verified===true)}catch(_){return false}}
+function openAdultDistanceInvite(){if(!isAdultQuestionnaire(document.getElementById("inviteExp")?.value))document.getElementById("inviteExp").value="Piment";document.getElementById("inviteName").value="";go("distance");document.getElementById("inviteExp")?.scrollIntoView({behavior:"smooth",block:"center"});toast("Choisis le questionnaire FRISSONS et le prénom de ton partenaire.");}
 function showAdultGate(){document.getElementById("adultAgeGate")?.classList.remove("hidden");document.getElementById("adultSpaces")?.classList.add("hidden")}
 function showAdultSpaces(){document.getElementById("adultAgeGate")?.classList.add("hidden");document.getElementById("adultSpaces")?.classList.remove("hidden")}
 async function openAdultSpace(){go("adultAccess");if(EN_TEST_OPEN_ALL||await isAdultVerified())showAdultSpaces();else showAdultGate();if(!EN_TEST_OPEN_ALL)handleYotiReturn()}
@@ -1133,7 +1136,7 @@ async function handleYotiReturn(){
  const params=new URLSearchParams(location.search),returned=params.get("sessionId"),pending=localStorage.getItem("EN_YOTI_PENDING_SESSION");if(!returned||!pending||returned!==pending)return;
  const status=document.getElementById("yotiStatus");if(status)status.textContent="Yoti a terminé le parcours. Vérification du résultat…";
  try{const response=await fetch("/api/yoti/result?sessionId="+encodeURIComponent(returned));const data=await response.json();if(!response.ok)throw new Error(data.error||"Résultat Yoti indisponible.");
- if(data.status==="COMPLETE"&&data.verified===true){localStorage.setItem("EN_ADULT_AGE_OK","1");localStorage.removeItem("EN_YOTI_PENDING_SESSION");showAdultSpaces();if(status)status.textContent="Majorité confirmée par Yoti. Bienvenue dans ton espace adulte.";toast("Accès adulte confirmé 🔞")}
+ if(data.status==="COMPLETE"&&data.verified===true){localStorage.setItem("EN_ADULT_AGE_OK","1");localStorage.removeItem("EN_YOTI_PENDING_SESSION");showAdultSpaces();if(status)status.textContent="Majorité confirmée par Yoti. Bienvenue dans ton espace adulte.";toast("Accès adulte confirmé 🔞");if(new URLSearchParams(location.search).has("invite"))setTimeout(handlePrivateInvite,350)}
  else{localStorage.removeItem("EN_YOTI_PENDING_SESSION");localStorage.removeItem("EN_ADULT_AGE_OK");showAdultGate();if(status)status.textContent=data.status==="FAIL"?"La vérification n'a pas confirmé la majorité. L'accès reste fermé.":"La vérification n'est pas validée ("+data.status+"). L'accès reste fermé."}}
  catch(error){if(status)status.textContent=error.message||"Impossible de confirmer le résultat Yoti.";showAdultGate()}
  const clean=new URL(location.href);clean.searchParams.delete("sessionId");clean.searchParams.delete("yoti_return");history.replaceState({},"",clean.pathname+clean.search+clean.hash);
@@ -1465,7 +1468,7 @@ async function hashInviteToken(token){
 function randomInviteToken(){const bytes=new Uint8Array(32);crypto.getRandomValues(bytes);return btoa(String.fromCharCode(...bytes)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}
 async function createInvite(){
  const rawName=inviteName.value.trim(),exp=inviteExp.value;
- if(["Piment","Sexfriend","Libertin"].includes(exp)&&!(await isAdultVerified()))return openAdultSpace();
+ if(isAdultQuestionnaire(exp)&&!(await isAdultVerifiedStrict())){go("adultAccess");showAdultGate();toast("Vérifie ta majorité avec Yoti avant de créer une invitation adulte.");return;}
  const names=[...new Set(rawName.split(",").map(x=>x.trim()).filter(Boolean))];
  const isExp=EXP.some(e=>e[1]===exp);
  if(isExp&&!canOpenExperience(exp))return PACK_EXP.has(exp)?unlockPack(exp):unlockPremium();
@@ -1539,6 +1542,17 @@ async function confirmPrivateInvite(){
  try{
    await ensureConnection();
    const tokenHash=await hashInviteToken(token);
+   const {data:inviteData,error:inviteError}=await sb.rpc('get_private_invitation',{p_token_hash:tokenHash});
+   if(inviteError)throw inviteError;
+   const pendingInvite=Array.isArray(inviteData)?inviteData[0]:inviteData;
+   if(!pendingInvite)throw new Error('Invitation invalide ou expirée.');
+   if(isAdultQuestionnaire(pendingInvite.experience)&&!(await isAdultVerifiedStrict())){
+     window.__EN_PENDING_ADULT_INVITE=token;
+     document.getElementById('enInviteVerify')?.remove();
+     go('adultAccess');showAdultGate();
+     const status=document.getElementById('yotiStatus');if(status)status.textContent='Vérifie ta majorité avec Yoti. Tu pourras ensuite reprendre cette invitation privée.';
+     toast('Vérification +18 obligatoire pour chaque participant.');return;
+   }
    const {data,error}=await sb.rpc('claim_private_invitation_by_code',{p_token_hash:tokenHash,p_partner_code:code});
    if(error)throw error;
    const game=Array.isArray(data)?data[0]:data;
