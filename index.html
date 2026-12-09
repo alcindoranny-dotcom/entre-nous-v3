@@ -1502,7 +1502,7 @@ function launchRemoteCreatedGame(code){
 async function shareInvite(code,nameOverride){
  const p=S.partners.find(x=>x.code===code&&(!nameOverride||x.name===nameOverride))||S.partners.find(x=>x.code===code),exp=p?.experience||inviteExp.value,name=p?.name||inviteName.value.trim()||"toi",token=p?.inviteToken,partnerCode=p?.partnerCode||"";
  if(!token)return toast("Cette invitation doit être recréée pour être sécurisée.");
- const url=EN_APP_URL()+"?invite="+encodeURIComponent(token),from=S.profile?.name||"Quelqu’un";
+ const url=EN_PUBLIC_BASE_URL()+"?invite="+encodeURIComponent(token),from=S.profile?.name||"Quelqu’un";
  const text=`ENTRE NOUS ❤️
 
 ${from} t’invite à jouer avec moi !
