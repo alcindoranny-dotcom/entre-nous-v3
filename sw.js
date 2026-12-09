@@ -1,7 +1,7 @@
 /* ENTRE NOUS PWA — cache minimal et prudent */
 const VERSION = "en-pwa-v2";
 const CACHE = "entre-nous-static-" + VERSION;
-const PRECACHE = ["/offline.html", "/icons/icon.svg", "/manifest.webmanifest"];
+const PRECACHE = ["/offline.html", "/icons/icon.svg", "/icons/icon-192.png", "/icons/icon-512.png", "/manifest.webmanifest"];
 
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(PRECACHE)));
