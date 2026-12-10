@@ -23,6 +23,8 @@ body.light .nav{background:var(--nav)}
 @media(max-width:390px){.nav .adult-nav{font-size:10px}}
 body.light .nav button{color:#6c5e65}
 body.light .nav button.active{color:#24171d}
+body.light:has(#profile.active){background:#180d18}
+body.light:has(#profile.active) .app{background:#180d18}
 body.light .hero h1{color:#24171d}
 body.light .hero .eyebrow,body.light .hero p{color:#6c5e65}
 body.light .concept{background:#fff}
@@ -375,7 +377,7 @@ body.light .adult-world{box-shadow:0 12px 30px rgba(70,30,48,.09)}
 <div id="enCustomChallengeStatus" class="small" aria-live="polite"></div>
 </div></section>
 
-<section id="conceptInfo" class="screen"><button class="back btn ghost" onclick="goBackTo('home')">← Retour</button><div class="hero"><h1>Des questions qui rapprochent.<br>Des moments qui restent.</h1><p class="p">ENTRE NOUS, c’est une expérience pensée pour jouer, échanger, se découvrir et créer de vrais souvenirs — à deux, entre amis ou à distance.</p></div><div class="panel en-pricing"><div class="eyebrow">Offres & accès</div><h2>Trois façons de vivre l’expérience</h2><div class="en-price-row"><b>🌿 FREE</b><span>0 €</span></div><p class="small">Notre premier lien · Se découvrir · 3 jeux gratuits. Couple et 10 ans ou plus : 4 questions découverte.</p><div class="en-price-row"><b>🌸 ON SE LANCE</b><span>3,99 € · paiement unique</span></div><p class="small">Jeux classiques et questionnaires classiques : Complicité, Amitié, Amour, Bande, Je te connais, Nos liens de fraternité et Parent & Enfant.</p><div class="en-price-row"><b>✦ PREMIUM</b><span>6,99 € · paiement unique</span></div><p class="small">Tout ON SE LANCE, plus tous les questionnaires complets supplémentaires, FRISSONS et CALIENTE +18, ainsi que les jeux adultes après vérification Yoti.</p><button class="btn ghost" onclick="unlockOnSeLance()">Choisir ON SE LANCE · 3,99 €</button><button class="btn" style="margin-top:9px;background:var(--gold);color:#24170d" onclick="unlockPremium()">Accéder à PREMIUM · 6,99 €</button><div class="fine">Paiement unique, sans abonnement ni renouvellement automatique. Yoti reste obligatoire pour tout contenu adulte.</div></div><div class="panel"><b>🔎 À venir</b><p class="small">De nouveaux questionnaires et jeux enrichiront ENTRE NOUS, notamment des concepts LGBTQIA+ et d'autres univers.</p></div></section>
+<section id="conceptInfo" class="screen"><button class="back btn ghost" onclick="goBackTo('home')">← Retour</button><div class="hero"><h1>Des questions qui rapprochent.<br>Des moments qui restent.</h1><p class="p">ENTRE NOUS, c’est une expérience pensée pour jouer, échanger, se découvrir et créer de vrais souvenirs — à deux, entre amis ou à distance.</p></div><div class="panel en-pricing"><div class="eyebrow">Offres & accès</div><h2>Trois façons de vivre l’expérience</h2><div class="en-price-row"><b>🌿 DÉCOUVRONS-NOUS</b><span>Gratuit</span></div><p class="small">Notre premier lien · Se découvrir · Calculatrice · Dé ENTRE NOUS.</p><div class="en-price-row"><b>🌸 ON SE LANCE</b><span>3,99 € / 30 jours · 39,90 € / 12 mois</span></div><p class="small">On conserve cette formule et tous ses contenus validés.</p><div class="en-price-row"><b>✦ AU CŒUR DE NOUS</b><span>6,99 € / 30 jours · 69,90 € / 12 mois</span></div><p class="small">Tout ON SE LANCE, les questionnaires complets Couple, 10 ans ou plus, Parent & Enfant, Homme & Femme, ainsi que FRISSONS et CALIENTE +18.</p><button class="btn ghost" onclick="unlockOnSeLance()">Choisir ON SE LANCE · à partir de 3,99 €</button><button class="btn" style="margin-top:9px;background:var(--gold);color:#24170d" onclick="unlockPremium()">Découvrir AU CŒUR DE NOUS · à partir de 6,99 €</button><div class="fine">Achats uniques, sans renouvellement automatique. Vérification de majorité Yoti obligatoire pour les contenus adultes. Les tarifs annuels sont affichés mais leur activation Stripe reste à finaliser avant ouverture des ventes annuelles.</div></div><div class="panel"><b>🔎 À venir</b><p class="small">De nouveaux questionnaires et jeux enrichiront ENTRE NOUS, notamment des concepts LGBTQIA+ et d'autres univers.</p></div></section>
 
 <section id="experience" class="screen"><button class="back btn ghost" onclick="goBackTo('home')">← Retour</button><div class="hero"><div class="eyebrow">Questionnaires</div><h1>Mon expérience.</h1><p class="p">Choisis un thème et retrouve les questionnaires ENTRE NOUS.</p></div><div class="en-time-card" id="enTimeCard">
  <div class="en-time-kicker">Un joli repère dans votre histoire</div>
@@ -394,9 +396,9 @@ body.light .adult-world{box-shadow:0 12px 30px rgba(70,30,48,.09)}
  <p class="en-time-foot">À deux, à votre rythme. Chaque histoire a son propre calendrier.</p>
 </div>
 <div class="en-exp-intro"><div class="eyebrow">À CHACUN SON RYTHME</div><h2 style="font:500 25px Georgia,serif;margin:7px 0">Une expérience qui vous ressemble.</h2><p class="small">Commencez librement, approfondissez vos échanges, puis ouvrez toutes les possibilités.</p></div>
-<div class="en-exp-tier free"><div class="en-exp-tier-head"><div><h2>FREE</h2><p>Faites le premier pas.</p></div><span class="en-exp-tier-tag">GRATUIT</span></div><div class="grid" id="experienceFreeCards"></div><p class="en-exp-tier-note">Quelques questions pour découvrir vos goûts, vos personnalités et commencer à vous rapprocher.</p></div>
+<div class="en-exp-tier free"><div class="en-exp-tier-head"><div><h2>DÉCOUVRONS-NOUS</h2><p>Faites le premier pas.</p></div><span class="en-exp-tier-tag">GRATUIT</span></div><div class="grid" id="experienceFreeCards"></div><p class="en-exp-tier-note">Quelques questions pour découvrir vos goûts, vos personnalités et commencer à vous rapprocher.</p></div>
 <div class="en-exp-tier onse"><div class="en-exp-tier-head"><div><h2>ON SE LANCE</h2><p>Allez plus loin dans vos échanges.</p></div><span class="en-exp-tier-tag">3,99 € · ACHAT UNIQUE</span></div><div class="grid" id="experienceOnseCards"></div><button class="btn ghost en-exp-tier-cta" type="button" onclick="unlockOnSeLance()">Découvrir ON SE LANCE · 3,99 €</button><p class="en-exp-tier-note">Plus de questions, plus de jeux, plus de complicité. Sans abonnement.</p></div>
-<div class="en-exp-tier premium"><div class="en-exp-tier-head"><div><h2>PREMIUM</h2><p>Ouvrez toutes les expériences.</p></div><span class="en-exp-tier-tag">6,99 € · ACHAT UNIQUE</span></div><div class="grid" id="experiencePremiumCards"></div><button class="btn en-exp-tier-cta" type="button" onclick="unlockPremium()">Tout débloquer · 6,99 €</button><p class="en-exp-tier-note">Tout ON SE LANCE, les questionnaires supplémentaires et les univers adultes, sous réserve de vérification de majorité.</p></div>
+<div class="en-exp-tier premium"><div class="en-exp-tier-head"><div><h2>AU CŒUR DE NOUS</h2><p>Se découvrir. Se comprendre. Oser aller plus loin.</p></div><span class="en-exp-tier-tag">6,99 € / 30 JOURS · 69,90 € / 12 MOIS</span></div><div class="grid" id="experiencePremiumCards"></div><button class="btn en-exp-tier-cta" type="button" onclick="unlockPremium()">Découvrir AU CŒUR DE NOUS · 6,99 €</button><p class="en-exp-tier-note">Tout ON SE LANCE, les questionnaires complets supplémentaires et les univers adultes, sous réserve de vérification de majorité. 69,90 € pour 12 mois.</p></div>
 <div class="panel en-mode-panel" id="experienceModePanel" style="display:none">
 <b>🎮 Comment joue-t-on ?</b>
 <p class="small" id="selectedExperienceLabel">Questionnaire sélectionné : —</p>
@@ -887,10 +889,10 @@ const GAMES=[["🎲","Le dé ENTRE NOUS","Gratuit · 1 des 3 jeux inclus dans l�
 const EXP=[["💗","Notre premier lien","20 questions gratuites · découvrir vos goûts et préférences."],["🌿","Se découvrir","20 questions gratuites · identité, émotions, valeurs, besoins et aspirations."],["💞","Complicité","Est-ce qu’on se comprend aussi bien qu’on le pense ?"],["🤝","Amitié","Les vrais liens méritent de vraies conversations."],["❤️","Amour","Se dire les choses qu’on ne prend jamais le temps de se dire."],["🎉","Bande","Qui connaît vraiment les autres… et qui bluffe ?"],["👀","Je te connais… tu aurais répondu ça !","16 questions pour voir si tu sais vraiment anticiper les réponses de l’autre."],["👨‍👩‍👧‍👦","Nos liens de fraternité","32 questions pour revisiter les souvenirs et renforcer les liens."],["🧡","Parent & Enfant","Des souvenirs, des confidences et des défis à partager."],["💑","Couple","4 questions pour commencer à se redécouvrir, puis aller plus loin."],["⌛","10 ans ou plus","4 questions pour mesurer le chemin parcouru et ouvrir la suite."],["⚖️","Homme & Femme","10 questions pour confronter les points de vue, mieux se comprendre et dépasser les idées reçues."]];
 const FREE_GAMES=new Set(["Le dé ENTRE NOUS","Qui me connaît ?","Apéro"]);
 const PREMIUM_GAMES=new Set(["Dinguerie","Souvenirs","Notre prochain projet","Quel est ton profil ?","Défis absurdes"]);
-const PREMIUM_EXP=new Set(["Complicité","Amitié","Amour","Bande","Je te connais… tu aurais répondu ça !","Nos liens de fraternité","Parent & Enfant"]);
-const ON_SE_LANCE_EXP=new Set(["Complicité","Amitié","Amour","Bande","Je te connais… tu aurais répondu ça !","Nos liens de fraternité","Parent & Enfant","Homme & Femme"]);
-const FREE_PREVIEW_EXP=new Set(["Couple","10 ans ou plus"]);
-const PACK_EXP=new Set(["Couple","10 ans ou plus","Piment","Sexfriend","Libertin"]);
+const PREMIUM_EXP=new Set(["Couple","10 ans ou plus","Parent & Enfant","Homme & Femme","Piment","Sexfriend","Libertin"]);
+const ON_SE_LANCE_EXP=new Set(["Complicité","Amitié","Amour","Bande","Je te connais… tu aurais répondu ça !","Nos liens de fraternité"]);
+const FREE_PREVIEW_EXP=new Set([]);
+const PACK_EXP=new Set(["Couple","10 ans ou plus","Parent & Enfant","Homme & Femme","Piment","Sexfriend","Libertin"]);
 const ON_SE_LANCE_PRICE="3,99 €"; const PREMIUM_PRICE="6,99 €";
 
 let S=JSON.parse(localStorage.getItem("EN_MASTER")||'{"profile":{},"sessions":[],"memories":[],"partners":[],"premium":false}');
@@ -1184,9 +1186,8 @@ function getCustomChallenges(level){
 
 async function startGame(name,opts={}){
 if(isAdultExperience(name)&&!(await isAdultVerifiedStrict())){return openAdultSpace()}
-/* Une personne invitée rejoint gratuitement : une invitation ou opts.remote suffit à bypasser le paywall. */
-const inviteParam=new URLSearchParams(location.search).get("invite");
-const isRemoteInvite=!!opts.remote || !!inviteParam;
+/* Une invitation ne donne accès qu'à la partie précise après validation du code personnel côté serveur. */
+const isRemoteInvite=!!opts.remote && window.__privateInviteVerified===true;
 const isExperience=EXP.some(e=>e[1]===name);
 if(!isRemoteInvite && isExperience && !canOpenExperience(name)){return PACK_EXP.has(name)?unlockPremium():unlockOnSeLance()}
 if(!isRemoteInvite && !isExperience && !canOpenGame(name)){return unlockOnSeLance()}
