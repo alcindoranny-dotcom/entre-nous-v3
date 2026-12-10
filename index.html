@@ -957,7 +957,7 @@ function renderCards(){
  const card=e=>{
   const name=e[1],locked=!canOpenExperience(name);
   const action=locked?(ON_SE_LANCE_EXP.has(name)?"unlockOnSeLance()":"unlockPremium()"):`openExperience(&quot;${String(name).replace(/&/g,"&amp;").replace(/"/g,"&quot;")}&quot;)`;
-  const label=locked?(ON_SE_LANCE_EXP.has(name)?"Débloquer avec ON SE LANCE":"Réservé à PREMIUM"):"Découvrir";
+  const label=locked?(ON_SE_LANCE_EXP.has(name)?"Débloquer avec ON SE LANCE":"Réservé à AU CŒUR DE NOUS"):"Découvrir";
   return `<div class="card ${enCardTone(name,"exp")}" onclick="${action}"><div style="font-size:28px">${e[0]}</div><h3>${name}${locked?" 🔒":""}</h3><p>${e[2]}</p><span class="en-exp-card-cta">${label} ↗</span></div>`;
  };
  const free=EXP.filter(e=>!ON_SE_LANCE_EXP.has(e[1])&&!PACK_EXP.has(e[1]));
