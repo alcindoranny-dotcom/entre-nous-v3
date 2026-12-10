@@ -394,6 +394,7 @@ body.light .adult-world{box-shadow:0 12px 30px rgba(70,30,48,.09)}
   <div class="en-time-heart">♥</div>
  </div>
  <p class="en-time-foot">À deux, à votre rythme. Chaque histoire a son propre calendrier.</p>
+ <button class="btn en-time-share" type="button" onclick="shareRelationshipMemory()">✉️ Envoyer notre souvenir</button>
 </div>
 <div class="en-exp-intro"><div class="eyebrow">À CHACUN SON RYTHME</div><h2 style="font:500 25px Georgia,serif;margin:7px 0">Une expérience qui vous ressemble.</h2><p class="small">Commencez librement, approfondissez vos échanges, puis ouvrez toutes les possibilités.</p></div>
 <div class="en-exp-tier free"><div class="en-exp-tier-head"><div><h2>DÉCOUVRONS-NOUS</h2><p>Faites le premier pas.</p></div><span class="en-exp-tier-tag">GRATUIT</span></div><div class="grid" id="experienceFreeCards"></div><p class="en-exp-tier-note">Quelques questions pour découvrir vos goûts, vos personnalités et commencer à vous rapprocher.</p></div>
@@ -1653,6 +1654,51 @@ async function shareRecap(){
 }
 
 
+
+async function shareRelationshipMemory(){
+ const input=document.getElementById("enRelationshipDate");
+ const days=document.getElementById("enTimeDays")?.textContent||"";
+ const breakdown=document.getElementById("enTimeBreakdown")?.textContent||"";
+ if(!input?.value||!days||days==="—"){toast("Calcule d'abord votre histoire ❤️");return}
+ const pseudo=String(S.profile?.name||"Nous deux").trim();
+ const date=new Date(input.value+"T12:00:00").toLocaleDateString("fr-FR");
+ const caption=`Toi et moi, ça fait… ${days} jours ❤️
+${breakdown}
+Depuis le ${date}.
+ENTRE NOUS · Notre histoire, en chiffres.`;
+ try{
+  const canvas=document.createElement("canvas");canvas.width=1080;canvas.height=1350;
+  const ctx=canvas.getContext("2d");
+  const bg=ctx.createLinearGradient(0,0,1080,1350);bg.addColorStop(0,"#4a2638");bg.addColorStop(.58,"#24131f");bg.addColorStop(1,"#120c13");
+  ctx.fillStyle=bg;ctx.fillRect(0,0,1080,1350);
+  ctx.strokeStyle="#d995ae";ctx.lineWidth=5;ctx.strokeRect(38,38,1004,1274);
+  ctx.textAlign="center";ctx.fillStyle="#e9a7bd";ctx.font="600 30px system-ui";ctx.fillText("ENTRE NOUS",540,125);
+  ctx.fillStyle="#fff0f4";ctx.font="52px Georgia";ctx.fillText("Notre histoire,",540,235);ctx.fillText("en chiffres ♡",540,300);
+  ctx.fillStyle="#e6c8d3";ctx.font="30px system-ui";ctx.fillText(pseudo,540,390);
+  const avatarUrl=S.profile?.avatarUrl;
+  if(avatarUrl){
+   try{const img=new Image();img.crossOrigin="anonymous";await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=reject;img.src=avatarUrl});
+    ctx.save();ctx.beginPath();ctx.arc(540,520,105,0,Math.PI*2);ctx.clip();ctx.drawImage(img,435,415,210,210);ctx.restore();
+    ctx.strokeStyle="#e9a7bd";ctx.lineWidth=8;ctx.beginPath();ctx.arc(540,520,109,0,Math.PI*2);ctx.stroke();
+   }catch(_){ctx.fillStyle="#d98da3";ctx.font="100px Georgia";ctx.fillText("♡",540,555)}
+  }else{ctx.fillStyle="#d98da3";ctx.font="100px Georgia";ctx.fillText("♡",540,555)}
+  ctx.fillStyle="#f8edf1";ctx.font="34px system-ui";ctx.fillText("Toi et moi, ça fait…",540,740);
+  ctx.fillStyle="#e59ab4";ctx.font="bold 112px Georgia";ctx.fillText(days,540,890);
+  ctx.fillStyle="#f8edf1";ctx.font="30px system-ui";ctx.fillText("JOURS D'HISTOIRE",540,955);
+  ctx.fillStyle="#e6c8d3";ctx.font="34px system-ui";ctx.fillText(breakdown,540,1035);
+  ctx.fillStyle="#e9a7bd";ctx.font="30px system-ui";ctx.fillText("Depuis le "+date,540,1125);
+  ctx.fillStyle="#f4dce5";ctx.font="italic 29px Georgia";ctx.fillText("Chaque histoire a son propre calendrier.",540,1215);
+  const blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/png"));
+  if(!blob)throw new Error("Carte indisponible");
+  const file=new File([blob],"notre-histoire-entre-nous.png",{type:"image/png"});
+  if(navigator.canShare?.({files:[file]})&&navigator.share){
+   await navigator.share({files:[file],title:"Notre histoire · ENTRE NOUS",text:caption});return;
+  }
+  if(navigator.share){await navigator.share({title:"Notre histoire · ENTRE NOUS",text:caption});return;}
+  const link=document.createElement("a");link.href=URL.createObjectURL(blob);link.download="notre-histoire-entre-nous.png";link.click();URL.revokeObjectURL(link.href);
+  toast("Carte souvenir préparée ❤️");
+ }catch(error){if(error?.name==="AbortError")return;console.error("Carte souvenir:",error);toast("Impossible de préparer la carte souvenir.")}
+}
 
 function calculateRelationshipTime(){
  const input=document.getElementById("enRelationshipDate");
