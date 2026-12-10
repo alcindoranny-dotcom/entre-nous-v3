@@ -717,18 +717,27 @@ async function syncProfile(){
 }
 const STRIPE_CHECKOUT_URL=SUPABASE_URL+"/functions/v1/stripe-checkout-v2";
 async function refreshEntitlements(){
+ // Fail closed : aucun droit payant tant que la base n'a pas confirmé l'autorisation.
+ EN_ACCESS={onSeLance:false,premiumFull:false,ready:false};
  try{
    const u=await ensureConnection();
    const {data,error}=await sb.from("entitlements").select("product_key,active").eq("user_id",u.id).eq("active",true);
    if(error)throw error;
    const keys=(data||[]).map(x=>x.product_key);
-   S.onSeLance=keys.includes("on_se_lance") || keys.includes("premium");
-   S.premiumFull=keys.includes("premium_full");
-   S.premium=!!S.onSeLance || !!S.premiumFull; S.packs=[];
+   EN_ACCESS={onSeLance:keys.includes("on_se_lance") || keys.includes("premium"),premiumFull:keys.includes("premium_full"),ready:true};
+   // Ces champs restent des indicateurs d'affichage; ils ne pilotent plus les contrôles d'accès.
+   S.onSeLance=EN_ACCESS.onSeLance;
+   S.premiumFull=EN_ACCESS.premiumFull;
+   S.premium=EN_ACCESS.onSeLance || EN_ACCESS.premiumFull;
+   S.packs=[];
    save();
    renderCards();
    if(document.getElementById("profile")?.classList.contains("active"))renderProfile();
- }catch(e){console.warn("Entitlements non disponibles",e)}
+ }catch(e){
+   console.warn("Entitlements non disponibles — accès payants fermés",e);
+   EN_ACCESS={onSeLance:false,premiumFull:false,ready:true};
+   renderCards();
+ }
 }
 async function startStripeCheckout(productKey){
  try{
@@ -889,7 +898,7 @@ let cur=null,hist=[],diceMode=false,remoteMode=false,remotePartnerName="",diceHi
 
 function toast(t){const x=document.getElementById("toast");x.textContent=t;x.classList.add("show");setTimeout(()=>x.classList.remove("show"),1800)}
 function save(){localStorage.setItem("EN_MASTER",JSON.stringify(S))}
-function isDemoMode(){return localStorage.getItem("EN_DEMO_MODE")==="1"}
+function isDemoMode(){return false}
 function activateDemoMode(){
   if(!isDemoMode()){
     localStorage.setItem("EN_DEMO_BACKUP",JSON.stringify({premium:!!S.premium,packs:Array.isArray(S.packs)?S.packs:[]}));
@@ -927,13 +936,14 @@ function enBottomBack(){const active=document.querySelector(".screen.active")?.i
 function goBackTo(fallback="home"){const target=hist.length?hist.pop():fallback;go(target,false)}
 function esc(s){return String(s).replace(/'/g,"\\\\'")}
 
-// MODE TEST V8 : tous les contenus payants sont ouverts temporairement pour les essais.
-const EN_TEST_OPEN_ALL=true;
-function hasOnSeLance(){return EN_TEST_OPEN_ALL || isDemoMode() || !!S.onSeLance || !!S.premium || !!S.profile?.premium || !!S.premiumFull}
-function hasPremium(){return EN_TEST_OPEN_ALL || isDemoMode() || !!S.premiumFull}
-function hasPack(name){return EN_TEST_OPEN_ALL || hasPremium()}
-function canOpenGame(name){return EN_TEST_OPEN_ALL || FREE_GAMES.has(name)||hasOnSeLance()}
-function canOpenExperience(name){return EN_TEST_OPEN_ALL || name==="Notre premier lien" || name==="Se découvrir" || FREE_PREVIEW_EXP.has(name) || (ON_SE_LANCE_EXP.has(name)?hasOnSeLance():PACK_EXP.has(name)?hasPremium():true)}
+// Accès payants : seules les autorisations relues depuis Supabase font foi.
+// Ne jamais utiliser localStorage, le mode démo ou un état de profil local pour ouvrir un contenu payant.
+let EN_ACCESS={onSeLance:false,premiumFull:false,ready:false};
+function hasOnSeLance(){return EN_ACCESS.ready && (EN_ACCESS.onSeLance || EN_ACCESS.premiumFull)}
+function hasPremium(){return EN_ACCESS.ready && EN_ACCESS.premiumFull}
+function hasPack(name){return hasPremium()}
+function canOpenGame(name){return FREE_GAMES.has(name)||hasOnSeLance()}
+function canOpenExperience(name){return name==="Notre premier lien" || name==="Se découvrir" || FREE_PREVIEW_EXP.has(name) || (ON_SE_LANCE_EXP.has(name)?hasOnSeLance():PACK_EXP.has(name)?hasPremium():true)}
 function enCardTone(name,kind){if(kind==="exp"){if(["Notre premier lien","Se découvrir"].includes(name))return "en-exp-discovery";if(name==="Complicité")return "en-exp-complicity";if(["Amitié","Nos liens de fraternité"].includes(name))return "en-exp-friendship";if(["Amour","Couple"].includes(name))return "en-exp-love";if(name==="Parent & Enfant")return "en-exp-family";if(name==="Bande")return "en-exp-group";if(["Homme & Femme","10 ans ou plus","Je te connais… tu aurais répondu ça !"].includes(name))return "en-exp-reflection";return "en-exp-neutral"}if(/défi|challenge|dinguerie|piment/i.test(name))return "en-game-challenge";if(/qui me connaît|profil|souvenir|connais/i.test(name))return "en-game-knowledge";if(/apéro|bande|dé entre nous/i.test(name))return "en-game-social";return "en-game-premium"}
 function renderCards(){
  const gamesEl=document.getElementById("gameCards");
