@@ -563,7 +563,7 @@ async function trackEvent(eventName,metadata={},productKey=null,amount=null){try
 function isCreatorAdmin(){return !!EN_USER?.email&&EN_USER.email.toLowerCase()==="alcindor.anny@gmail.com"}
 async function loadCommercialMetrics(){if(!isCreatorAdmin())return;const box=document.getElementById("commercialMetrics");if(!box)return;box.innerHTML="<p class='small'>Chargement…</p>";try{const {data,error}=await sb.rpc("get_commercial_metrics",{days_back:30});if(error)throw error;const m=data||{};const cards=[["👀","Visiteurs",m.visitors||0],["🎮","Joueurs",m.players||0],["👤","Comptes",m.accounts||0],["💎","Clics Premium",m.premium_clicks||0],["🔥","Clics packs",m.pack_clicks||0],["💳","Paiements détectés",m.payments_detected||0],["💶","CA indicatif",(Number(m.indicative_revenue||0)).toFixed(2)+" €"],["🔄","Sessions récurrentes",m.returning_sessions||0]];box.innerHTML=cards.map(x=>`<div class="card" style="cursor:default"><div style="font-size:22px">${x[0]}</div><b>${x[2]}</b><p class="small">${x[1]}</p></div>`).join("")}catch(e){console.error(e);box.innerHTML="<p class='small'>Statistiques indisponibles pour le moment.</p>"}}
 function renderCommercialAdmin(){const panel=document.getElementById("commercialAdminPanel");if(!panel)return;panel.classList.toggle("hidden",!isCreatorAdmin());if(isCreatorAdmin())loadCommercialMetrics()}
-const EN_APP_URL=()=>location.origin+location.pathname; const EN_PUBLIC_BASE_URL=()=>location.hostname==="entre-nous-v3-espace-partenaire-jeu.vercel.app"?"https://entre-nous-v3-espace-partenaire-jeu.vercel.app/":"https://entre-nous-v3-espace-partenaire-je-git-dc8946-alcindoranny-1186.vercel.app/"; const AUTH_REDIRECT=()=>EN_PUBLIC_BASE_URL()+"?auth=confirm";
+const EN_APP_URL=()=>location.origin+location.pathname; const EN_PUBLIC_BASE_URL=()=>"https://entrenous972.fr/"; const AUTH_REDIRECT=()=>EN_PUBLIC_BASE_URL()+"?auth=confirm";
 function isAnonymousUser(u=EN_USER){return !!u?.is_anonymous}
 function passwordOk(p){return typeof p==="string"&&p.length>=8}
 function setAccountMessage(text,ok=false){const el=document.getElementById("accountStatus");if(el){el.textContent=text;el.style.color=ok?"#8fd8a8":""}}
@@ -1187,7 +1187,7 @@ function getCustomChallenges(level){
 async function startGame(name,opts={}){
 if(isAdultExperience(name)&&!(await isAdultVerifiedStrict())){return openAdultSpace()}
 /* Une invitation ne donne accès qu'à la partie précise après validation du code personnel côté serveur. */
-const isRemoteInvite=!!opts.remote && window.__privateInviteVerified===true;
+const isRemoteInvite=!!opts.remote && window.__privateInviteVerified===true && name===window.__EN_INVITE_EXPERIENCE;
 const isExperience=EXP.some(e=>e[1]===name);
 if(!isRemoteInvite && isExperience && !canOpenExperience(name)){return PACK_EXP.has(name)?unlockPremium():unlockOnSeLance()}
 if(!isRemoteInvite && !isExperience && !canOpenGame(name)){return unlockOnSeLance()}
@@ -1527,19 +1527,16 @@ async function shareInvite(code,nameOverride){
  const p=S.partners.find(x=>x.code===code&&(!nameOverride||x.name===nameOverride))||S.partners.find(x=>x.code===code),exp=p?.experience||inviteExp.value,name=p?.name||inviteName.value.trim()||"toi",token=p?.inviteToken,partnerCode=p?.partnerCode||"";
  if(!token)return toast("Cette invitation doit être recréée pour être sécurisée.");
  const url=EN_PUBLIC_BASE_URL()+"?invite="+encodeURIComponent(token),from=S.profile?.name||"Quelqu’un";
- const text=`ENTRE NOUS ❤️
+ const text=`❤️ ENTRE NOUS
 
-${from} t’invite à jouer avec moi !
+${from} t’invite à partager « ${exp} ».
 
-🎮 Activité : ${exp}
-🔗 Ouvre ce lien pour rejoindre la partie :
+Ouvre ton invitation :
 ${url}
 
-🔐 Ton code personnel : ${partnerCode}
+Ton code personnel : ${partnerCode}
 
-Garde ce code : il restera le même pour tes prochaines invitations ENTRE NOUS.
-
-À tout de suite 😉`;
+À tout de suite !`;
  if(navigator.share){try{await navigator.share({title:`Invitation ENTRE NOUS — ${exp}`,text});return}catch(e){if(e?.name==="AbortError")return}}
  try{await navigator.clipboard.writeText(text);toast("Message copié. Choisis ensuite où l’envoyer 📋❤️")}catch(_){prompt("Copie ce message pour l’envoyer :",text)}
 }
@@ -1579,6 +1576,7 @@ async function confirmPrivateInvite(){
    const game=Array.isArray(data)?data[0]:data;
    if(!game?.game_id)throw new Error('Invitation invalide, expirée ou déjà utilisée.');
    const exp=game.experience;const name=game.invitee_name;const from=game.inviter_name;
+   window.__EN_INVITE_EXPERIENCE=exp;
    EN_GAME={id:game.game_id,experience:exp,invite_code:game.invite_code||''};
    try{const {data:part}=await sb.from('participants').select('*').eq('game_id',game.game_id).eq('user_id',EN_USER?.id).maybeSingle();EN_PARTICIPANT=part||null;}catch(_){EN_PARTICIPANT=null}
    remotePartnerName=from||'';window.__privateInviteVerified=true;document.getElementById('enInviteVerify')?.remove();
