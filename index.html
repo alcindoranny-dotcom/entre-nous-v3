@@ -23,6 +23,8 @@ body.light .nav{background:var(--nav)}
 @media(max-width:390px){.nav .adult-nav{font-size:10px}}
 body.light .nav button{color:#6c5e65}
 body.light .nav button.active{color:#24171d}
+body.light:has(#profile.active){background:#180d18}
+body.light:has(#profile.active) .app{background:#180d18}
 body.light .hero h1{color:#24171d}
 body.light .hero .eyebrow,body.light .hero p{color:#6c5e65}
 body.light .concept{background:#fff}
@@ -375,7 +377,7 @@ body.light .adult-world{box-shadow:0 12px 30px rgba(70,30,48,.09)}
 <div id="enCustomChallengeStatus" class="small" aria-live="polite"></div>
 </div></section>
 
-<section id="conceptInfo" class="screen"><button class="back btn ghost" onclick="goBackTo('home')">← Retour</button><div class="hero"><h1>Des questions qui rapprochent.<br>Des moments qui restent.</h1><p class="p">ENTRE NOUS, c’est une expérience pensée pour jouer, échanger, se découvrir et créer de vrais souvenirs — à deux, entre amis ou à distance.</p></div><div class="panel en-pricing"><div class="eyebrow">Offres & accès</div><h2>Trois façons de vivre l’expérience</h2><div class="en-price-row"><b>🌿 FREE</b><span>0 €</span></div><p class="small">Notre premier lien · Se découvrir · 3 jeux gratuits. Couple et 10 ans ou plus : 4 questions découverte.</p><div class="en-price-row"><b>🌸 ON SE LANCE</b><span>3,99 € · paiement unique</span></div><p class="small">Jeux classiques et questionnaires classiques : Complicité, Amitié, Amour, Bande, Je te connais, Nos liens de fraternité et Parent & Enfant.</p><div class="en-price-row"><b>✦ PREMIUM</b><span>6,99 € · paiement unique</span></div><p class="small">Tout ON SE LANCE, plus tous les questionnaires complets supplémentaires, FRISSONS et CALIENTE +18, ainsi que les jeux adultes après vérification Yoti.</p><button class="btn ghost" onclick="unlockOnSeLance()">Choisir ON SE LANCE · 3,99 €</button><button class="btn" style="margin-top:9px;background:var(--gold);color:#24170d" onclick="unlockPremium()">Accéder à PREMIUM · 6,99 €</button><div class="fine">Paiement unique, sans abonnement ni renouvellement automatique. Yoti reste obligatoire pour tout contenu adulte.</div></div><div class="panel"><b>🔎 À venir</b><p class="small">De nouveaux questionnaires et jeux enrichiront ENTRE NOUS, notamment des concepts LGBTQIA+ et d'autres univers.</p></div></section>
+<section id="conceptInfo" class="screen"><button class="back btn ghost" onclick="goBackTo('home')">← Retour</button><div class="hero"><h1>Des questions qui rapprochent.<br>Des moments qui restent.</h1><p class="p">ENTRE NOUS, c’est une expérience pensée pour jouer, échanger, se découvrir et créer de vrais souvenirs — à deux, entre amis ou à distance.</p></div><div class="panel en-pricing"><div class="eyebrow">Offres & accès</div><h2>Trois façons de vivre l’expérience</h2><div class="en-price-row"><b>🌿 DÉCOUVRONS-NOUS</b><span>Gratuit</span></div><p class="small">Notre premier lien · Se découvrir · Calculatrice · Dé ENTRE NOUS.</p><div class="en-price-row"><b>🌸 ON SE LANCE</b><span>3,99 € / 30 jours · 39,90 € / 12 mois</span></div><p class="small">On conserve cette formule et tous ses contenus validés.</p><div class="en-price-row"><b>✦ AU CŒUR DE NOUS</b><span>6,99 € / 30 jours · 69,90 € / 12 mois</span></div><p class="small">Tout ON SE LANCE, les questionnaires complets Couple, 10 ans ou plus, Parent & Enfant, Homme & Femme, ainsi que FRISSONS et CALIENTE +18.</p><button class="btn ghost" onclick="unlockOnSeLance()">Choisir ON SE LANCE · à partir de 3,99 €</button><button class="btn" style="margin-top:9px;background:var(--gold);color:#24170d" onclick="unlockPremium()">Découvrir AU CŒUR DE NOUS · à partir de 6,99 €</button><div class="fine">Achats uniques, sans renouvellement automatique. Vérification de majorité Yoti obligatoire pour les contenus adultes. Les tarifs annuels sont affichés mais leur activation Stripe reste à finaliser avant ouverture des ventes annuelles.</div></div><div class="panel"><b>🔎 À venir</b><p class="small">De nouveaux questionnaires et jeux enrichiront ENTRE NOUS, notamment des concepts LGBTQIA+ et d'autres univers.</p></div></section>
 
 <section id="experience" class="screen"><button class="back btn ghost" onclick="goBackTo('home')">← Retour</button><div class="hero"><div class="eyebrow">Questionnaires</div><h1>Mon expérience.</h1><p class="p">Choisis un thème et retrouve les questionnaires ENTRE NOUS.</p></div><div class="en-time-card" id="enTimeCard">
  <div class="en-time-kicker">Un joli repère dans votre histoire</div>
@@ -392,11 +394,12 @@ body.light .adult-world{box-shadow:0 12px 30px rgba(70,30,48,.09)}
   <div class="en-time-heart">♥</div>
  </div>
  <p class="en-time-foot">À deux, à votre rythme. Chaque histoire a son propre calendrier.</p>
+ <button class="btn en-time-share" type="button" onclick="shareRelationshipMemory()">✉️ Envoyer notre souvenir</button>
 </div>
 <div class="en-exp-intro"><div class="eyebrow">À CHACUN SON RYTHME</div><h2 style="font:500 25px Georgia,serif;margin:7px 0">Une expérience qui vous ressemble.</h2><p class="small">Commencez librement, approfondissez vos échanges, puis ouvrez toutes les possibilités.</p></div>
-<div class="en-exp-tier free"><div class="en-exp-tier-head"><div><h2>FREE</h2><p>Faites le premier pas.</p></div><span class="en-exp-tier-tag">GRATUIT</span></div><div class="grid" id="experienceFreeCards"></div><p class="en-exp-tier-note">Quelques questions pour découvrir vos goûts, vos personnalités et commencer à vous rapprocher.</p></div>
+<div class="en-exp-tier free"><div class="en-exp-tier-head"><div><h2>DÉCOUVRONS-NOUS</h2><p>Faites le premier pas.</p></div><span class="en-exp-tier-tag">GRATUIT</span></div><div class="grid" id="experienceFreeCards"></div><p class="en-exp-tier-note">Quelques questions pour découvrir vos goûts, vos personnalités et commencer à vous rapprocher.</p></div>
 <div class="en-exp-tier onse"><div class="en-exp-tier-head"><div><h2>ON SE LANCE</h2><p>Allez plus loin dans vos échanges.</p></div><span class="en-exp-tier-tag">3,99 € · ACHAT UNIQUE</span></div><div class="grid" id="experienceOnseCards"></div><button class="btn ghost en-exp-tier-cta" type="button" onclick="unlockOnSeLance()">Découvrir ON SE LANCE · 3,99 €</button><p class="en-exp-tier-note">Plus de questions, plus de jeux, plus de complicité. Sans abonnement.</p></div>
-<div class="en-exp-tier premium"><div class="en-exp-tier-head"><div><h2>PREMIUM</h2><p>Ouvrez toutes les expériences.</p></div><span class="en-exp-tier-tag">6,99 € · ACHAT UNIQUE</span></div><div class="grid" id="experiencePremiumCards"></div><button class="btn en-exp-tier-cta" type="button" onclick="unlockPremium()">Tout débloquer · 6,99 €</button><p class="en-exp-tier-note">Tout ON SE LANCE, les questionnaires supplémentaires et les univers adultes, sous réserve de vérification de majorité.</p></div>
+<div class="en-exp-tier premium"><div class="en-exp-tier-head"><div><h2>AU CŒUR DE NOUS</h2><p>Se découvrir. Se comprendre. Oser aller plus loin.</p></div><span class="en-exp-tier-tag">6,99 € / 30 JOURS · 69,90 € / 12 MOIS</span></div><div class="grid" id="experiencePremiumCards"></div><button class="btn en-exp-tier-cta" type="button" onclick="unlockPremium()">Découvrir AU CŒUR DE NOUS · 6,99 €</button><p class="en-exp-tier-note">Tout ON SE LANCE, les questionnaires complets supplémentaires et les univers adultes, sous réserve de vérification de majorité. 69,90 € pour 12 mois.</p></div>
 <div class="panel en-mode-panel" id="experienceModePanel" style="display:none">
 <b>🎮 Comment joue-t-on ?</b>
 <p class="small" id="selectedExperienceLabel">Questionnaire sélectionné : —</p>
@@ -513,17 +516,17 @@ body.light .adult-world{box-shadow:0 12px 30px rgba(70,30,48,.09)}
  <div class="profile-detail-heading">Choisis ton forfait</div>
  <div class="profile-offer-card profile-offer-onse">
   <div class="profile-offer-head"><b>🌸 ON SE LANCE</b><strong>3,99 €</strong></div>
-  <div class="profile-offer-kind">ACHAT UNIQUE · SANS RENOUVELLEMENT</div>
+  <div class="profile-offer-kind">30 JOURS · 3,99 € OU 12 MOIS · 39,90 €</div>
   <p>Allez plus loin dans vos échanges. Plus de questions, plus de jeux, plus de complicité.</p>
-  <button class="btn ghost" type="button" onclick="unlockOnSeLance()">Choisir ON SE LANCE · 3,99 €</button>
+  <button class="btn ghost" type="button" onclick="unlockOnSeLance()">Choisir ON SE LANCE · à partir de 3,99 €</button>
  </div>
  <div class="profile-offer-card profile-offer-premium">
-  <div class="profile-offer-head"><b>✦ PREMIUM</b><strong>6,99 €</strong></div>
-  <div class="profile-offer-kind">ACHAT UNIQUE · SANS RENOUVELLEMENT</div>
-  <p>Tout ON SE LANCE, plus les questionnaires complets supplémentaires, FRISSONS, CALIENTE +18 et les jeux adultes après vérification Yoti.</p>
-  <button class="btn" type="button" onclick="unlockPremium()">Choisir PREMIUM · 6,99 €</button>
+  <div class="profile-offer-head"><b>✦ AU CŒUR DE NOUS</b><strong>6,99 €</strong></div>
+  <div class="profile-offer-kind">30 JOURS · 6,99 € OU 12 MOIS · 69,90 €</div>
+  <p>Se découvrir. Se comprendre. Oser aller plus loin. Tout ON SE LANCE, les questionnaires complets, FRISSONS et CALIENTE +18 après vérification Yoti.</p>
+  <button class="btn" type="button" onclick="unlockPremium()">Choisir AU CŒUR DE NOUS · à partir de 6,99 €</button>
  </div>
- <p class="fine">Les deux forfaits sont des achats uniques. Aucun renouvellement automatique. La vérification Yoti reste obligatoire pour les contenus adultes.</p>
+ <p class="fine">Achats uniques, sans renouvellement automatique. Les tarifs annuels sont affichés mais les paiements annuels restent désactivés tant que Stripe n'est pas prêt. La vérification Yoti reste obligatoire pour les contenus adultes.</p>
 </div>
 </section>
 
@@ -561,7 +564,7 @@ async function trackEvent(eventName,metadata={},productKey=null,amount=null){try
 function isCreatorAdmin(){return !!EN_USER?.email&&EN_USER.email.toLowerCase()==="alcindor.anny@gmail.com"}
 async function loadCommercialMetrics(){if(!isCreatorAdmin())return;const box=document.getElementById("commercialMetrics");if(!box)return;box.innerHTML="<p class='small'>Chargement…</p>";try{const {data,error}=await sb.rpc("get_commercial_metrics",{days_back:30});if(error)throw error;const m=data||{};const cards=[["👀","Visiteurs",m.visitors||0],["🎮","Joueurs",m.players||0],["👤","Comptes",m.accounts||0],["💎","Clics Premium",m.premium_clicks||0],["🔥","Clics packs",m.pack_clicks||0],["💳","Paiements détectés",m.payments_detected||0],["💶","CA indicatif",(Number(m.indicative_revenue||0)).toFixed(2)+" €"],["🔄","Sessions récurrentes",m.returning_sessions||0]];box.innerHTML=cards.map(x=>`<div class="card" style="cursor:default"><div style="font-size:22px">${x[0]}</div><b>${x[2]}</b><p class="small">${x[1]}</p></div>`).join("")}catch(e){console.error(e);box.innerHTML="<p class='small'>Statistiques indisponibles pour le moment.</p>"}}
 function renderCommercialAdmin(){const panel=document.getElementById("commercialAdminPanel");if(!panel)return;panel.classList.toggle("hidden",!isCreatorAdmin());if(isCreatorAdmin())loadCommercialMetrics()}
-const EN_APP_URL=()=>location.origin+location.pathname; const EN_PUBLIC_BASE_URL=()=>location.hostname==="entre-nous-v3-espace-partenaire-jeu.vercel.app"?"https://entre-nous-v3-espace-partenaire-jeu.vercel.app/":"https://entre-nous-v3-espace-partenaire-je-git-dc8946-alcindoranny-1186.vercel.app/"; const AUTH_REDIRECT=()=>EN_PUBLIC_BASE_URL()+"?auth=confirm";
+const EN_APP_URL=()=>location.origin+location.pathname; const EN_PUBLIC_BASE_URL=()=>"https://entrenous972.fr/"; const AUTH_REDIRECT=()=>EN_PUBLIC_BASE_URL()+"?auth=confirm";
 function isAnonymousUser(u=EN_USER){return !!u?.is_anonymous}
 function passwordOk(p){return typeof p==="string"&&p.length>=8}
 function setAccountMessage(text,ok=false){const el=document.getElementById("accountStatus");if(el){el.textContent=text;el.style.color=ok?"#8fd8a8":""}}
@@ -717,18 +720,27 @@ async function syncProfile(){
 }
 const STRIPE_CHECKOUT_URL=SUPABASE_URL+"/functions/v1/stripe-checkout-v2";
 async function refreshEntitlements(){
+ // Fail closed : aucun droit payant tant que la base n'a pas confirmé l'autorisation.
+ EN_ACCESS={onSeLance:false,premiumFull:false,ready:false};
  try{
    const u=await ensureConnection();
    const {data,error}=await sb.from("entitlements").select("product_key,active").eq("user_id",u.id).eq("active",true);
    if(error)throw error;
    const keys=(data||[]).map(x=>x.product_key);
-   S.onSeLance=keys.includes("on_se_lance") || keys.includes("premium");
-   S.premiumFull=keys.includes("premium_full");
-   S.premium=!!S.onSeLance || !!S.premiumFull; S.packs=[];
+   EN_ACCESS={onSeLance:keys.includes("on_se_lance") || keys.includes("premium"),premiumFull:keys.includes("premium_full"),ready:true};
+   // Ces champs restent des indicateurs d'affichage; ils ne pilotent plus les contrôles d'accès.
+   S.onSeLance=EN_ACCESS.onSeLance;
+   S.premiumFull=EN_ACCESS.premiumFull;
+   S.premium=EN_ACCESS.onSeLance || EN_ACCESS.premiumFull;
+   S.packs=[];
    save();
    renderCards();
    if(document.getElementById("profile")?.classList.contains("active"))renderProfile();
- }catch(e){console.warn("Entitlements non disponibles",e)}
+ }catch(e){
+   console.warn("Entitlements non disponibles — accès payants fermés",e);
+   EN_ACCESS={onSeLance:false,premiumFull:false,ready:true};
+   renderCards();
+ }
 }
 async function startStripeCheckout(productKey){
  try{
@@ -878,10 +890,10 @@ const GAMES=[["🎲","Le dé ENTRE NOUS","Gratuit · 1 des 3 jeux inclus dans l�
 const EXP=[["💗","Notre premier lien","20 questions gratuites · découvrir vos goûts et préférences."],["🌿","Se découvrir","20 questions gratuites · identité, émotions, valeurs, besoins et aspirations."],["💞","Complicité","Est-ce qu’on se comprend aussi bien qu’on le pense ?"],["🤝","Amitié","Les vrais liens méritent de vraies conversations."],["❤️","Amour","Se dire les choses qu’on ne prend jamais le temps de se dire."],["🎉","Bande","Qui connaît vraiment les autres… et qui bluffe ?"],["👀","Je te connais… tu aurais répondu ça !","16 questions pour voir si tu sais vraiment anticiper les réponses de l’autre."],["👨‍👩‍👧‍👦","Nos liens de fraternité","32 questions pour revisiter les souvenirs et renforcer les liens."],["🧡","Parent & Enfant","Des souvenirs, des confidences et des défis à partager."],["💑","Couple","4 questions pour commencer à se redécouvrir, puis aller plus loin."],["⌛","10 ans ou plus","4 questions pour mesurer le chemin parcouru et ouvrir la suite."],["⚖️","Homme & Femme","10 questions pour confronter les points de vue, mieux se comprendre et dépasser les idées reçues."]];
 const FREE_GAMES=new Set(["Le dé ENTRE NOUS","Qui me connaît ?","Apéro"]);
 const PREMIUM_GAMES=new Set(["Dinguerie","Souvenirs","Notre prochain projet","Quel est ton profil ?","Défis absurdes"]);
-const PREMIUM_EXP=new Set(["Complicité","Amitié","Amour","Bande","Je te connais… tu aurais répondu ça !","Nos liens de fraternité","Parent & Enfant"]);
-const ON_SE_LANCE_EXP=new Set(["Complicité","Amitié","Amour","Bande","Je te connais… tu aurais répondu ça !","Nos liens de fraternité","Parent & Enfant","Homme & Femme"]);
-const FREE_PREVIEW_EXP=new Set(["Couple","10 ans ou plus"]);
-const PACK_EXP=new Set(["Couple","10 ans ou plus","Piment","Sexfriend","Libertin"]);
+const PREMIUM_EXP=new Set(["Couple","10 ans ou plus","Parent & Enfant","Homme & Femme","Piment","Sexfriend","Libertin"]);
+const ON_SE_LANCE_EXP=new Set(["Complicité","Amitié","Amour","Bande","Je te connais… tu aurais répondu ça !","Nos liens de fraternité"]);
+const FREE_PREVIEW_EXP=new Set([]);
+const PACK_EXP=new Set(["Couple","10 ans ou plus","Parent & Enfant","Homme & Femme","Piment","Sexfriend","Libertin"]);
 const ON_SE_LANCE_PRICE="3,99 €"; const PREMIUM_PRICE="6,99 €";
 
 let S=JSON.parse(localStorage.getItem("EN_MASTER")||'{"profile":{},"sessions":[],"memories":[],"partners":[],"premium":false}');
@@ -889,7 +901,7 @@ let cur=null,hist=[],diceMode=false,remoteMode=false,remotePartnerName="",diceHi
 
 function toast(t){const x=document.getElementById("toast");x.textContent=t;x.classList.add("show");setTimeout(()=>x.classList.remove("show"),1800)}
 function save(){localStorage.setItem("EN_MASTER",JSON.stringify(S))}
-function isDemoMode(){return localStorage.getItem("EN_DEMO_MODE")==="1"}
+function isDemoMode(){return false}
 function activateDemoMode(){
   if(!isDemoMode()){
     localStorage.setItem("EN_DEMO_BACKUP",JSON.stringify({premium:!!S.premium,packs:Array.isArray(S.packs)?S.packs:[]}));
@@ -927,13 +939,14 @@ function enBottomBack(){const active=document.querySelector(".screen.active")?.i
 function goBackTo(fallback="home"){const target=hist.length?hist.pop():fallback;go(target,false)}
 function esc(s){return String(s).replace(/'/g,"\\\\'")}
 
-// MODE TEST V8 : tous les contenus payants sont ouverts temporairement pour les essais.
-const EN_TEST_OPEN_ALL=true;
-function hasOnSeLance(){return EN_TEST_OPEN_ALL || isDemoMode() || !!S.onSeLance || !!S.premium || !!S.profile?.premium || !!S.premiumFull}
-function hasPremium(){return EN_TEST_OPEN_ALL || isDemoMode() || !!S.premiumFull}
-function hasPack(name){return EN_TEST_OPEN_ALL || hasPremium()}
-function canOpenGame(name){return EN_TEST_OPEN_ALL || FREE_GAMES.has(name)||hasOnSeLance()}
-function canOpenExperience(name){return EN_TEST_OPEN_ALL || name==="Notre premier lien" || name==="Se découvrir" || FREE_PREVIEW_EXP.has(name) || (ON_SE_LANCE_EXP.has(name)?hasOnSeLance():PACK_EXP.has(name)?hasPremium():true)}
+// Accès payants : seules les autorisations relues depuis Supabase font foi.
+// Ne jamais utiliser localStorage, le mode démo ou un état de profil local pour ouvrir un contenu payant.
+let EN_ACCESS={onSeLance:false,premiumFull:false,ready:false};
+function hasOnSeLance(){return EN_ACCESS.ready && (EN_ACCESS.onSeLance || EN_ACCESS.premiumFull)}
+function hasPremium(){return EN_ACCESS.ready && EN_ACCESS.premiumFull}
+function hasPack(name){return hasPremium()}
+function canOpenGame(name){return FREE_GAMES.has(name)||hasOnSeLance()}
+function canOpenExperience(name){return name==="Notre premier lien" || name==="Se découvrir" || FREE_PREVIEW_EXP.has(name) || (ON_SE_LANCE_EXP.has(name)?hasOnSeLance():PACK_EXP.has(name)?hasPremium():true)}
 function enCardTone(name,kind){if(kind==="exp"){if(["Notre premier lien","Se découvrir"].includes(name))return "en-exp-discovery";if(name==="Complicité")return "en-exp-complicity";if(["Amitié","Nos liens de fraternité"].includes(name))return "en-exp-friendship";if(["Amour","Couple"].includes(name))return "en-exp-love";if(name==="Parent & Enfant")return "en-exp-family";if(name==="Bande")return "en-exp-group";if(["Homme & Femme","10 ans ou plus","Je te connais… tu aurais répondu ça !"].includes(name))return "en-exp-reflection";return "en-exp-neutral"}if(/défi|challenge|dinguerie|piment/i.test(name))return "en-game-challenge";if(/qui me connaît|profil|souvenir|connais/i.test(name))return "en-game-knowledge";if(/apéro|bande|dé entre nous/i.test(name))return "en-game-social";return "en-game-premium"}
 function renderCards(){
  const gamesEl=document.getElementById("gameCards");
@@ -944,7 +957,7 @@ function renderCards(){
  const card=e=>{
   const name=e[1],locked=!canOpenExperience(name);
   const action=locked?(ON_SE_LANCE_EXP.has(name)?"unlockOnSeLance()":"unlockPremium()"):`openExperience(&quot;${String(name).replace(/&/g,"&amp;").replace(/"/g,"&quot;")}&quot;)`;
-  const label=locked?(ON_SE_LANCE_EXP.has(name)?"Débloquer avec ON SE LANCE":"Réservé à PREMIUM"):"Découvrir";
+  const label=locked?(ON_SE_LANCE_EXP.has(name)?"Débloquer avec ON SE LANCE":"Réservé à AU CŒUR DE NOUS"):"Découvrir";
   return `<div class="card ${enCardTone(name,"exp")}" onclick="${action}"><div style="font-size:28px">${e[0]}</div><h3>${name}${locked?" 🔒":""}</h3><p>${e[2]}</p><span class="en-exp-card-cta">${label} ↗</span></div>`;
  };
  const free=EXP.filter(e=>!ON_SE_LANCE_EXP.has(e[1])&&!PACK_EXP.has(e[1]));
@@ -1174,9 +1187,8 @@ function getCustomChallenges(level){
 
 async function startGame(name,opts={}){
 if(isAdultExperience(name)&&!(await isAdultVerifiedStrict())){return openAdultSpace()}
-/* Une personne invitée rejoint gratuitement : une invitation ou opts.remote suffit à bypasser le paywall. */
-const inviteParam=new URLSearchParams(location.search).get("invite");
-const isRemoteInvite=!!opts.remote || !!inviteParam;
+/* Une invitation ne donne accès qu'à la partie précise après validation du code personnel côté serveur. */
+const isRemoteInvite=!!opts.remote && window.__privateInviteVerified===true && name===window.__EN_INVITE_EXPERIENCE;
 const isExperience=EXP.some(e=>e[1]===name);
 if(!isRemoteInvite && isExperience && !canOpenExperience(name)){return PACK_EXP.has(name)?unlockPremium():unlockOnSeLance()}
 if(!isRemoteInvite && !isExperience && !canOpenGame(name)){return unlockOnSeLance()}
@@ -1516,19 +1528,16 @@ async function shareInvite(code,nameOverride){
  const p=S.partners.find(x=>x.code===code&&(!nameOverride||x.name===nameOverride))||S.partners.find(x=>x.code===code),exp=p?.experience||inviteExp.value,name=p?.name||inviteName.value.trim()||"toi",token=p?.inviteToken,partnerCode=p?.partnerCode||"";
  if(!token)return toast("Cette invitation doit être recréée pour être sécurisée.");
  const url=EN_PUBLIC_BASE_URL()+"?invite="+encodeURIComponent(token),from=S.profile?.name||"Quelqu’un";
- const text=`ENTRE NOUS ❤️
+ const text=`❤️ ENTRE NOUS
 
-${from} t’invite à jouer avec moi !
+${from} t’invite à partager « ${exp} ».
 
-🎮 Activité : ${exp}
-🔗 Ouvre ce lien pour rejoindre la partie :
+Ouvre ton invitation :
 ${url}
 
-🔐 Ton code personnel : ${partnerCode}
+Ton code personnel : ${partnerCode}
 
-Garde ce code : il restera le même pour tes prochaines invitations ENTRE NOUS.
-
-À tout de suite 😉`;
+À tout de suite !`;
  if(navigator.share){try{await navigator.share({title:`Invitation ENTRE NOUS — ${exp}`,text});return}catch(e){if(e?.name==="AbortError")return}}
  try{await navigator.clipboard.writeText(text);toast("Message copié. Choisis ensuite où l’envoyer 📋❤️")}catch(_){prompt("Copie ce message pour l’envoyer :",text)}
 }
@@ -1568,6 +1577,7 @@ async function confirmPrivateInvite(){
    const game=Array.isArray(data)?data[0]:data;
    if(!game?.game_id)throw new Error('Invitation invalide, expirée ou déjà utilisée.');
    const exp=game.experience;const name=game.invitee_name;const from=game.inviter_name;
+   window.__EN_INVITE_EXPERIENCE=exp;
    EN_GAME={id:game.game_id,experience:exp,invite_code:game.invite_code||''};
    try{const {data:part}=await sb.from('participants').select('*').eq('game_id',game.game_id).eq('user_id',EN_USER?.id).maybeSingle();EN_PARTICIPANT=part||null;}catch(_){EN_PARTICIPANT=null}
    remotePartnerName=from||'';window.__privateInviteVerified=true;document.getElementById('enInviteVerify')?.remove();
@@ -1644,6 +1654,51 @@ async function shareRecap(){
 }
 
 
+
+async function shareRelationshipMemory(){
+ const input=document.getElementById("enRelationshipDate");
+ const days=document.getElementById("enTimeDays")?.textContent||"";
+ const breakdown=document.getElementById("enTimeBreakdown")?.textContent||"";
+ if(!input?.value||!days||days==="—"){toast("Calcule d'abord votre histoire ❤️");return}
+ const pseudo=String(S.profile?.name||"Nous deux").trim();
+ const date=new Date(input.value+"T12:00:00").toLocaleDateString("fr-FR");
+ const caption=`Toi et moi, ça fait… ${days} jours ❤️
+${breakdown}
+Depuis le ${date}.
+ENTRE NOUS · Notre histoire, en chiffres.`;
+ try{
+  const canvas=document.createElement("canvas");canvas.width=1080;canvas.height=1350;
+  const ctx=canvas.getContext("2d");
+  const bg=ctx.createLinearGradient(0,0,1080,1350);bg.addColorStop(0,"#4a2638");bg.addColorStop(.58,"#24131f");bg.addColorStop(1,"#120c13");
+  ctx.fillStyle=bg;ctx.fillRect(0,0,1080,1350);
+  ctx.strokeStyle="#d995ae";ctx.lineWidth=5;ctx.strokeRect(38,38,1004,1274);
+  ctx.textAlign="center";ctx.fillStyle="#e9a7bd";ctx.font="600 30px system-ui";ctx.fillText("ENTRE NOUS",540,125);
+  ctx.fillStyle="#fff0f4";ctx.font="52px Georgia";ctx.fillText("Notre histoire,",540,235);ctx.fillText("en chiffres ♡",540,300);
+  ctx.fillStyle="#e6c8d3";ctx.font="30px system-ui";ctx.fillText(pseudo,540,390);
+  const avatarUrl=S.profile?.avatarUrl;
+  if(avatarUrl){
+   try{const img=new Image();img.crossOrigin="anonymous";await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=reject;img.src=avatarUrl});
+    ctx.save();ctx.beginPath();ctx.arc(540,520,105,0,Math.PI*2);ctx.clip();ctx.drawImage(img,435,415,210,210);ctx.restore();
+    ctx.strokeStyle="#e9a7bd";ctx.lineWidth=8;ctx.beginPath();ctx.arc(540,520,109,0,Math.PI*2);ctx.stroke();
+   }catch(_){ctx.fillStyle="#d98da3";ctx.font="100px Georgia";ctx.fillText("♡",540,555)}
+  }else{ctx.fillStyle="#d98da3";ctx.font="100px Georgia";ctx.fillText("♡",540,555)}
+  ctx.fillStyle="#f8edf1";ctx.font="34px system-ui";ctx.fillText("Toi et moi, ça fait…",540,740);
+  ctx.fillStyle="#e59ab4";ctx.font="bold 112px Georgia";ctx.fillText(days,540,890);
+  ctx.fillStyle="#f8edf1";ctx.font="30px system-ui";ctx.fillText("JOURS D'HISTOIRE",540,955);
+  ctx.fillStyle="#e6c8d3";ctx.font="34px system-ui";ctx.fillText(breakdown,540,1035);
+  ctx.fillStyle="#e9a7bd";ctx.font="30px system-ui";ctx.fillText("Depuis le "+date,540,1125);
+  ctx.fillStyle="#f4dce5";ctx.font="italic 29px Georgia";ctx.fillText("Chaque histoire a son propre calendrier.",540,1215);
+  const blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/png"));
+  if(!blob)throw new Error("Carte indisponible");
+  const file=new File([blob],"notre-histoire-entre-nous.png",{type:"image/png"});
+  if(navigator.canShare?.({files:[file]})&&navigator.share){
+   await navigator.share({files:[file],title:"Notre histoire · ENTRE NOUS",text:caption});return;
+  }
+  if(navigator.share){await navigator.share({title:"Notre histoire · ENTRE NOUS",text:caption});return;}
+  const link=document.createElement("a");link.href=URL.createObjectURL(blob);link.download="notre-histoire-entre-nous.png";link.click();URL.revokeObjectURL(link.href);
+  toast("Carte souvenir préparée ❤️");
+ }catch(error){if(error?.name==="AbortError")return;console.error("Carte souvenir:",error);toast("Impossible de préparer la carte souvenir.")}
+}
 
 function calculateRelationshipTime(){
  const input=document.getElementById("enRelationshipDate");
