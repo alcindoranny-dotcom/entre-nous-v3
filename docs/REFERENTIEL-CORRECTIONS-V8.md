@@ -1,6 +1,6 @@
 # ENTRE NOUS — Référentiel officiel de corrections V8
 
-**Statut :** référence fonctionnelle validée pour audit et corrections.  
+**Statut :** référence fonctionnelle validée pour audit et corrections. Nomenclature AU CŒUR DE NOUS confirmée le 10 décembre 2026.  
 **Date :** décembre 2026.  
 **Cible :** site officiel https://entrenous972.fr.  
 **Règle de déploiement :** aucune modification de production ni mise en ligne sans vérification et accord explicite.
@@ -13,12 +13,12 @@ Ce document consolide les décisions validées. Il ne vaut pas preuve que les co
 |---|---:|---|
 | **DÉCOUVRONS-NOUS** (nom retenu pour FREE) | Gratuit | Notre premier lien + Se découvrir, calculatrice « Notre histoire, en chiffres ♡ » et dé |
 | **ON SE LANCE** (nom et périmètre à préserver) | 3,99 € / 30 jours ou 39,90 € / 12 mois | FREE + Complicité, Amitié, Amour, Bande, Je te connais, Nos liens de fraternité et autres jeux payants |
-| **AU CŒUR DE NOUS** (nom proposé, à confirmer) | 6,99 € / 30 jours ou 69,90 € / 12 mois | ON SE LANCE + tous les questionnaires d'introspection complets, Couple, 10 ans ou plus, Parent & Enfant, Homme & Femme, FRISSONS et CALIENTE +18 |
+| **AU CŒUR DE NOUS** | 6,99 € / 30 jours ou 69,90 € / 12 mois | ON SE LANCE + tous les questionnaires d'introspection complets, Couple, 10 ans ou plus, Parent & Enfant, Homme & Femme, FRISSONS et CALIENTE +18 |
 
 - Paiement ponctuel, sans renouvellement automatique.
 - L'offre à 6,99 € inclut intégralement ON SE LANCE.
 - Le nom FREE retenu est « DÉCOUVRONS-NOUS ».
-- « AU CŒUR DE NOUS » est la proposition de nom pour l'offre à 6,99 €, en attente de confirmation ; elle évoque l'introspection et la découverte intime sans réduire l'offre à sa dimension adulte.
+- « AU CŒUR DE NOUS » est le nom confirmé pour l'offre à 6,99 €, avec la signature : « Se découvrir. Se comprendre. Oser aller plus loin. »
 - **ON SE LANCE est validé et ne doit pas être modifié** : conserver son périmètre, son tarif et sa présentation.
 - Durée de 30 jours calculée à partir de l'activation ; durée annuelle de 12 mois calendaires à partir de l'activation.
 - À expiration, verrouillage des contenus payants ; compte, profil, résultats/historique conservés et contenus FREE accessibles.
@@ -121,3 +121,34 @@ Ce document consolide les décisions validées. Il ne vaut pas preuve que les co
 - Distinguer dans le suivi : « à auditer », « corrigé sur branche », « testé en preview » et « déployé en production ».
 
 **Règle de travail : préserver ce qui est validé, corriger ce qui dysfonctionne, vérifier avant de livrer et ne rien déployer sans accord explicite.**
+
+
+## 7. Mise à jour V8 du 10 décembre 2026
+
+### Changements de code déjà isolés dans la branche de travail
+- Les libellés commerciaux FREE / PREMIUM sont remplacés dans les panneaux concernés par DÉCOUVRONS-NOUS / AU CŒUR DE NOUS.
+- Les tarifs 30 jours et 12 mois sont maintenant affichés dans les panneaux d'offres.
+- Parent & Enfant et Homme & Femme ont été retirés de ON SE LANCE et classés dans AU CŒUR DE NOUS.
+- Couple et 10 ans ou plus ne sont plus affichés comme aperçus gratuits de quatre questions : ils relèvent de l'offre AU CŒUR DE NOUS.
+- Le contournement du paywall déclenché par la simple présence du paramètre URL invite a été supprimé. La voie distante exige maintenant une validation du code personnel et le nom de l'expérience invitée.
+- Les URL publiques de partage et d'invitation sont configurées sur https://entrenous972.fr/.
+- Le texte WhatsApp / e-mail d'invitation a été raccourci.
+- Le fond extérieur de l'écran Profil en mode clair a été harmonisé avec son panneau sombre.
+
+### Limites non résolues avant validation
+- Les prix annuels sont affichés, mais les clés Stripe annuelles ne sont pas encore prises en charge côté Edge Functions. Les ventes annuelles ne doivent pas être activées avant mise à jour et tests du backend.
+- Le contrôle d'invitation côté navigateur n'est pas une barrière de sécurité suffisante à lui seul. Le serveur doit aussi restreindre les données et les actions à la partie invitée, sans exposer les autres contenus.
+- Les formulations et volumes éditoriaux complets doivent être vérifiés à partir des sources validées. Aucun texte de question manquant ne doit être inventé.
+- La carte souvenir partageable de la calculatrice, le récapitulatif comparatif des réponses et la remise en forme complète du panneau Profil restent à réaliser et tester.
+- « À fleur de peau » doit retrouver sa trame et ses deux parcours validés, « Mon intimité » et « Notre intimité ».
+
+### Volumes éditoriaux validés à préserver
+- Couple : 20 questions.
+- 10 ans ou plus : 20 questions.
+- Parent & Enfant : 34 questions.
+- Homme & Femme : 10 questions.
+- Je te connais : 16 questions.
+- Nos liens de fraternité : 32 questions.
+- Piment : 20 questions.
+- Libertin : 20 questions, distinct de Piment.
+- FREE : Notre premier lien et Se découvrir.
