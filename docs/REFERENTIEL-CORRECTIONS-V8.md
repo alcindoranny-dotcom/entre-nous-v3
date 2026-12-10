@@ -138,7 +138,7 @@ Ce document consolide les décisions validées. Il ne vaut pas preuve que les co
 ### Limites non résolues avant validation
 - Les prix annuels sont affichés, mais les clés Stripe annuelles ne sont pas encore prises en charge côté Edge Functions. Les ventes annuelles ne doivent pas être activées avant mise à jour et tests du backend.
 - Le contrôle d'invitation côté navigateur n'est pas une barrière de sécurité suffisante à lui seul. Le serveur doit aussi restreindre les données et les actions à la partie invitée, sans exposer les autres contenus.
-- Les formulations et volumes éditoriaux complets doivent être vérifiés à partir des sources validées. Aucun texte de question manquant ne doit être inventé.
+- Les volumes des questionnaires standards ont été vérifiés dans le code et correspondent aux quantités validées. Aucun texte manquant ne doit être inventé. « À fleur de peau » reste à restaurer à partir de sa source éditoriale validée.
 - La carte souvenir partageable de la calculatrice, le récapitulatif comparatif des réponses et la remise en forme complète du panneau Profil restent à réaliser et tester.
 - « À fleur de peau » doit retrouver sa trame et ses deux parcours validés, « Mon intimité » et « Notre intimité ».
 
@@ -152,3 +152,19 @@ Ce document consolide les décisions validées. Il ne vaut pas preuve que les co
 - Piment : 20 questions.
 - Libertin : 20 questions, distinct de Piment.
 - FREE : Notre premier lien et Se découvrir.
+
+
+### Vérification technique des banques de questions (10 décembre 2026)
+Le tableau `Q` de `index.html` a été parcouru et les tableaux ont été comptés directement :
+- Notre premier lien : 20
+- Se découvrir : 20
+- Couple : 20
+- 10 ans ou plus : 20
+- Parent & Enfant : 34
+- Homme & Femme : 10
+- Je te connais… tu aurais répondu ça ! : 16
+- Nos liens de fraternité : 32
+- Piment : 20
+- Libertin : 20
+
+La correction d'accès a supprimé l'aperçu FREE de Couple et 10 ans ou plus. Les questionnaires premium sont maintenant classés intégralement dans AU CŒUR DE NOUS. Vérifier en test réel que la progression affiche `cur.qs.length` et que toutes les questions sont jouables après achat.
