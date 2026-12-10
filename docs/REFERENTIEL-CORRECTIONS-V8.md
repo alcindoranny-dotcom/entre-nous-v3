@@ -11,12 +11,15 @@ Ce document consolide les décisions validées. Il ne vaut pas preuve que les co
 
 | Offre | Tarif | Contenu |
 |---|---:|---|
-| FREE | Gratuit | Notre premier lien + Se découvrir, calculatrice « Notre histoire, en chiffres ♡ » et dé |
-| ON SE LANCE | 3,99 € / 30 jours ou 39,90 € / 12 mois | FREE + Complicité, Amitié, Amour, Bande, Je te connais, Nos liens de fraternité et autres jeux payants |
-| PREMIUM | 6,99 € / 30 jours ou 69,90 € / 12 mois | ON SE LANCE + Couple, 10 ans ou plus, Parent & Enfant, Homme & Femme, FRISSONS et CALIENTE +18 |
+| **DÉCOUVRONS-NOUS** (nom retenu pour FREE) | Gratuit | Notre premier lien + Se découvrir, calculatrice « Notre histoire, en chiffres ♡ » et dé |
+| **ON SE LANCE** (nom et périmètre à préserver) | 3,99 € / 30 jours ou 39,90 € / 12 mois | FREE + Complicité, Amitié, Amour, Bande, Je te connais, Nos liens de fraternité et autres jeux payants |
+| **AU CŒUR DE NOUS** (nom proposé, à confirmer) | 6,99 € / 30 jours ou 69,90 € / 12 mois | ON SE LANCE + tous les questionnaires d'introspection complets, Couple, 10 ans ou plus, Parent & Enfant, Homme & Femme, FRISSONS et CALIENTE +18 |
 
 - Paiement ponctuel, sans renouvellement automatique.
-- PREMIUM inclut ON SE LANCE.
+- L'offre à 6,99 € inclut intégralement ON SE LANCE.
+- Le nom FREE retenu est « DÉCOUVRONS-NOUS ».
+- « AU CŒUR DE NOUS » est la proposition de nom pour l'offre à 6,99 €, en attente de confirmation ; elle évoque l'introspection et la découverte intime sans réduire l'offre à sa dimension adulte.
+- **ON SE LANCE est validé et ne doit pas être modifié** : conserver son périmètre, son tarif et sa présentation.
 - Durée de 30 jours calculée à partir de l'activation ; durée annuelle de 12 mois calendaires à partir de l'activation.
 - À expiration, verrouillage des contenus payants ; compte, profil, résultats/historique conservés et contenus FREE accessibles.
 - Après remboursement intégral, retrait immédiat des accès payants concernés.
@@ -25,6 +28,7 @@ Ce document consolide les décisions validées. Il ne vaut pas preuve que les co
 ## 2. Contenus à préserver
 
 - Les deux questionnaires FREE sont « Notre premier lien » et « Se découvrir ».
+- Les questionnaires d'introspection doivent présenter l'intégralité des questions validées : ne pas les limiter à 4 questions de découverte ni laisser des contenus validés hors du parcours. Les droits d'accès doivent correspondre à l'offre qui les inclut.
 - Toutes les questions et tous les embranchements validés doivent être présents ; ne pas tronquer les questionnaires ni remplacer les questions validées par des questions de démonstration.
 - « À fleur de peau » est conservé dans FRISSONS, avec ses deux parcours : « Mon intimité » et « Notre intimité ».
 - Réintégrer les questions détaillées et embranchements validés pour ces parcours. Ne pas substituer une nouvelle proposition éditoriale.
@@ -33,8 +37,10 @@ Ce document consolide les décisions validées. Il ne vaut pas preuve que les co
 ## 3. Sécurité des invitations — priorité absolue
 
 - Un lien privé ouvre uniquement l'expérience expressément invitée.
-- L'invitation ne confère aucun droit ON SE LANCE ou PREMIUM.
-- L'invité ne peut pas consulter les autres questionnaires, jeux ou contenus payants sans son propre droit d'accès.
+- L'invitation ne confère aucun droit ON SE LANCE ou à l'offre à 6,99 €.
+- Le paramètre d'invitation ne doit jamais désactiver le contrôle d'accès général. Il autorise uniquement la partie/expérience explicitement ciblée par le lien.
+- L'invité ne peut pas consulter les autres questionnaires, jeux, son catalogue payant ni les panneaux de gestion des offres payantes sans son propre droit d'accès.
+- Le profil invité peut rester visible pour les fonctions gratuites du compte, mais les contenus payants et leurs actions doivent rester verrouillés. Le lien reçu doit continuer à ouvrir uniquement la partie invitée.
 - Les contrôles d'autorisation doivent être réalisés côté serveur, sur chaque route et chaque accès aux données ; masquer un bouton côté client ne suffit pas.
 - Les liens partagés utilisent exclusivement le domaine officiel https://entrenous972.fr ; ne pas exposer de domaines de prévisualisation Vercel dans les messages destinés aux utilisateurs.
 - Tester les accès directs, les reprises de partie, les liens de résultats, les invitations transférées et les changements de compte.
@@ -44,12 +50,15 @@ Ce document consolide les décisions validées. Il ne vaut pas preuve que les co
 
 ### Calculatrice « Notre histoire, en chiffres ♡ »
 - Permettre le partage volontaire du résultat.
+- Ajouter une véritable action d'envoi de la carte/enveloppe virtuelle par WhatsApp et par e-mail (partage natif ou liens dédiés), avec un aperçu lisible et un texte prérempli. Le simple affichage du calcul ne suffit pas.
+- Tester l'envoi depuis Android : ouverture du bon canal, contenu prérempli, image/carte jointe ou partageable et absence de date/résultat perdu.
 - Produire une carte souvenir personnalisée avec photo/visuel choisi, pseudonymes, phrase « Toi et moi, ça fait… » et résultat.
 - Prévoir une mise en scène d'enveloppe virtuelle qui s'ouvre pour révéler le souvenir.
 - Ne jamais publier une photo ou un résultat sans action volontaire de partage de l'utilisateur.
 
 ### Invitation
 - Message court et lisible, sans répétition des mêmes informations.
+- Reprendre le format de message WhatsApp/e-mail déjà validé : présentation soignée, courte, chaleureuse, sans URL Vercel ni répétition du code personnel. Le code et le lien doivent être hiérarchisés clairement.
 - Afficher uniquement le nom de domaine officiel dans le lien visible.
 - Après création : actions clairement distinctes « Commencer à jouer » et « Partager l'invitation ».
 - L'ouverture du lien d'invitation est déjà un point de réussite observé ; préserver ce fonctionnement pendant les corrections.
@@ -65,11 +74,18 @@ Ce document consolide les décisions validées. Il ne vaut pas preuve que les co
 - Vérifier la cohérence entre le nombre de questions affiché, le nombre réellement disponible et le nombre de réponses.
 - Ne pas afficher « 100 % » si toutes les questions validées ne sont pas chargées.
 
+### Catalogue, choix de jeu et profil — constats de recette mobile
+- Dans le choix du mode, les commandes « À 2 », « En bande », « Présentiel » et « À distance » doivent être visuellement lisibles, contrastées et clairement sélectionnables ; vérifier leur état actif sur mobile.
+- Le panneau « Mon profil » doit avoir un fond cohérent sur toute sa largeur. Supprimer l'effet actuel de grand fond sombre encadré par des marges blanches, qui donne l'impression d'un panneau rapporté.
+- Les tarifs annuels doivent être visibles au même niveau que les tarifs 30 jours pour les deux offres payantes : 39,90 € / 12 mois et 69,90 € / 12 mois. Indiquer clairement achat unique, durée d'accès et absence de renouvellement.
+- Parent & Enfant et Homme & Femme sont exclusivement dans l'offre à 6,99 € ; les retirer du contenu ON SE LANCE.
+- Les cartes Couple et 10 ans ou plus ne doivent pas afficher seulement « 4 questions » : afficher et charger l'intégralité des questions validées de leurs questionnaires.
+
 ## 5. Ordre de travail
 
 1. Auditer les invitations et les droits d'accès, côté serveur et sur toutes les routes.
 2. Auditer les 12 questionnaires et comparer les banques de questions aux contenus validés ; réintégrer les éléments manquants.
-3. Vérifier le catalogue FREE / ON SE LANCE / PREMIUM et l'application uniforme des droits.
+3. Vérifier le catalogue DÉCOUVRONS-NOUS / ON SE LANCE / AU CŒUR DE NOUS (nom du dernier forfait à confirmer) et l'application uniforme des droits.
 4. Corriger FRISSONS et « À fleur de peau » sans retirer ni réécrire les éléments validés.
 5. Améliorer les invitations, le démarrage du jeu, les résultats et la calculatrice.
 6. Effectuer les tests fonctionnels, mobiles, de sécurité et de non-régression avant toute mise en production.
@@ -77,7 +93,11 @@ Ce document consolide les décisions validées. Il ne vaut pas preuve que les co
 ## 6. Critères d'acceptation avant mise en production
 
 - [ ] Les deux questionnaires FREE sont complets et accessibles gratuitement.
-- [ ] Les offres et tarifs correspondent exactement au catalogue validé.
+- [ ] Les offres et tarifs correspondent exactement au catalogue validé, y compris les deux durées annuelles.
+- [ ] Parent & Enfant et Homme & Femme sont verrouillés hors de l'offre à 6,99 €.
+- [ ] Les questionnaires d'introspection affichent toutes les questions validées et ne sont pas tronqués à 4 questions.
+- [ ] Une invitation n'ouvre que la partie ciblée ; les autres accès payants restent verrouillés.
+- [ ] La carte souvenir de la calculatrice peut être partagée par WhatsApp et e-mail.
 - [ ] Un invité ne peut accéder qu'à l'expérience reçue et aux contenus gratuits auxquels il a droit.
 - [ ] Aucun accès payant ne peut être obtenu en modifiant l'URL, le stockage local ou les paramètres du navigateur.
 - [ ] Les 12 questionnaires ont été rapprochés de leurs sources validées ; aucun contenu approuvé n'a été supprimé.
@@ -87,6 +107,9 @@ Ce document consolide les décisions validées. Il ne vaut pas preuve que les co
 - [ ] Le partage de la calculatrice est volontaire et génère la carte souvenir prévue.
 - [ ] Les liens destinés aux utilisateurs utilisent le domaine officiel.
 - [ ] Le retrait des droits payants après remboursement intégral est effectif et vérifié.
+- [ ] Les choix À 2 / En bande / Présentiel / À distance sont lisibles et sélectionnables sur mobile.
+- [ ] Le panneau Mon profil n'a plus de fond sombre isolé avec marges blanches autour.
+- [ ] Le message d'invitation WhatsApp/e-mail correspond au format court et soigné validé.
 - [ ] Les tests mobiles et les tests de non-régression sont concluants.
 
 ## 7. Garde-fous techniques et de livraison
