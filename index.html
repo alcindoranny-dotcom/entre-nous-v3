@@ -379,7 +379,7 @@ body:has(#home.active) .top .logo{display:none}
 <div id="enCustomChallengeStatus" class="small" aria-live="polite"></div>
 </div></section>
 
-<section id="conceptInfo" class="screen"><button class="back btn ghost" onclick="goBackTo('home')">← Retour</button><div class="hero"><h1>Des questions qui rapprochent.<br>Des moments qui restent.</h1><p class="p">ENTRE NOUS, c’est une expérience pensée pour jouer, échanger, se découvrir et créer de vrais souvenirs — à deux, entre amis ou à distance.</p></div><div class="panel en-pricing"><div class="eyebrow">Offres & accès</div><h2>Trois façons de vivre l’expérience</h2><div class="en-price-row"><b>🌿 DÉCOUVRONS-NOUS</b><span>Gratuit</span></div><p class="small">Notre premier lien · Se découvrir · Calculatrice · Dé ENTRE NOUS.</p><div class="en-price-row"><b>🌸 ON SE LANCE</b><span>3,99 € / 30 jours · 39,90 € / 12 mois</span></div><p class="small">On conserve cette formule et tous ses contenus validés.</p><div class="en-price-row"><b>✦ AU CŒUR DE NOUS</b><span>6,99 € / 30 jours · 69,90 € / 12 mois</span></div><p class="small">Tout ON SE LANCE, les questionnaires complets Couple, 10 ans ou plus, Parent & Enfant, Homme & Femme, ainsi que FRISSONS et CALIENTE +18.</p><button class="btn ghost" onclick="unlockOnSeLance()">Choisir ON SE LANCE · à partir de 3,99 €</button><button class="btn" style="margin-top:9px;background:var(--gold);color:#24170d" onclick="unlockPremium()">Découvrir AU CŒUR DE NOUS · à partir de 6,99 €</button><div class="fine">Achats uniques, sans renouvellement automatique. Vérification de majorité Yoti obligatoire pour les contenus adultes. Les tarifs annuels sont affichés mais leur activation Stripe reste à finaliser avant ouverture des ventes annuelles.</div></div><div class="panel"><b>🔎 À venir</b><p class="small">De nouveaux questionnaires et jeux enrichiront ENTRE NOUS, notamment des concepts LGBTQIA+ et d'autres univers.</p></div></section>
+<section id="conceptInfo" class="screen"><button class="back btn ghost" onclick="goBackTo('home')">← Retour</button><div class="hero"><h1>Des questions qui rapprochent.<br>Des moments qui restent.</h1><p class="p">ENTRE NOUS, c’est une expérience pensée pour jouer, échanger, se découvrir et créer de vrais souvenirs — à deux, entre amis ou à distance.</p></div><div class="panel en-pricing"><div class="eyebrow">Offres & accès</div><h2>Trois façons de vivre l’expérience</h2><div class="en-price-row"><b>🌿 DÉCOUVRONS-NOUS</b><span>Gratuit</span></div><p class="small">Notre premier lien · Se découvrir · Calculatrice · Dé ENTRE NOUS.</p><div class="en-price-row"><b>🌸 ON SE LANCE</b><span>3,99 € / 30 jours · 39,90 € / 12 mois</span></div><p class="small">On conserve cette formule et tous ses contenus validés.</p><div class="en-price-row"><b>✦ AU CŒUR DE NOUS</b><span>6,99 € / 30 jours · 69,90 € / 12 mois</span></div><p class="small">Tout ON SE LANCE, les questionnaires complets Couple, 10 ans ou plus, Parent & Enfant, Homme & Femme, ainsi que FRISSONS et CALIENTE +18.</p><div class="en-price-actions"><button class="btn ghost" onclick="unlockOnSeLance(30)">ON SE LANCE · 30 jours · 3,99 €</button><button class="btn ghost" onclick="unlockOnSeLance(365)">ON SE LANCE · 12 mois · 39,90 €</button><button class="btn" style="margin-top:9px;background:var(--gold);color:#24170d" onclick="unlockPremium(30)">PREMIUM · 30 jours · 6,99 €</button><button class="btn" style="margin-top:9px;background:var(--gold);color:#24170d" onclick="unlockPremium(365)">PREMIUM · 12 mois · 69,90 €</button></div><div class="fine">Achats ponctuels, sans renouvellement automatique. PREMIUM inclut ON SE LANCE. Vérification de majorité Yoti obligatoire pour les contenus adultes.</div></div><div class="panel"><b>🔎 À venir</b><p class="small">De nouveaux questionnaires et jeux enrichiront ENTRE NOUS, notamment des concepts LGBTQIA+ et d'autres univers.</p></div></section>
 
 <section id="experience" class="screen"><button class="back btn ghost" onclick="goBackTo('home')">← Retour</button><div class="hero"><div class="eyebrow">Questionnaires</div><h1>Mon expérience.</h1><p class="p">Choisis un thème et retrouve les questionnaires ENTRE NOUS.</p></div><div class="en-time-card" id="enTimeCard">
  <div class="en-time-kicker">Un joli repère dans votre histoire</div>
@@ -521,15 +521,15 @@ body:has(#home.active) .top .logo{display:none}
   <div class="profile-offer-head"><b>🌸 ON SE LANCE</b><strong>3,99 €</strong></div>
   <div class="profile-offer-kind">30 JOURS · 3,99 € OU 12 MOIS · 39,90 €</div>
   <p>Allez plus loin dans vos échanges. Plus de questions, plus de jeux, plus de complicité.</p>
-  <button class="btn ghost" type="button" onclick="unlockOnSeLance()">Choisir ON SE LANCE · à partir de 3,99 €</button>
+  <button class="btn ghost" type="button" onclick="unlockOnSeLance(30)">30 jours · 3,99 €</button><button class="btn ghost" type="button" onclick="unlockOnSeLance(365)">12 mois · 39,90 €</button>
  </div>
  <div class="profile-offer-card profile-offer-premium">
   <div class="profile-offer-head"><b>✦ AU CŒUR DE NOUS</b><strong>6,99 €</strong></div>
   <div class="profile-offer-kind">30 JOURS · 6,99 € OU 12 MOIS · 69,90 €</div>
   <p>Se découvrir. Se comprendre. Oser aller plus loin. Tout ON SE LANCE, les questionnaires complets, FRISSONS et CALIENTE +18 après vérification Yoti.</p>
-  <button class="btn" type="button" onclick="unlockPremium()">Choisir AU CŒUR DE NOUS · à partir de 6,99 €</button>
+  <button class="btn" type="button" onclick="unlockPremium(30)">30 jours · 6,99 €</button><button class="btn" type="button" onclick="unlockPremium(365)">12 mois · 69,90 €</button>
  </div>
- <p class="fine">Achats uniques, sans renouvellement automatique. Les tarifs annuels sont affichés mais les paiements annuels restent désactivés tant que Stripe n'est pas prêt. La vérification Yoti reste obligatoire pour les contenus adultes.</p>
+ <p class="fine">Achats ponctuels, sans renouvellement automatique. PREMIUM inclut ON SE LANCE. La vérification Yoti reste obligatoire pour les contenus adultes.</p>
 </div>
 </section>
 
@@ -728,10 +728,13 @@ async function refreshEntitlements(){
  EN_ACCESS={onSeLance:false,premiumFull:false,ready:false};
  try{
    const u=await ensureConnection();
-   const {data,error}=await sb.from("entitlements").select("product_key,active").eq("user_id",u.id).eq("active",true);
+   const {data,error}=await sb.from("entitlements").select("product_key,active,expires_at").eq("user_id",u.id).eq("active",true);
    if(error)throw error;
-   const keys=(data||[]).map(x=>x.product_key);
-   EN_ACCESS={onSeLance:keys.includes("on_se_lance") || keys.includes("premium"),premiumFull:keys.includes("premium_full"),ready:true};
+   const now=Date.now();
+   const validRows=(data||[]).filter(x=>!x.expires_at || new Date(x.expires_at).getTime()>now);
+   const keys=validRows.map(x=>x.product_key);
+   const premiumFull=keys.includes("premium_full");
+   EN_ACCESS={onSeLance:keys.includes("on_se_lance") || keys.includes("premium") || premiumFull,premiumFull,ready:true};
    // Ces champs restent des indicateurs d'affichage; ils ne pilotent plus les contrôles d'accès.
    S.onSeLance=EN_ACCESS.onSeLance;
    S.premiumFull=EN_ACCESS.premiumFull;
@@ -746,14 +749,16 @@ async function refreshEntitlements(){
    renderCards();
  }
 }
-async function startStripeCheckout(productKey){
+async function startStripeCheckout(productKey,durationDays=30){
  try{
    await ensureConnection();
-   const checkoutAmount=productKey==="on_se_lance"?3.99:(productKey==="premium_full"?6.99:null);
-   trackEvent("checkout_started",{},productKey,checkoutAmount);
+   const amounts={on_se_lance:{30:3.99,365:39.90},premium_full:{30:6.99,365:69.90}};
+   const checkoutAmount=amounts[productKey]?.[durationDays];
+   if(!checkoutAmount)throw new Error("Forfait indisponible. Choisis 30 jours ou 12 mois.");
+   trackEvent("checkout_started",{duration_days:durationDays},productKey,checkoutAmount);
    const session=(await sb.auth.getSession()).data.session;
    if(!session?.access_token)throw new Error("Session utilisateur indisponible. Recharge la page puis réessaie.");
-   const r=await fetch(STRIPE_CHECKOUT_URL,{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+session.access_token,"apikey":SUPABASE_PUBLISHABLE_KEY},body:JSON.stringify({productKey})});
+   const r=await fetch(STRIPE_CHECKOUT_URL,{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+session.access_token,"apikey":SUPABASE_PUBLISHABLE_KEY},body:JSON.stringify({productKey,durationDays})});
    const raw=await r.text();
    let data={};
    try{data=raw?JSON.parse(raw):{}}catch(_){data={}}
@@ -1178,8 +1183,8 @@ async function openExperience(name){
  if(panel){panel.style.display="block";panel.scrollIntoView({behavior:"smooth",block:"start"});}
  toast("Questionnaire choisi : "+name);
 }
-function unlockOnSeLance(){startStripeCheckout("on_se_lance")}
-function unlockPremium(){startStripeCheckout("premium_full")}
+function unlockOnSeLance(durationDays=30){startStripeCheckout("on_se_lance",durationDays)}
+function unlockPremium(durationDays=30){startStripeCheckout("premium_full",durationDays)}
 
 function getCustomChallenges(level){
  const items=Array.isArray(S.customChallenges)?S.customChallenges:[];
