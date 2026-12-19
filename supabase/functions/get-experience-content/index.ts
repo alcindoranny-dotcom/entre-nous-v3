@@ -17,7 +17,7 @@ const ON_SE_LANCE = new Set([
 ]);
 const PREMIUM = new Set([
   "Homme & Femme", "Piment", "Couple", "Sexfriend", "Libertin",
-  "10 ans ou plus", "Parent & Enfant", "Quel est ton profil ?", "Défis absurdes"
+  "10 ans ou plus", "Parent & Enfant", "Quel est ton profil ?", "Défis absurdes", "Notre histoire", "Bilan de complicité"
 ]);
 
 Deno.serve(async (req: Request) => {
