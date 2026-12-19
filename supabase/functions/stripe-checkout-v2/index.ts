@@ -48,7 +48,10 @@ Deno.serve(async (req) => {
     }
 
     const stripe = new Stripe(stripeKey);
-    const origin = req.headers.get("origin") || Deno.env.get("APP_URL") || "https://entrenous972.fr";
+    const requestedOrigin = req.headers.get("origin") || "";
+    const allowedOrigins = new Set(["https://entrenous972.fr", "https://www.entrenous972.fr"]);
+    const configuredAppUrl = Deno.env.get("APP_URL") || "https://entrenous972.fr";
+    const origin = allowedOrigins.has(requestedOrigin) ? requestedOrigin : configuredAppUrl;
     const successUrl = `${origin}${origin.includes("?") ? "&" : "?"}payment=success&product=${encodeURIComponent(productKey)}&duration=${durationDays}`;
     const cancelUrl = `${origin}${origin.includes("?") ? "&" : "?"}payment=cancel`;
     const metadata = { user_id: user.id, product_key: productKey, duration_days: String(durationDays), amount_cents: String(product.amount) };
