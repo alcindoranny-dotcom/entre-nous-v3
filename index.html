@@ -335,6 +335,10 @@ body.light .adult-world{box-shadow:0 12px 30px rgba(70,30,48,.09)}
 .profile-detail .fine{font-size:11px;line-height:1.45;color:#e8cbd7;margin:4px 0 8px}
 body:has(#home.active) .top .logo{display:none}
 @media(max-width:520px){#accountCard{display:grid;grid-template-columns:54px minmax(0,1fr);align-items:center;column-gap:12px;row-gap:12px}#accountCard .profile-account-copy{min-width:0;width:100%}#accountCard .profile-account-copy .small{overflow-wrap:anywhere;line-height:1.45}#accountCard .profile-account-action{grid-column:1/-1;width:100%;font-size:13px;padding:12px 14px;text-align:center}}
+
+/* ENTRE NOUS · Nouveaux jeux narratif et complicité */
+.card.en-game-story{background:radial-gradient(circle at 90% 5%,rgba(216,180,91,.22),transparent 42%),linear-gradient(145deg,#604052,#291421 78%);border-color:#D8B45B}
+.card.en-game-balance{background:radial-gradient(circle at 90% 5%,rgba(216,143,167,.22),transparent 42%),linear-gradient(145deg,#713B56,#291421 78%);border-color:#D88FA7}
 </style>
 </head>
 <body>
@@ -981,7 +985,7 @@ function hasPremium(){return EN_ACCESS.ready && EN_ACCESS.premiumFull}
 function hasPack(name){return hasPremium()}
 function canOpenGame(name){if(window.__EN_GUEST_INVITE_ACTIVE)return FREE_GAMES.has(name);if(FREE_GAMES.has(name))return true;if(PREMIUM_GAMES.has(name))return hasPremium();return hasOnSeLance()}
 function canOpenExperience(name){if(window.__EN_GUEST_INVITE_ACTIVE)return name==="Notre premier lien"||name==="Se découvrir"||FREE_PREVIEW_EXP.has(name);return name==="Notre premier lien" || name==="Se découvrir" || FREE_PREVIEW_EXP.has(name) || (ON_SE_LANCE_EXP.has(name)?hasOnSeLance():PACK_EXP.has(name)?hasPremium():false)}
-function enCardTone(name,kind){if(kind==="exp"){if(["Notre premier lien","Se découvrir"].includes(name))return "en-exp-discovery";if(name==="Complicité")return "en-exp-complicity";if(["Amitié","Nos liens de fraternité"].includes(name))return "en-exp-friendship";if(["Amour","Couple"].includes(name))return "en-exp-love";if(name==="Parent & Enfant")return "en-exp-family";if(name==="Bande")return "en-exp-group";if(["Homme & Femme","10 ans ou plus","Je te connais… tu aurais répondu ça !"].includes(name))return "en-exp-reflection";return "en-exp-neutral"}if(/défi|challenge|dinguerie|piment/i.test(name))return "en-game-challenge";if(/qui me connaît|profil|souvenir|connais/i.test(name))return "en-game-knowledge";if(/apéro|bande|dé entre nous/i.test(name))return "en-game-social";return "en-game-premium"}
+function enCardTone(name,kind){if(kind==="exp"){if(["Notre premier lien","Se découvrir"].includes(name))return "en-exp-discovery";if(name==="Complicité")return "en-exp-complicity";if(["Amitié","Nos liens de fraternité"].includes(name))return "en-exp-friendship";if(["Amour","Couple"].includes(name))return "en-exp-love";if(name==="Parent & Enfant")return "en-exp-family";if(name==="Bande")return "en-exp-group";if(["Homme & Femme","10 ans ou plus","Je te connais… tu aurais répondu ça !"].includes(name))return "en-exp-reflection";return "en-exp-neutral"}if(/défi|challenge|dinguerie|piment/i.test(name))return "en-game-challenge";if(/qui me connaît|profil|souvenir|connais/i.test(name))return "en-game-knowledge";if(/apéro|bande|dé entre nous/i.test(name))return "en-game-social";if(name==="Notre histoire")return "en-game-story";if(name==="Bilan de complicité")return "en-game-balance";return "en-game-premium"}
 function renderCards(){
  const gamesEl=document.getElementById("gameCards");
  if(gamesEl)gamesEl.innerHTML=GAMES.map(g=>{
