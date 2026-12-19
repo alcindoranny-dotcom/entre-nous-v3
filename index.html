@@ -400,8 +400,8 @@ body:has(#home.active) .top .logo{display:none}
 </div>
 <div class="en-exp-intro"><div class="eyebrow">À CHACUN SON RYTHME</div><h2 style="font:500 25px Georgia,serif;margin:7px 0">Une expérience qui vous ressemble.</h2><p class="small">Commencez librement, approfondissez vos échanges, puis ouvrez toutes les possibilités.</p></div>
 <div class="en-exp-tier free"><div class="en-exp-tier-head"><div><h2>DÉCOUVRONS-NOUS</h2><p>Faites le premier pas.</p></div><span class="en-exp-tier-tag">GRATUIT</span></div><div class="grid" id="experienceFreeCards"></div><p class="en-exp-tier-note">Quelques questions pour découvrir vos goûts, vos personnalités et commencer à vous rapprocher.</p></div>
-<div class="en-exp-tier onse"><div class="en-exp-tier-head"><div><h2>ON SE LANCE</h2><p>Allez plus loin dans vos échanges.</p></div><span class="en-exp-tier-tag">3,99 € / 30 JOURS · 39,90 € / 12 MOIS</span></div><div class="grid" id="experienceOnseCards"></div><button class="btn ghost en-exp-tier-cta" type="button" onclick="unlockOnSeLance()">Découvrir ON SE LANCE · 3,99 €</button><p class="en-exp-tier-note">Accès ponctuel de 30 jours ou 12 mois, sans renouvellement automatique.</p></div>
-<div class="en-exp-tier premium"><div class="en-exp-tier-head"><div><h2>AU CŒUR DE NOUS</h2><p>Se découvrir. Se comprendre. Oser aller plus loin.</p></div><span class="en-exp-tier-tag">6,99 € / 30 JOURS · 69,90 € / 12 MOIS</span></div><div class="grid" id="experiencePremiumCards"></div><button class="btn en-exp-tier-cta" type="button" onclick="unlockPremium()">Découvrir AU CŒUR DE NOUS · 6,99 €</button><p class="en-exp-tier-note">Tout ON SE LANCE, les questionnaires complets supplémentaires et les univers adultes, sous réserve de vérification de majorité. 69,90 € pour 12 mois.</p></div>
+<div class="en-exp-tier onse"><div class="en-exp-tier-head"><div><h2>ON SE LANCE</h2><p>Allez plus loin dans vos échanges.</p></div><span class="en-exp-tier-tag">3,99 € / 30 JOURS · 39,90 € / 12 MOIS</span></div><div class="grid" id="experienceOnseCards"></div><div class="en-exp-tier-actions"><button class="btn ghost en-exp-tier-cta" type="button" onclick="unlockOnSeLance(30)">30 jours · 3,99 €</button><button class="btn ghost en-exp-tier-cta" type="button" onclick="unlockOnSeLance(365)">12 mois · 39,90 €</button></div><p class="en-exp-tier-note">Accès ponctuel de 30 jours ou 12 mois, sans renouvellement automatique.</p></div>
+<div class="en-exp-tier premium"><div class="en-exp-tier-head"><div><h2>AU CŒUR DE NOUS</h2><p>Se découvrir. Se comprendre. Oser aller plus loin.</p></div><span class="en-exp-tier-tag">6,99 € / 30 JOURS · 69,90 € / 12 MOIS</span></div><div class="grid" id="experiencePremiumCards"></div><div class="en-exp-tier-actions"><button class="btn en-exp-tier-cta" type="button" onclick="unlockPremium(30)">30 jours · 6,99 €</button><button class="btn en-exp-tier-cta" type="button" onclick="unlockPremium(365)">12 mois · 69,90 €</button></div><p class="en-exp-tier-note">Tout ON SE LANCE, les questionnaires complets supplémentaires et les univers adultes, sous réserve de vérification de majorité. 69,90 € pour 12 mois.</p></div>
 <div class="panel en-mode-panel" id="experienceModePanel" style="display:none">
 <b>🎮 Comment joue-t-on ?</b>
 <p class="small" id="selectedExperienceLabel">Questionnaire sélectionné : —</p>
@@ -759,7 +759,7 @@ async function refreshEntitlements(){
      }
    }
    if(localBefore!==JSON.stringify([S.sessions,S.memories]))save();
-   EN_ACCESS={onSeLance:keys.includes("on_se_lance") || keys.includes("premium") || premiumFull,premiumFull,ready:true};
+   EN_ACCESS={onSeLance:keys.includes("on_se_lance") || premiumFull,premiumFull,ready:true};
    // Ces champs restent des indicateurs d'affichage; ils ne pilotent plus les contrôles d'accès.
    S.onSeLance=EN_ACCESS.onSeLance;
    S.premiumFull=EN_ACCESS.premiumFull;
