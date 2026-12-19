@@ -971,7 +971,7 @@ function backToGame(){if(cur){go("game",false);setupGameUI();if(diceMode&&!cur.q
 function go(id,p=true){const a=document.querySelector(".screen.active");if(a&&a.id!==id&&p)hist.push(a.id);document.querySelectorAll(".screen").forEach(x=>x.classList.remove("active"));document.getElementById(id).classList.add("active");const topLogo=document.querySelector(".top .logo");if(topLogo)topLogo.style.display=id==="home"?"none":"";document.querySelectorAll(".nav button").forEach(x=>x.classList.toggle("active",x.dataset.n===id));const br=document.getElementById("enBottomReturn");if(br)br.classList.toggle("show",id!=="home");if(id==="sessions")renderSessions();if(id==="profile")renderProfile();if(id==="partners")renderPartnersPage();trackEvent("screen_view",{screen:id});window.scrollTo(0,0)}
 function enBottomBack(){const active=document.querySelector(".screen.active")?.id;if(active==="game"){quit();}else{goBackTo("home");}}
 function goBackTo(fallback="home"){const target=hist.length?hist.pop():fallback;go(target,false)}
-function esc(s){return String(s).replace(/'/g,"\\\\'")}
+function esc(s){return String(s??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/\x27/g,"&#39;")}
 
 // Accès payants : seules les autorisations relues depuis Supabase font foi.
 // Ne jamais utiliser localStorage, le mode démo ou un état de profil local pour ouvrir un contenu payant.
@@ -1546,7 +1546,8 @@ async function createInvite(){
      created.push({name,partnerCode});
    }
    S.sessions=S.sessions.slice(0,30);save();renderProfile();
-   inviteOut.innerHTML=`<div class="panel"><span class="badge">🔒 Invitations privées</span><p class="small">Une invitation indépendante a été créée pour chaque personne. Chacun doit utiliser son propre lien et son code personnel.</p>${created.map(x=>{const p=S.partners.find(z=>z.code===code&&z.name===x.name);return `<div class="panel" style="margin:12px 0"><div class="remote">${esc(x.name)}</div><p class="small">🎮 ${esc(exp)}</p><div style="text-align:center"><div class="small">🔐 Code personnel</div><strong style="font-size:28px;letter-spacing:5px">${esc(x.partnerCode)}</strong></div><div class="actions" style="margin-top:10px;flex-direction:column"><button class="btn" onclick="shareInvite('${esc(code)}','${esc(x.name)}')">📤 Envoyer à ${esc(x.name)}</button><button class="btn ghost" onclick="launchRemoteCreatedGame('${esc(code)}')">▶ Commencer ma partie</button></div></div>`}).join("")}</div>`;
+    window.__EN_LAST_CREATED_INVITES=created.map(x=>({code,name:x.name}));
+    inviteOut.innerHTML=`<div class="panel"><span class="badge">🔒 Invitations privées</span><p class="small">Une invitation indépendante a été créée pour chaque personne. Chacun doit utiliser son propre lien et son code personnel.</p>${created.map((x,i)=>`<div class="panel" style="margin:12px 0"><div class="remote">${esc(x.name)}</div><p class="small">🎮 ${esc(exp)}</p><div style="text-align:center"><div class="small">🔐 Code personnel</div><strong style="font-size:28px;letter-spacing:5px">${esc(x.partnerCode)}</strong></div><div class="actions" style="margin-top:10px;flex-direction:column"><button class="btn" onclick="shareCreatedInvite(${i})">📤 Envoyer à ${esc(x.name)}</button><button class="btn ghost" onclick="launchRemoteCreatedGame('${esc(code)}')">▶ Commencer ma partie</button></div></div>`).join("")}</div>`;
    toast(created.length===1?"Invitation créée. Tu peux l’envoyer ou commencer ta partie ❤️":`${created.length} invitations créées. Envoie-les individuellement ou commence une partie 🔒❤️`);
  }catch(e){console.error("Création invitations privées:",e);const msg=e?.message||e?.details||e?.hint||"Erreur inconnue";toast("Impossible de créer les invitations privées : "+msg)}
 }
@@ -1557,6 +1558,7 @@ function launchRemoteCreatedGame(code){
  remotePartnerName=p.name||'';
  startGame(exp,{remote:true,dice:exp==='Le dé ENTRE NOUS',partnerName:remotePartnerName,inviteCode:code,mode:'a2',presence:'distance'});
 }
+function shareCreatedInvite(index){const item=window.__EN_LAST_CREATED_INVITES?.[index];if(!item)return toast("Cette invitation n’est plus disponible.");return shareInvite(item.code,item.name)}
 async function shareInvite(code,nameOverride){
  const p=S.partners.find(x=>x.code===code&&(!nameOverride||x.name===nameOverride))||S.partners.find(x=>x.code===code),exp=p?.experience||inviteExp.value,name=p?.name||inviteName.value.trim()||"toi",token=p?.inviteToken,partnerCode=p?.partnerCode||"";
  if(!token)return toast("Cette invitation doit être recréée pour être sécurisée.");
